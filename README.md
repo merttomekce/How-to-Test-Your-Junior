@@ -6,13 +6,13 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-> **Project status** — This README is the shared design for all six units. The current browser prototype contains a K1–K6 menu and a playable K2 navigation preview using an older ticketing case. The studio, movement, roles, evidence and endings below are planned features.
+> **Project status** — The first playable version is a free-roaming studio tour. Walk in from the street, collect a badge, ride the elevator and meet the team. The case, K1–K6 tasks, evidence and endings below are planned for later versions.
 
 ## Building and controls
 
 ### The walk to work
 
-The game opens on a street outside the studio. The player already controls the junior. A bus stop, passing clouds, trees and a lit studio sign frame a short walk to the front doors. The sign and the pavement lead to reception. A small WASD hint fades after the first movement. Crossing the threshold brings the player into the lobby, facing the receptionist.
+The game opens with a short first-day briefing over the street outside the studio. Select **Start my day** to control the junior. A bus stop, trees and a lit studio sign frame a short walk to the front doors. A small WASD hint fades after the first movement. Crossing the threshold brings the player into the lobby, facing the receptionist.
 
 At reception, choose one of seven junior jobs and collect a badge. The badge shows the selected role, home floor and first assignment. At the elevator, the player receives a message from the Project Manager.
 
@@ -204,11 +204,25 @@ This README is the reference for the game design. The [OKF index](okf/index.md) 
 
 ## Current prototype
 
-Clone the repository or extract the ZIP. Open [`material/index.html`](material/index.html) in a browser with JavaScript enabled. Select **K2** to try the existing planning and monitoring screens. Both paths reach K2-01 and K2-02. The other units appear as menu entries.
+Clone the repository or extract the ZIP. Keep the contents of `material/` together and open [`material/index.html`](material/index.html) directly in a desktop browser. No server or installation is required.
+
+Walk right from the bus stop and up to the glass doors. Approach Mina at the reception desk and press **E** to choose a badge. Walk to the elevator on the right and select your home floor. Introduce yourself to your colleague, then explore freely. Each department has its own layout, from the city model in Design to the server racks in Build & Release. The Project Manager's office on 7 has a private desk and a meeting area. The notebook tracks your badge, visits and introductions for this session. **Esc → Start over** or reloading the page resets the tour.
+
+Press **E** near a landmark to see a close-up. Look for the directory in reception, the city model, the sprint board, the server racks, the recording booth, the concept painting, the evidence wall and the glass meeting room. **Esc** returns you to the same spot. These stops are optional and do not change the release case.
+
+The [older ticketing preview](material/preview.html) is separate from the tour. It still contains the K1–K6 menu and two K2 decisions.
 
 | Existing file | Current purpose |
 | --- | --- |
-| [`material/index.html`](material/index.html) | Browser entry point and scene layout. |
+| [`material/index.html`](material/index.html) | Studio tour, HUD and accessible dialogs. |
+| [`material/world.js`](material/world.js) | Map geometry, movement, colleagues, jobs and interactions. |
+| [`material/actors.js`](material/actors.js) | Pixel character designs, walk frames and portraits. |
+| [`material/render.js`](material/render.js) | Camera, scenery, depth order and animation. |
+| [`material/interiors.js`](material/interiors.js) | Room geometry, seated characters, landmarks and detail views. |
+| [`material/game.js`](material/game.js) | Tour state, input, panels and sound effects. |
+| [`material/studio.css`](material/studio.css) | HUD and panel layout. |
+| [`material/art/`](material/art/) | [Playable pixel backgrounds and prompts](material/art/pixel/), earlier reference art and the Popstar typeface with its source. |
+| [`material/preview.html`](material/preview.html) | Standalone legacy preview. |
 | [`material/scenario.js`](material/scenario.js) | Unit definitions and shared scene registry. |
 | [`material/k2.js`](material/k2.js) | Ticketing preview tasks from the [K2 worksheet](okf/k2.md). |
 | [`material/simulation.js`](material/simulation.js) | Evidence, choices, feedback and navigation. |

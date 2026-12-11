@@ -9,6 +9,10 @@ Read README sections **Current prototype**, **Implementation order and acceptanc
 
 ## Check the current scene graph
 
+For the studio tour, run `node skills/seng440-testing/scripts/check-studio.cjs` from the project root. This checks walking routes from street and elevator arrivals, interaction access, movement speed and collisions. The older ticketing preview now runs from `material/preview.html`.
+
+With Playwright and Chrome available, run `node skills/seng440-testing/scripts/check-browser.cjs` for an offline playthrough. Pass a path to an extracted `index.html` as the first argument to test a packaged copy.
+
 Run `node skills/seng440-testing/scripts/check-routes.cjs` from the project root. Pass a custom project root as the first argument if necessary. The script reads the literal data in k1.js through k6.js and scenario.js in entry-point order without executing those files. It checks references, reachability and exits, and checks that all K2 endings require both decisions in order. If the project moves beyond simple object literals or changes the registry, adapt the checker. Keep browser execution tests separate.
 
 ## Exercise implemented behavior

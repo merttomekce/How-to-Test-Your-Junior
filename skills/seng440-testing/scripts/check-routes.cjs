@@ -111,7 +111,8 @@ function check({ units, scenes }) {
 
 function main(root) {
   const folder = path.resolve(root, 'material');
-  const html = fs.readFileSync(path.join(folder, 'index.html'), 'utf8');
+  const entry = fs.existsSync(path.join(folder, 'preview.html')) ? 'preview.html' : 'index.html';
+  const html = fs.readFileSync(path.join(folder, entry), 'utf8');
   const files = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1].replace(/^\.\//, ''));
   assert(files.includes('scenario.js'), 'Missing scenario.js in entry point');
   const vars = new Map();

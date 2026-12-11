@@ -2,48 +2,65 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Branching Simulation · SENG 440</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="k2.js" defer></script>
-  <script src="scenario.js" defer></script>
-  <script src="simulation.js" defer></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Test Your Junior? · Popstar Games</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="interiors.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="actors.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="game.js"></script>
 </head>
 <body>
-  <header class="masthead">
-    <span>SENG 440</span>
-    <span>TMMi · K1–K6</span>
-  </header>
-
-  <main class="layout">
-    <section class="intro">
-      <p class="label">Preview</p>
-      <h1>Branching<br>simulation</h1>
-      <p>Open an available unit and see where your decisions lead.</p>
-    </section>
-
-    <section id="unit-picker" class="scene" aria-labelledby="unit-picker-title">
-      <h2 id="unit-picker-title">Units</h2>
-      <ol id="units" class="units"></ol>
-      <noscript>Enable JavaScript to open the units.</noscript>
-    </section>
-
-    <section id="simulation" class="scene" aria-labelledby="scene-title" hidden>
-      <button id="return-to-units" class="return" type="button">Back to units</button>
-      <p id="active-unit" class="label"></p>
-      <h2 id="scene-title" tabindex="-1">Decision preview</h2>
-      <p id="scene-prompt"></p>
-      <div id="evidence" hidden></div>
-      <div id="choices" class="choices" role="group" aria-labelledby="scene-title"></div>
-
-      <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
-        <h3 id="feedback-title" tabindex="-1">Feedback</h3>
-        <p id="feedback-text"></p>
-        <p id="feedback-source" hidden></p>
-      </section>
-      <button id="continue" class="primary" type="button" hidden>Continue</button>
-      <button id="restart" class="primary" type="button" hidden>Start over</button>
-    </section>
+  <main id="game" aria-label="How to Test Your Junior?">
+    <canvas id="world" tabindex="0" width="1536" height="864" aria-label="Walk with WASD or the arrow keys. Use E or Enter to interact, Tab for your notebook and Escape to pause."></canvas>
+    <div class="hud">
+      <div class="status box">
+        <div class="portrait"><canvas id="hero"></canvas></div>
+        <div><div class="day"><span class="sun"></span> Day 01 <span id="floor"></span></div>
+          <div id="location"></div>
+        </div>
+      </div>
+      <div class="tools">
+        <button class="box" id="book" title="Notebook (Tab)" aria-label="Notebook (Tab)">
+          <svg viewBox="0 0 20 20"><path fill="#fff1bc" d="M4 2h12v16H4z"/><path fill="#46d5cb" d="M3 2h13v12H3z"/><path fill="#2587a0" d="M3 2h3v12H3zm0 12h1v4h13v-1H5v-2h12V3h-1v11z"/><path fill="#fff4c5" d="M8 5h6v2H8z"/><path fill="#f96858" d="M10 14h4v5l-2-2-2 2z"/></svg>
+          <kbd>Tab</kbd>
+        </button>
+        <button class="box" id="sound" aria-label="Sound" aria-pressed="true" title="Mute sounds">
+          <svg viewBox="0 0 20 20"><path d="M2 7h4l5-5v16l-5-5H2z"/><path id="waves" d="M13 6h2v2h-2zm2 2h2v4h-2zm-2 4h2v2h-2z"/><path id="mute" fill="#fd8466" d="M13 7h2v2h-2zm2 2h2v2h-2zm2 2h2v2h-2zm0-4h2v2h-2zm-4 4h2v2h-2z"/></svg>
+        </button>
+        <button class="box" id="pause" aria-label="Pause (Esc)" title="Pause (Esc)">
+          <svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="quest paper" role="status">
+      <svg viewBox="0 0 17 17" aria-hidden="true">
+        <path fill="#642f3c" d="M7 0h3v3h2v2h5v4h-2v2h-2v5h-3v-1H7v1H4v-5H2V9H0V5h5V3h2z"/>
+        <path fill="#f89030" d="M8 1h1v3h2v2h5v2h-2v2h-2v5h-1v-1H9v-1H8v1H6v1H5v-5H3V8H1V6h5V4h2z"/>
+        <path fill="#ffcf33" d="M8 2h1v2h1v3h4v1h-2v2h-1v2H9v-1H8v1H6V9H4V7h3V4h1z"/>
+        <path fill="#fffcd1" d="M8 4h1v3H8zM4 7h3v1H4z"/>
+      </svg>
+      <div><strong id="goal-title">First day</strong><div id="goal"></div></div>
+    </div>
+    <div class="box" id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move <i></i><kbd>E</kbd> Interact</div>
+    <button class="box" id="prompt" hidden><kbd>E</kbd><span></span></button>
+    <div id="touch" hidden>
+      <button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button>
+      <button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button>
+    </div>
+    <dialog id="panel" aria-labelledby="heading" aria-describedby="message" class="paper">
+      <button id="close" aria-label="Close">×</button>
+      <header>
+        <div class="portrait"><canvas id="speaker"></canvas></div>
+        <div><strong id="caption"></strong><h1 id="heading"></h1></div>
+      </header>
+      <canvas id="detail" hidden aria-hidden="true"></canvas>
+      <p id="message"></p>
+      <section id="contents"></section>
+      <footer id="help"></footer>
+    </dialog>
+    <noscript>Enable JavaScript to play.</noscript>
   </main>
 </body>
 </html>

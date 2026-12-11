@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Branching Simulation · SENG 440</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="k2.js" defer></script>
+  <script src="scenario.js" defer></script>
+  <script src="simulation.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <span>SENG 440</span>
+    <span>TMMi · K1–K6</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <p class="label">Preview</p>
+      <h1>Branching<br>simulation</h1>
+      <p>Open an available unit and see where your decisions lead.</p>
+    </section>
+
+    <section id="unit-picker" class="scene" aria-labelledby="unit-picker-title">
+      <h2 id="unit-picker-title">Units</h2>
+      <ol id="units" class="units"></ol>
+      <noscript>Enable JavaScript to open the units.</noscript>
+    </section>
+
+    <section id="simulation" class="scene" aria-labelledby="scene-title" hidden>
+      <button id="return-to-units" class="return" type="button">Back to units</button>
+      <p id="active-unit" class="label"></p>
+      <h2 id="scene-title" tabindex="-1">Decision preview</h2>
+      <p id="scene-prompt"></p>
+      <div id="evidence" hidden></div>
+      <div id="choices" class="choices" role="group" aria-labelledby="scene-title"></div>
+
+      <section id="feedback" class="feedback" aria-labelledby="feedback-title" hidden>
+        <h3 id="feedback-title" tabindex="-1">Feedback</h3>
+        <p id="feedback-text"></p>
+        <p id="feedback-source" hidden></p>
+      </section>
+      <button id="continue" class="primary" type="button" hidden>Continue</button>
+      <button id="restart" class="primary" type="button" hidden>Start over</button>
+    </section>
+  </main>
+</body>
+</html>

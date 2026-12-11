@@ -13,15 +13,25 @@ sources:
 | Bileşen | Ekibin dolduracağı alan |
 | --- | --- |
 | Hedef öğrenen ve bağlam | Ön bilgi, kullanım koşulu ve 30–45 dakikalık bireysel akış. Öğrenen profili en fazla yarım sayfa. Varsayılan profil, yazılım testi dersi almış ve TMMi'yi bilmeyen öğrenci veya yeni test mühendisi. Başka profil seçilirse gerekçe ekleyin. |
-| Kapsam | [Kayıttaki](registration.md) üniteler ve bu ünitelerdeki süreç alanlarının amaçları ile hedefleri. |
+| Kapsam | [Kayıttaki](registration.md) K2 ve K3. Bu ünitelerdeki süreç alanlarının amaçları ile hedefleri ekip tarafından yazılacak. |
 | Öğrenme çıktıları | 3–5 ölçülebilir çıktı. En az ikisi uygulama, analiz veya değerlendirme düzeyinde. |
 | TMMi içeriği | Aşağıdaki resmî kaynak eşleştirmesi. |
 | Vaka ve kanıtlar | Özgün kurgusal şirket, tetikleyici olay ve en az 6 kanıt. |
-| Görev mekaniği | Akış veya karar haritası ve en az 6 etkin görev noktası. |
+| Görev mekaniği | Dallanan simülasyon. Öğrenen kanıtı inceler, karar verir, gerekçeli geri bildirim alır ve seçimine bağlı sahneye ilerler. Akışta en az 6 etkin görev noktası yer alır. |
 | Geri bildirim ve kavram yanılgıları | Her görevin gerekçeli geri bildirimi ve en az 3 yanılgı için tablo. |
 | Ölçme ve pilot | [Ön test, son test ve pilot notları](pilot.md). |
 
 Yönerge tasarım kartını ve hizalama tablosunu birlikte ister.[^course-brief]
+
+## K2 başlangıç planı
+
+Mert, K2'de Test Planning ve Test Monitoring and Control alanlarından birer hedef seçecek ve derste paylaşılan TMMi v2.0 nüshasındaki pratikleri ve sayfa numaralarını eşleştirme tablosuna yazacak. K2 ve K3 görevleri aynı kurgusal vakayı kullanacak.
+
+| Görev ID | Taslak görev |
+| --- | --- |
+| K2-01 | Test Planning hedefine dayanan bir karar |
+| K2-02 | Test Monitoring and Control hedefine dayanan bir karar |
+| K2-03 | Gerçekleşen sonuçları planla karşılaştırıp sonraki adımı seçme |
 
 ## Öğrenme hizalaması
 

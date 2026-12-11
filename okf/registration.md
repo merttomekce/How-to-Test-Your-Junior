@@ -14,11 +14,13 @@ sources:
 | --- | --- |
 | Co-group ve takım numarası | |
 | Üyeler (2–3 kişi) | |
-| Co-group içindeki ekip sayısı | |
+| Co-group içindeki ekip sayısı | 3 ekip, ekip başına 2 kişi |
 | Diğer ekiplerin üniteleri | |
-| Bu ekibin üniteleri | |
-| Materyal türü | |
+| Bu ekibin üniteleri | K2 ve K3 |
+| Materyal türü | Dallanan simülasyon (ekibin çalışma tercihi) |
 | Kayıt formunun gönderim durumu ve tarihi | Henüz doğrulanmadı |
+
+K2'yi Mert üstleniyor. K3'ün sorumlusu ekip içinde teyit edilecek.
 
 # Kapsam menüsü
 

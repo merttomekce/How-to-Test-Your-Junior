@@ -1,0 +1,4 @@
+interface:
+  display_name: "2.5D Level Designer"
+  short_description: "Sekiz kat için oda düzeni ve yürünebilir yollar"
+  default_prompt: "$seng440-levels ile K3 katında asansörden test istasyonuna erişimi planla."

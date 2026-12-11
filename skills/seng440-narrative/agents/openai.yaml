@@ -1,0 +1,4 @@
+interface:
+  display_name: "Branching Narrative Designer"
+  short_description: "K1–K6 kararları, diyaloglar ve sonuçlar"
+  default_prompt: "$seng440-narrative ile K3 test sonucu eksik kaldığında K2 konuşmasını dallandır."

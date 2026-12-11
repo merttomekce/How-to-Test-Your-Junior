@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game UI/UX Designer"
+  short_description: "Klavye uyumlu paneller ve kanıt defteri"
+  default_prompt: "$seng440-ui ile asansör panelini klavyeyle kullanılabilecek şekilde tasarla."

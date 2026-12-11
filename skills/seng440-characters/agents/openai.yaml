@@ -1,0 +1,4 @@
+interface:
+  display_name: "Character & Animation Designer"
+  short_description: "Karakter görünümleri ve dört yönlü animasyonlar"
+  default_prompt: "$seng440-characters ile Build & Release çalışanı için dört yönlü yürüyüşü tasarla."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Tester"
+  short_description: "Oyun akışları ve regresyon kontrolleri"
+  default_prompt: "$seng440-testing ile K2 önizlemesinin tüm seçim yollarını kontrol et."

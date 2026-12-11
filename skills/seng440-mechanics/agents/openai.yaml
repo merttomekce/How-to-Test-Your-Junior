@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Mechanics Developer"
+  short_description: "Hareket, kamera, çarpışma ve etkileşim mantığı"
+  default_prompt: "$seng440-mechanics ile oyuncunun asansörden güvenle çıkmasını ve tekrar binmesini sağla."

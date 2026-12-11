@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pixel Art Director"
+  short_description: "Popstar Games için özgün piksel sanatı ve palet"
+  default_prompt: "$seng440-pixel-art ile K3 test odasının renklerini ve donanım görsellerini tasarla."

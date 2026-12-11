@@ -20,6 +20,7 @@ The course brief allows AI for language editing, image generation, and coding. T
 | OpenAI Codex | K2 worksheet and K2-01 | Prepared a fillable task template and built the browser preview of the first decision node |
 | OpenAI Codex | README, OKF worksheets, and simulation interface | Translated the existing project content into English |
 | OpenAI Codex | K2 worksheet and simulation | Built the authoring checklist, connected the task previews, and added support for feedback citations and review scenes |
+| OpenAI Codex | K2 working case proposal | Suggested a provisional setting and starter references for the team to review |
 
 # Contribution statement
 

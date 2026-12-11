@@ -2,7 +2,7 @@
 const k2Scenes = {
   "k2-01": {
     title: "K2-01 · Test Planning",
-    prompt: "Task preview. The team will add case evidence and a test planning decision here.",
+    prompt: "Draft case. You are the test lead for an event-ticketing platform preparing a high-demand presale. You have a fixed test window before sales open.",
     evidence: [],
     choices: [
       {
@@ -24,7 +24,7 @@ const k2Scenes = {
   },
   "k2-02": {
     title: "K2-02 · Test Monitoring and Control",
-    prompt: "Task preview. The team will add a monitoring finding and a decision about how to respond.",
+    prompt: "Draft case. Testing is underway and the presale is approaching. You will compare actual test progress with the plan before deciding where the plan needs attention.",
     evidence: [],
     choices: [
       {

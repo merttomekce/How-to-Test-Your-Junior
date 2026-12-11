@@ -10,6 +10,6 @@ Altı kişilik ekip, K1–K6 ünitelerini tek TMMi öğrenme materyalinde geliş
 
 Depoyu ZIP olarak indirin veya klonlayın. `material/index.html` dosyasını tarayıcıda açın. Kurulum veya sunucu gerekmez.
 
-Ortak girişte altı ünite listelenir. K2 önizlemesi, farklı sahnelere açılan iki seçimi ve seçim sonrası geri bildirimi gösterir. Ekip her ünitenin ortak vakaya bağlı sahnelerini [senaryo dosyasına](material/scenario.js), TMMi dayanakları ile sayfaları [tasarım şablonuna](okf/design.md) işler. Bir ünitenin ilk sahnesinin kimliği `start` alanına yazıldığında ünite giriş ekranından açılır.
+Ortak girişte altı ünite listelenir. K2 önizlemesi, ilk karar düğümü K2-01'den açılır. Görevin içeriğini [K2 çalışma sayfasında](okf/k2.md) hazırlayıp [senaryo dosyasındaki](material/scenario.js) `k2-01` sahnesine aktarın. Bir ünitenin ilk sahnesinin kimliği `start` alanına yazıldığında ünite giriş ekranından açılır.
 
 OKF paketi `okf/` klasöründedir. Markdown dosyaları GitHub'da veya yerelde açılabilir.

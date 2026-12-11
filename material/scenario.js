@@ -3,16 +3,17 @@
 const scenario = {
   units: [
     { code: "K1", title: "Politika ve kurumsallaştırma" },
-    { code: "K2", title: "Planlama ve izleme", start: "k2-opening" },
+    { code: "K2", title: "Planlama ve izleme", start: "k2-01" },
     { code: "K3", title: "Tasarım, yürütme ve ortam" },
     { code: "K4", title: "Organizasyon ve test süreci altyapısı" },
     { code: "K5", title: "Gözden geçirme ve işlevsel olmayan test" },
     { code: "K6", title: "Değerlendirme ve iyileştirme" },
   ],
   scenes: {
-    "k2-opening": {
-      title: "Karar akışını deneyin",
-      prompt: "Bu önizlemede, iki seçeneğin akışı nasıl değiştirdiğini görebilirsiniz.",
+    "k2-01": {
+      title: "K2-01 · Test Planning",
+      prompt: "Karar düğümü taslağı. Vaka ve görev içeriği eklendiğinde öğrenen burada kanıtı inceleyip bir karar verecek.",
+      evidence: [],
       choices: [
         {
           label: "Ara sahneyi aç",

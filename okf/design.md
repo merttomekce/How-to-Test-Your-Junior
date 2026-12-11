@@ -25,13 +25,7 @@ Yönerge tasarım kartını ve hizalama tablosunu birlikte ister.[^course-brief]
 
 ## K2 başlangıç planı
 
-Mert, K2'de Test Planning ve Test Monitoring and Control alanlarından birer hedef seçecek ve derste paylaşılan TMMi v2.0 nüshasındaki pratikleri ve sayfa numaralarını eşleştirme tablosuna yazacak. Seçilen hedefler ortak vakadaki K2 kararlarını belirleyecek.
-
-| Görev ID | Taslak görev |
-| --- | --- |
-| K2-01 | Test Planning hedefine dayanan bir karar |
-| K2-02 | Test Monitoring and Control hedefine dayanan bir karar |
-| K2-03 | Gerçekleşen sonuçları planla karşılaştırıp sonraki adımı seçme |
+[K2 çalışma sayfası](k2.md), Test Planning ve Test Monitoring and Control hedeflerini, görev taslaklarını ve ölçme bağlantılarını bir araya getirir.
 
 ## Öğrenme hizalaması
 

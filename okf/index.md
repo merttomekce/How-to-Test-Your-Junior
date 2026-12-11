@@ -12,6 +12,7 @@ description: Ders gereksinimleri ve TMMi öğrenme materyali için ekip çalış
 # Geliştirme ve teslim
 
 * [Materyal tasarımı](design.md) - Tasarım kartı, TMMi eşleştirmesi ve öğrenme hizalaması.
+* [K2 · Planlama ve izleme](k2.md) - K2 hedefleri, ilk karar düğümü ve öğrenme hizalaması için çalışma sayfası.
 * [Ölçme ve pilot](pilot.md) - Ön test, son test, anonim gözlemler ve revizyonlar.
 * [Teslim ve demo](submission.md) - Beş teslim kalemi ve sınıf demosu için kontrol listesi.
 * [Beyanlar](declarations.md) - AI kullanımı, ekip katkıları ve isteğe bağlı yeniden kullanım izni.

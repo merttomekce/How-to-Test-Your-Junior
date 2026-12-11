@@ -24,7 +24,7 @@ sources:
 | Ünite | Sorumlu |
 | --- | --- |
 | K1 | |
-| K2 | Mert |
+| [K2](k2.md) | Mert |
 | K3 | |
 | K4 | |
 | K5 | |

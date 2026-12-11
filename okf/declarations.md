@@ -17,6 +17,7 @@ Ders yönergesi dil düzenleme, görsel üretimi ve kodlamada AI kullanımına i
 | OpenAI Codex | GitHub deposu ve OKF başlangıç paketi | Depo kurulumu, PDF'deki gereksinimleri çalışma sayfalarına aktarma ve boş şablon hazırlama |
 | OpenAI Codex | Dallanan simülasyon önizlemesi ve OKF çalışma sayfaları | Tarayıcı arayüzü, örnek gezinme akışı, ekip kararlarının kaydı ve K2 görev planının düzenlenmesi |
 | OpenAI Codex | Ortak ürünün ünite girişi | K1–K6 için ortak giriş ekranı ve ünite gezinmesi |
+| OpenAI Codex | K2 çalışma sayfası ve K2-01 | Doldurulabilir görev şablonu ve ilk karar düğümünün tarayıcı önizlemesi |
 
 # Katkı beyanı
 

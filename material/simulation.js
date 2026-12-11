@@ -10,6 +10,7 @@ const choices = document.querySelector("#choices");
 const feedback = document.querySelector("#feedback");
 const feedbackTitle = document.querySelector("#feedback-title");
 const feedbackText = document.querySelector("#feedback-text");
+const feedbackSource = document.querySelector("#feedback-source");
 const continueButton = document.querySelector("#continue");
 const restartButton = document.querySelector("#restart");
 
@@ -28,11 +29,13 @@ function openUnit(unit, opener) {
 
 function showScene(sceneId) {
   const scene = scenario.scenes[sceneId];
+  const options = scene.choices ?? [];
   sceneTitle.textContent = scene.title;
   scenePrompt.textContent = scene.prompt;
   feedback.hidden = true;
-  continueButton.onclick = null;
-  restartButton.hidden = scene.choices.length > 0;
+  continueButton.hidden = !scene.next;
+  continueButton.onclick = scene.next ? () => showScene(scene.next) : null;
+  restartButton.hidden = Boolean(scene.next) || options.length > 0;
   choices.replaceChildren();
 
   evidence.replaceChildren();
@@ -47,7 +50,7 @@ function showScene(sceneId) {
   }
   evidence.hidden = evidence.childElementCount === 0;
 
-  for (const choice of scene.choices) {
+  for (const choice of options) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice";
@@ -65,8 +68,11 @@ function selectChoice(choice, selectedButton) {
     button.disabled = true;
   }
   feedbackText.textContent = choice.feedback;
+  feedbackSource.textContent = choice.source ? `TMMi reference · ${choice.source}` : "";
+  feedbackSource.hidden = !choice.source;
   continueButton.onclick = () => showScene(choice.next);
   feedback.hidden = false;
+  continueButton.hidden = false;
   feedbackTitle.focus();
 }
 

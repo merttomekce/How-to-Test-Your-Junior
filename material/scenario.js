@@ -2,45 +2,45 @@
 // Team-written TMMi feedback can include its goal, practice and page in the feedback field.
 const scenario = {
   units: [
-    { code: "K1", title: "Politika ve kurumsallaştırma" },
-    { code: "K2", title: "Planlama ve izleme", start: "k2-01" },
-    { code: "K3", title: "Tasarım, yürütme ve ortam" },
-    { code: "K4", title: "Organizasyon ve test süreci altyapısı" },
-    { code: "K5", title: "Gözden geçirme ve işlevsel olmayan test" },
-    { code: "K6", title: "Değerlendirme ve iyileştirme" },
+    { code: "K1", title: "Policy and institutionalization" },
+    { code: "K2", title: "Planning and monitoring", start: "k2-01" },
+    { code: "K3", title: "Design, execution, and environment" },
+    { code: "K4", title: "Organization and test process infrastructure" },
+    { code: "K5", title: "Reviews and non-functional testing" },
+    { code: "K6", title: "Assessment and improvement" },
   ],
   scenes: {
     "k2-01": {
       title: "K2-01 · Test Planning",
-      prompt: "Karar düğümü taslağı. Vaka ve görev içeriği eklendiğinde öğrenen burada kanıtı inceleyip bir karar verecek.",
+      prompt: "Draft decision node. In the finished task, the learner will review evidence from the case and make a decision.",
       evidence: [],
       choices: [
         {
-          label: "Ara sahneyi aç",
-          feedback: "Bu seçim, tamamlamadan önce ek bir sahne açar.",
+          label: "Open the intermediate scene",
+          feedback: "This choice opens an additional scene before the end.",
           next: "k2-detail",
         },
         {
-          label: "Tamamlamaya geç",
-          feedback: "Bu seçim doğrudan bitişe götürür.",
+          label: "Go to the end",
+          feedback: "This choice takes you directly to the end.",
           next: "k2-finish",
         },
       ],
     },
     "k2-detail": {
-      title: "Ara sahne",
-      prompt: "İlk seçiminiz bu sahneyi açtı. Buradan bitişe ilerleyebilirsiniz.",
+      title: "Intermediate scene",
+      prompt: "Your first choice opened this scene. From here, you can continue to the end.",
       choices: [
         {
-          label: "Akışı tamamla",
-          feedback: "Ara sahneyi tamamladınız. Sonraki ekran akışın bitişi.",
+          label: "Complete the preview",
+          feedback: "You completed the intermediate scene. The next screen ends the preview.",
           next: "k2-finish",
         },
       ],
     },
     "k2-finish": {
-      title: "Akış tamamlandı",
-      prompt: "Diğer yolu görmek için baştan başlayabilirsiniz.",
+      title: "Preview complete",
+      prompt: "Start over to explore the other path.",
       choices: [],
     },
   },

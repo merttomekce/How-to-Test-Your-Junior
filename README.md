@@ -1,15 +1,15 @@
 # SENG 440 · TMMi Learning Material Project
 
-Altı kişilik ekip, K1–K6 ünitelerini tek TMMi öğrenme materyalinde geliştiriyor. [OKF dizini](okf/index.md) ders gereksinimlerini ve kayıt, tasarım, pilot, teslim ve beyan şablonlarını bir araya getirir.
+A six-person team is developing one TMMi learning material covering units K1–K6. The [OKF index](okf/index.md) brings together the course requirements and the registration, design, pilot, submission, and declaration templates.
 
-1. [Kayıt sayfasını](okf/registration.md) ünite sorumluları, ders kaydı bilgileri ve formun gönderim durumu ile tamamlayın.
-2. Kayıt formu gönderildikten sonra [tasarım](okf/design.md) ile [ölçme ve pilot](okf/pilot.md) sayfalarını doldurun.
-3. [Teslim kontrol listesinden](okf/submission.md) beş teslim kalemini ve sınıf demosunu takip edin.
+1. Complete the [registration page](okf/registration.md) with unit owners, course registration details, and the submission status of the form.
+2. Once the registration form has been submitted, fill in the [design](okf/design.md) and [assessment and pilot](okf/pilot.md) pages.
+3. Use the [submission checklist](okf/submission.md) to track all five deliverables and the class demo.
 
-## Dallanan simülasyon
+## Branching simulation
 
-Depoyu ZIP olarak indirin veya klonlayın. `material/index.html` dosyasını tarayıcıda açın. Kurulum veya sunucu gerekmez.
+Download the repository as a ZIP or clone it. Open `material/index.html` in your browser. No installation or server is required.
 
-Ortak girişte altı ünite listelenir. K2 önizlemesi, ilk karar düğümü K2-01'den açılır. Görevin içeriğini [K2 çalışma sayfasında](okf/k2.md) hazırlayıp [senaryo dosyasındaki](material/scenario.js) `k2-01` sahnesine aktarın. Bir ünitenin ilk sahnesinin kimliği `start` alanına yazıldığında ünite giriş ekranından açılır.
+The shared entry screen lists all six units. The K2 preview starts at decision node K2-01. Draft the task in the [K2 worksheet](okf/k2.md), then transfer it to the `k2-01` scene in the [scenario file](material/scenario.js). To make a unit available from the entry screen, set its `start` field to the ID of its first scene.
 
-OKF paketi `okf/` klasöründedir. Markdown dosyaları GitHub'da veya yerelde açılabilir.
+The OKF bundle is in `okf/`. Open the Markdown files on GitHub or locally.

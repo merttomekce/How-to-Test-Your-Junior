@@ -1,41 +1,41 @@
 ---
 type: Template
-title: Ölçme ve pilot
-description: Ön test, son test, anonim gözlemler ve revizyonlar.
+title: Assessment and pilot
+description: Pre-test, post-test, anonymous observations, and revisions.
 status: draft
 sources:
   - id: course-brief
-    resource: SENG 440 – TMMi Learning Material Project (ders PDF'i, 3 Kasım 2026)
+    resource: SENG 440 – TMMi Learning Material Project (course brief, 3 November 2026)
 ---
 
-# Ön test ve son test
+# Pre-test and post-test
 
-MR8 için en az 8 soru, [öğrenme çıktısı](design.md) eşleştirmesi ve cevap anahtarı hazırlayın.[^course-brief]
+For MR8, prepare at least eight questions, map them to the [learning outcomes](design.md), and include an answer key.[^course-brief]
 
-| Soru ID | Ön test / son test | Çıktı ID | Soru | Doğru cevap ve puanlama |
+| Question ID | Pre-test or post-test | Outcome ID | Question | Correct answer and scoring |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-# Pilot planı
+# Pilot plan
 
-Pilot 12. haftadan önce co-group'taki diğer ekiple yapılır. Katılımcı sayısı en az 3 olmalı. Gerekirse ek katılımcı eklenebilir. Sonuçları ve gözlemleri isim kullanmadan kaydedin.[^course-brief]
+Run the pilot with the other team in the co-group before Week 12. Include at least three participants. Recruit additional participants if needed. Record results and observations anonymously.[^course-brief]
 
-| Alan | Plan |
+| Field | Plan |
 | --- | --- |
-| Tarih ve pilotu yürütecek ekip üyesi | |
-| Katılacak ekip ve toplam kişi sayısı | |
-| Materyal sürümü ve test akışı | |
+| Date and team member running the pilot | |
+| Participating team and total headcount | |
+| Material version and test procedure | |
 
-# Pilot sonuçları ve revizyonlar
+# Pilot results and revisions
 
-| Anonim katılımcı kodu | Ön test puanı | Son test puanı | Süre (dk.) | Gözlem veya zorlanılan görev |
+| Anonymous participant code | Pre-test score | Post-test score | Duration (min) | Observation or task the participant struggled with |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-| Bulgu | Yapılan değişiklik | İlgili görev veya dosya |
+| Finding | Revision made | Related task or file |
 | --- | --- | --- |
 | | | |
 
-Ön ve son test sonuçlarını, gözlemleri ve değişiklik gerekçelerini [tasarım dosyasına](submission.md) ekleyin. Sınıf demosunda sonuç ve revizyonları özetleyin.
+Include the pre-test and post-test results, observations, and reasons for revisions in the [design document](submission.md). Summarize the results and revisions in the class demo.
 
-[^course-brief]: Proje yönergesi, s. 6–10.
+[^course-brief]: Course brief, pp. 6–10.

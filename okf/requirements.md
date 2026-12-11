@@ -1,52 +1,52 @@
 ---
 type: Reference
-title: Ders gereksinimleri
-description: MR1–MR10, takvim ve değerlendirme ölçütleri.
+title: Course requirements
+description: MR1–MR10, schedule, and grading criteria.
 tags: [seng-440, tmmi]
 sources:
   - id: course-brief
-    resource: SENG 440 – TMMi Learning Material Project (ders PDF'i, 3 Kasım 2026)
-    title: SENG 440 proje yönergesi
+    resource: SENG 440 – TMMi Learning Material Project (course brief, 3 November 2026)
+    title: SENG 440 course brief
 ---
 
-# Minimum gereksinimler
+# Minimum requirements
 
-Proje, 2–3 kişilik ekiplerce yürütülür ve dönem notunun %25'ini oluşturur. Bir minimum gereksinim eksikse proje notu en fazla 60/100 olur.[^course-brief]
+The course brief specifies teams of two to three and assigns the project 25% of the term grade. A missing minimum requirement caps the project grade at 60/100.[^course-brief]
 
-| Kod | Ders koşulu | Çalışma sayfası |
+| Code | Course requirement | Worksheet |
 | --- | --- | --- |
-| MR1 | 6. haftada ekip, co-group, üyeler, üniteler ve materyal türü kaydedilir. Co-group ekipleri K1–K6'yı çakışmadan paylaşır. | [Kayıt](registration.md) |
-| MR2 | Hedef öğrenen tanımlanır ve materyali tek başına 30–45 dakikada tamamlayabilir. | [Tasarım](design.md) |
-| MR3 | 3–5 ölçülebilir öğrenme çıktısı yazılır. En az ikisi uygulama, analiz veya değerlendirme düzeyindedir. | [Tasarım](design.md) |
-| MR4 | Her içerik öğesi resmî TMMi v2.0 veya TAMAR metnindeki süreç alanı, hedef, pratik ve sayfayla eşleştirilir. Her seçilen ünitede en az iki hedef görevle derinleştirilir. | [Tasarım](design.md) |
-| MR5 | Ekibin yazdığı özgün, kurgusal vakada en az 6 kanıt bulunur. | [Tasarım](design.md) |
-| MR6 | Öğrenenin etkin olarak karar verdiği veya işlem yaptığı en az 6 görev noktası bulunur. | [Tasarım](design.md) |
-| MR7 | Her görev gerekçeli ve TMMi dayanaklı geri bildirim verir. En az 3 yaygın kavram yanılgısı işlenir ve açıklanır. | [Tasarım](design.md) |
-| MR8 | Öğrenme çıktılarına eşlenmiş en az 8 soruluk ön test/son test ve cevap anahtarı hazırlanır. | [Ölçme ve pilot](pilot.md) |
-| MR9 | 12. haftadan önce co-group'taki diğer ekiple en az 3 kişilik pilot yapılır. Anonim sonuçlar, gözlemler ve revizyonlar belgelenir. | [Ölçme ve pilot](pilot.md) |
-| MR10 | Beş teslim kalemi yüklenir. Materyal bağlantısı çalışır, düzenlenebilir kaynak dosyalar eklenir. | [Teslim](submission.md) |
+| MR1 | Register the team, co-group, members, units, and material type in Week 6. Teams in each co-group cover K1–K6 without overlap. | [Registration](registration.md) |
+| MR2 | Define the target learner, who must be able to complete the material independently in 30–45 minutes. | [Design](design.md) |
+| MR3 | Write 3–5 measurable learning outcomes. At least two must be at the apply, analyze, or evaluate level. | [Design](design.md) |
+| MR4 | Map each content item to its process area, goal, practice, and page in the official TMMi v2.0 or TAMAR text. Cover at least two goals in each selected unit in depth through tasks. | [Design](design.md) |
+| MR5 | Include at least six pieces of evidence in an original, fictional case written by the team. | [Design](design.md) |
+| MR6 | Include at least six decision or task points where the learner takes an active role. | [Design](design.md) |
+| MR7 | Explain the reasoning and TMMi basis for each task's feedback. Build in and explain at least three common misconceptions. | [Design](design.md) |
+| MR8 | Prepare a pre-test and post-test with at least eight questions mapped to learning outcomes and an answer key. | [Assessment and pilot](pilot.md) |
+| MR9 | Run a pilot with the other team in the co-group before Week 12, with at least three participants. Document anonymous results, observations, and revisions. | [Assessment and pilot](pilot.md) |
+| MR10 | Upload all five deliverables. Check that the material link works and attach editable source files. | [Submission](submission.md) |
 
-# Takvim
+# Schedule
 
-| Zaman | İş |
+| When | Work |
 | --- | --- |
-| 6. hafta | Kayıt formunu gönder. Yönergeye göre materyal geliştirme form gönderildikten sonra başlar. |
-| 6–11. haftalar | Materyali geliştir, pilotu yürüt ve bulgulara göre revize et. |
-| 12. hafta, dersten önce | Beş kalemi yükle. |
-| 12–13. haftalar | En fazla 15 dakikalık sınıf demosu yap. Demoya katılım bireysel proje notu için zorunludur. |
+| Week 6 | Submit the registration form. The course brief places material development after submission of the form. |
+| Weeks 6–11 | Develop the material, run the pilot, and revise it based on the findings. |
+| Week 12, before class | Upload all five deliverables. |
+| Weeks 12–13 | Give a class demo of up to 15 minutes. Demo attendance is required to receive an individual project grade. |
 
-Ücretsiz araç kullanılır. Öğrenen materyali bağlantıdan veya dosyadan kurulum gerektirmeden açabilmelidir. Sunum, video, özet ve çoktan seçmeli test tek başına aktif materyal koşulunu karşılamaz. Rotaşa ders örneğidir. Projenin vakası ekibin özgün kurgusu olmalıdır.[^course-brief]
+Use free tools. Learners must be able to open the material from a link or file without installing anything. Slides, videos, summaries, and multiple-choice tests can support the learning material. Include tasks that require active decisions or actions. Rotaşa is the course example. Write an original fictional case for the project.[^course-brief]
 
-# Değerlendirme
+# Grading
 
-| Ölçüt | Puan |
+| Criterion | Points |
 | --- | ---: |
-| TMMi doğruluğu ve derinliği | 30 |
-| Öğrenme tasarımı ve hizalama | 25 |
-| Pilot, ölçme ve demo | 20 |
-| Vaka ve kanıt tasarımı | 15 |
-| Kullanılabilirlik ve dokümantasyon | 10 |
+| TMMi content accuracy and depth | 30 |
+| Learning design and alignment | 25 |
+| Pilot, assessment, and demo | 20 |
+| Case and evidence design | 15 |
+| Usability and documentation | 10 |
 
-Ölçüt düzeyleri Excellent (≥90%), Good (75–89%), Needs improvement (50–74%) ve Insufficient (<50%). Demo yanıtları ve katkı beyanına göre ekip notu kişi bazında en fazla %15 değişebilir.[^course-brief]
+Rubric levels are Excellent (≥90%), Good (75–89%), Needs Improvement (50–74%), and Insufficient (<50%). Demo answers and the contribution statement may adjust the team grade by up to 15% for each person.[^course-brief]
 
-[^course-brief]: Proje yönergesi, s. 1–2, 4–10.
+[^course-brief]: Course brief, pp. 1–2, 4–10.

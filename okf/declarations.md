@@ -1,36 +1,37 @@
 ---
 type: Template
-title: Beyanlar
-description: AI kullanımı, ekip katkıları ve isteğe bağlı yeniden kullanım izni.
+title: Declarations
+description: AI use, team contributions, and optional permission for reuse.
 status: draft
 sources:
   - id: course-brief
-    resource: SENG 440 – TMMi Learning Material Project (ders PDF'i, 3 Kasım 2026)
+    resource: SENG 440 – TMMi Learning Material Project (course brief, 3 November 2026)
 ---
 
-# AI kullanım kaydı
+# AI use record
 
-Ders yönergesi dil düzenleme, görsel üretimi ve kodlamada AI kullanımına izin verir. TMMi eşleştirmesi, kanıtlar, uzman cevapları ve kavram yanılgıları ekibin özgün çalışmasıdır. Kullanılan her aracı, kullanıldığı yeri ve amacı teslim beyanına yazın.[^course-brief]
+The course brief allows AI for language editing, image generation, and coding. The team develops the TMMi mapping, evidence, expert answers, and misconceptions. Record each tool, where it was used, and its purpose in the submission declaration.[^course-brief]
 
-| Araç | Nerede | Ne için |
+| Tool | Where | Purpose |
 | --- | --- | --- |
-| OpenAI Codex | GitHub deposu ve OKF başlangıç paketi | Depo kurulumu, PDF'deki gereksinimleri çalışma sayfalarına aktarma ve boş şablon hazırlama |
-| OpenAI Codex | Dallanan simülasyon önizlemesi ve OKF çalışma sayfaları | Tarayıcı arayüzü, örnek gezinme akışı, ekip kararlarının kaydı ve K2 görev planının düzenlenmesi |
-| OpenAI Codex | Ortak ürünün ünite girişi | K1–K6 için ortak giriş ekranı ve ünite gezinmesi |
-| OpenAI Codex | K2 çalışma sayfası ve K2-01 | Doldurulabilir görev şablonu ve ilk karar düğümünün tarayıcı önizlemesi |
+| OpenAI Codex | GitHub repository and OKF starter bundle | Set up the repository, transferred requirements from the course PDF to the worksheets, and prepared blank templates |
+| OpenAI Codex | Branching simulation preview and OKF worksheets | Built the browser interface and sample navigation, recorded team decisions, and organized the K2 task plan |
+| OpenAI Codex | Shared unit entry screen | Built the K1–K6 entry screen and unit navigation |
+| OpenAI Codex | K2 worksheet and K2-01 | Prepared a fillable task template and built the browser preview of the first decision node |
+| OpenAI Codex | README, OKF worksheets, and simulation interface | Translated the existing project content into English |
 
-# Katkı beyanı
+# Contribution statement
 
-[Kayıt sayfasındaki](registration.md) rolleri ve her üyenin baştan sona sahip olduğu en az iki görevi kaydedin.[^course-brief]
+Record the roles from the [registration page](registration.md) and the two or more tasks each member owns from start to finish.[^course-brief]
 
-| Üye | Rol | Sahip olduğu görev ID'leri | Diğer somut katkılar |
+| Member | Role | Task IDs owned | Other contributions |
 | --- | --- | --- | --- |
 | | | | |
 
-# Yeniden kullanım izni
+# Permission for reuse
 
-İzin isteğe bağlıdır. Sonraki dönemlerde kullanım için ekibin yazılı izni alınır ve ekip üyelerine atıf yapılır. İzin vermek notu etkilemez.[^course-brief]
+Reuse permission is optional. Reuse in later terms requires written permission from the team and credits team members by name. The decision has no effect on the grade.[^course-brief]
 
-Ekip kararı: Henüz kaydedilmedi.
+Team decision pending.
 
-[^course-brief]: Proje yönergesi, s. 6–10.
+[^course-brief]: Course brief, pp. 6–10.

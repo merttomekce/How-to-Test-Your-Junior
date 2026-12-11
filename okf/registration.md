@@ -1,27 +1,27 @@
 ---
 type: Template
-title: Ekip ve kapsam kaydı
-description: Co-group, K1–K6, kayıt formu ve ekip rolleri.
+title: Team and scope registration
+description: Co-group, K1–K6, registration form, and team roles.
 status: draft
 sources:
   - id: course-brief
-    resource: SENG 440 – TMMi Learning Material Project (ders PDF'i, 3 Kasım 2026)
+    resource: SENG 440 – TMMi Learning Material Project (course brief, 3 November 2026)
 ---
 
-# Ortak ürün ve ders kaydı
+# Shared material and course registration
 
-| Alan | Kayıt |
+| Field | Record |
 | --- | --- |
-| Ortak ürün | Tek TMMi öğrenme materyali |
-| Ana akış | Dallanan simülasyon |
-| Ürün ekibi | 6 kişi |
-| Ürün kapsamı | K1–K6 |
-| Ders kaydındaki co-group ve takım numaraları | |
-| Kayıt formunun gönderim durumu ve tarihi | Henüz doğrulanmadı |
+| Shared material | One TMMi learning material |
+| Main flow | Branching simulation |
+| Project team | Six members |
+| Shared scope | K1–K6 |
+| Co-group and team IDs in the course registration | |
+| Registration form submission status and date | Unconfirmed |
 
-## Ünite sorumluları
+## Unit owners
 
-| Ünite | Sorumlu |
+| Unit | Owner |
 | --- | --- |
 | K1 | |
 | [K2](k2.md) | Mert |
@@ -30,29 +30,29 @@ sources:
 | K5 | |
 | K6 | |
 
-# Ders yönergesindeki kapsam ve format
+# Scope and format in the course brief
 
-Ders kaydında iki ekipli co-group'ta ekip başına 3 ünite, üç ekipli co-group'ta 2 ünite seçilir. Üniteler çakışmadan K1–K6'yı kapsar. Yönerge K6 seçen ekipten dallanan simülasyon dışında bir format ister. Ortak üründeki K6 bölümünün formatı ders kaydına göre netleştirilecek. Seviye 4 ve 5 kısa bağlam bilgisiyle sınırlıdır.[^course-brief]
+For course registration, each team selects three units in a two-team co-group or two units in a three-team co-group. The assignments cover K1–K6 with no overlap. The course brief asks the team selecting K6 to use a format other than a branching simulation. Confirm the format of the shared material's K6 section against the course registration. Include Levels 4 and 5 only as brief context.[^course-brief]
 
-| Kod | Kapsam | Süreç alanları veya dayanak |
+| Code | Scope | Process areas or basis |
 | --- | --- | --- |
-| K1 | Politika ve kurumsallaştırma | 2.1 Test Policy and Strategy · 2.6 Implementation and Habit |
-| K2 | Planlama ve izleme | 2.2 Test Planning · 2.3 Test Monitoring and Control |
-| K3 | Tasarım, yürütme ve ortam | 2.4 Test Design and Execution · 2.5 Test Environment |
-| K4 | Organizasyon ve test süreci altyapısı | Level 3 Test Organization · Test Training Program · Test Lifecycle and Integration |
-| K5 | Gözden geçirme ve işlevsel olmayan test | Level 3 Peer Reviews · Non-functional Testing |
-| K6 | Değerlendirme ve iyileştirme | TAMAR planlama, kanıt, derecelendirme, olgunluk seviyesi kararı ve iyileştirme önerisi |
+| K1 | Policy and institutionalization | 2.1 Test Policy and Strategy · 2.6 Implementation and Habit |
+| K2 | Planning and monitoring | 2.2 Test Planning · 2.3 Test Monitoring and Control |
+| K3 | Design, execution, and environment | 2.4 Test Design and Execution · 2.5 Test Environment |
+| K4 | Organization and test process infrastructure | Level 3 Test Organization · Test Training Program · Test Lifecycle and Integration |
+| K5 | Reviews and non-functional testing | Level 3 Peer Reviews · Non-functional Testing |
+| K6 | Assessment and improvement | TAMAR planning, evidence, rating, maturity level decision, and improvement recommendation |
 
-# Ekip rolleri
+# Team roles
 
-| Rol | Sorumluluk | Üye |
+| Role | Responsibility | Member |
 | --- | --- | --- |
-| İçerik | TMMi doğruluğu, eşleştirme, uzman cevapları ve kanıtların uygunluğu | |
-| Tasarım ve geliştirme | Görev mekaniği, akış ve materyalin yapımı | |
-| Ölçme ve pilot | Ön test/son test, pilot ve demo bulguları | |
+| Content | TMMi accuracy, mapping, expert answers, and suitability of evidence | |
+| Design and development | Task mechanics, flow, and implementation | |
+| Assessment and pilot | Pre-test and post-test, pilot, and demo findings | |
 
-İki kişilik ekipte bir üye iki rol alır. Her üye en az iki görevin içeriğini baştan sona sahiplenir ve [katkı beyanına](declarations.md) işler.[^course-brief]
+In a two-person team, one member takes two roles. Each member owns the content of at least two tasks from start to finish and records them in the [contribution statement](declarations.md).[^course-brief]
 
-Kayıt gönderimini doğruladıktan sonra [materyal tasarımı](design.md) üzerinde çalışın.
+Once the registration submission is confirmed, begin work on the [material design](design.md).
 
-[^course-brief]: Proje yönergesi, s. 3–4, 6–7.
+[^course-brief]: Course brief, pp. 3–4, 6–7.

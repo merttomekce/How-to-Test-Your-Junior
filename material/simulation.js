@@ -89,7 +89,7 @@ for (const unit of scenario.units) {
     const status = document.createElement("span");
     row.className = "unit-row";
     status.className = "unit-status";
-    status.textContent = "Hazırlanıyor";
+    status.textContent = "In development";
     row.append(code, title, status);
     item.append(row);
   }

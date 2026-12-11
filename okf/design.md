@@ -1,66 +1,66 @@
 ---
 type: Template
-title: Materyal tasarımı
-description: Tasarım kartı, TMMi eşleştirmesi ve öğrenme hizalaması.
+title: Material design
+description: Design card, TMMi mapping, and learning alignment.
 status: draft
 sources:
   - id: course-brief
-    resource: SENG 440 – TMMi Learning Material Project (ders PDF'i, 3 Kasım 2026)
+    resource: SENG 440 – TMMi Learning Material Project (course brief, 3 November 2026)
 ---
 
-# Tasarım kartı
+# Design card
 
-| Bileşen | Ekibin dolduracağı alan |
+| Component | Team input |
 | --- | --- |
-| Hedef öğrenen ve bağlam | Ön bilgi, kullanım koşulu ve 30–45 dakikalık bireysel akış. Öğrenen profili en fazla yarım sayfa. Varsayılan profil, yazılım testi dersi almış ve TMMi'yi bilmeyen öğrenci veya yeni test mühendisi. Başka profil seçilirse gerekçe ekleyin. |
-| Kapsam | [Ortak ürünün kapsamı](registration.md) K1–K6. Ünite sorumluları süreç alanlarının amaçlarını ve hedeflerini yazacak. |
-| Öğrenme çıktıları | 3–5 ölçülebilir çıktı. En az ikisi uygulama, analiz veya değerlendirme düzeyinde. |
-| TMMi içeriği | Aşağıdaki resmî kaynak eşleştirmesi. |
-| Vaka ve kanıtlar | Üniteler ortak kurgusal şirketi, tetikleyici olayı ve öğrenen rolünü kullanır. Teslim kapsamında en az 6 özgün kanıt gerekir. |
-| Görev mekaniği | Ortak girişten açılan üniteler kanıt, karar, gerekçeli geri bildirim ve seçime bağlı sahneler kullanır. Teslim kapsamında en az 6 etkin görev noktası gerekir. K6 formatı [ders kaydına](registration.md) göre netleştirilecek. |
-| Geri bildirim ve kavram yanılgıları | Her görevin gerekçeli geri bildirimi ve en az 3 yanılgı için tablo. |
-| Ölçme ve pilot | [Ön test, son test ve pilot notları](pilot.md). |
+| Target learner and context | Prior knowledge, conditions of use, and a 30–45 minute individual session. Keep the learner profile to half a page. The default learner is a student who has taken software testing and is new to TMMi, or a newly hired test engineer. Justify any other profile. |
+| Scope | The [shared material](registration.md) covers K1–K6. Unit owners describe the purposes and goals of their process areas. |
+| Learning outcomes | Write 3–5 measurable outcomes. At least two must be at the apply, analyze, or evaluate level. |
+| TMMi content | Use the reference mapping below. |
+| Case and evidence | Units share a fictional company, triggering incident, and learner role. Include at least six original evidence items in the submission. |
+| Task mechanics | Units open from a shared entry screen and use evidence, decisions, reasoned feedback, and scenes that follow from the learner's choices. Include at least six active task points in the submission. Confirm the K6 format against the [course registration](registration.md). |
+| Feedback and misconceptions | Explain the reasoning behind the feedback for each task and record at least three misconceptions. |
+| Assessment and pilot | Record the [pre-test, post-test, and pilot notes](pilot.md). |
 
-Yönerge tasarım kartını ve hizalama tablosunu birlikte ister.[^course-brief]
+The course brief requires both the design card and the alignment table.[^course-brief]
 
-## K2 başlangıç planı
+## K2 starter plan
 
-[K2 çalışma sayfası](k2.md), Test Planning ve Test Monitoring and Control hedeflerini, görev taslaklarını ve ölçme bağlantılarını bir araya getirir.
+The [K2 worksheet](k2.md) brings together the Test Planning and Test Monitoring and Control goals, draft tasks, and assessment links.
 
-## Öğrenme hizalaması
+## Learning alignment
 
-Her çıktı için bir satır açın. Satırda TMMi dayanağı, görev, geri bildirim ve test sorusu birlikte izlenebilmeli.
+Add one row per outcome. Connect the TMMi basis, task, feedback, and assessment question in each row.
 
-| Çıktı ve Bloom düzeyi | TMMi dayanağı | Görev | Geri bildirim ve yanılgı | Test sorusu |
+| Outcome and Bloom's level | TMMi basis | Task | Feedback and misconception | Assessment question |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-## TMMi eşleştirmesi
+## TMMi mapping
 
-Derste paylaşılan TMMi v2.0 ve TAMAR nüshalarını kullanın. Her seçilen üniteden en az iki hedefi görevle işleyin. TMMi Foundation yayınlarına [Framework Model v2.0](https://www.tmmi.org/download/tmmi-framework-model-v2-0/) ve [TAMAR](https://www.tmmi.org/download/tmmi-assessment-method-application-requirements/) sayfalarından erişilebilir. Sayfa numaralarını derste kullanılan nüshadan kaydedin.
+Use the copies of TMMi v2.0 and TAMAR shared in class. Cover at least two goals in depth through tasks in each selected unit. The TMMi Foundation publishes the [Framework Model v2.0](https://www.tmmi.org/download/tmmi-framework-model-v2-0/) and [TAMAR](https://www.tmmi.org/download/tmmi-assessment-method-application-requirements/). Record page numbers from the copy used in class.
 
-| İçerik veya görev ID | Ünite | Süreç alanı | Hedef | Pratik veya TAMAR maddesi | Kaynak, sürüm ve sayfa |
+| Content or task ID | Unit | Process area | Goal | Practice or TAMAR clause | Source, version, and page |
 | --- | --- | --- | --- | --- | --- |
 | | | | | | |
 
-## Vaka, kanıt ve görev akışı
+## Case, evidence, and task flow
 
-Şirket profili, tetikleyici olay ve öğrenenin rolü ekip tarafından yazılacak. Kanıtları ve görevleri aşağıdaki tablolarda birbirine bağlayın.
+Write the company profile, triggering incident, and role of the learner as a team. Connect evidence and tasks using the tables below.
 
-| Kanıt ID | Tür | Kurgusal belge, gözlem veya veri | Bağlı görev |
+| Evidence ID | Type | Fictional document, observation, or data | Linked task |
 | --- | --- | --- | --- |
 | | | | |
 
-| Görev ID | Öğrenenin kararı veya eylemi | Kanıt ID | Uzman cevabı, gerekçe ve TMMi dayanağı | Akıştaki sonraki adım |
+| Task ID | Learner's decision or action | Evidence ID | Expert answer, rationale, and TMMi basis | Next step in the flow |
 | --- | --- | --- | --- | --- |
 | | | | | |
 
-## Kavram yanılgıları
+## Misconceptions
 
-| Yanılgı | Ortaya çıktığı görev | Öğrenenin göreceği açıklama ve TMMi dayanağı |
+| Misconception | Task where it appears | Explanation shown to the learner and TMMi basis |
 | --- | --- | --- |
 | | | |
 
-TMMi eşleştirmesi, kanıtlar, uzman cevapları ve kavram yanılgıları [ekibin özgün çalışması](declarations.md) olmalıdır.[^course-brief]
+The team authors the [TMMi mapping, evidence, expert answers, and misconceptions](declarations.md).[^course-brief]
 
-[^course-brief]: Proje yönergesi, s. 2–6, 8–10.
+[^course-brief]: Course brief, pp. 2–6, 8–10.

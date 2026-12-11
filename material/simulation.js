@@ -1,3 +1,8 @@
+const unitPicker = document.querySelector("#unit-picker");
+const units = document.querySelector("#units");
+const simulation = document.querySelector("#simulation");
+const activeUnit = document.querySelector("#active-unit");
+const returnButton = document.querySelector("#return-to-units");
 const sceneTitle = document.querySelector("#scene-title");
 const scenePrompt = document.querySelector("#scene-prompt");
 const evidence = document.querySelector("#evidence");
@@ -8,7 +13,20 @@ const feedbackText = document.querySelector("#feedback-text");
 const continueButton = document.querySelector("#continue");
 const restartButton = document.querySelector("#restart");
 
-function showScene(sceneId, moveFocus = true) {
+function openUnit(unit, opener) {
+  unitPicker.hidden = true;
+  simulation.hidden = false;
+  activeUnit.textContent = `${unit.code} · ${unit.title}`;
+  restartButton.onclick = () => showScene(unit.start);
+  returnButton.onclick = () => {
+    simulation.hidden = true;
+    unitPicker.hidden = false;
+    opener.focus();
+  };
+  showScene(unit.start);
+}
+
+function showScene(sceneId) {
   const scene = scenario.scenes[sceneId];
   sceneTitle.textContent = scene.title;
   scenePrompt.textContent = scene.prompt;
@@ -38,9 +56,7 @@ function showScene(sceneId, moveFocus = true) {
     choices.append(button);
   }
 
-  if (moveFocus) {
-    sceneTitle.focus();
-  }
+  sceneTitle.focus();
 }
 
 function selectChoice(choice, selectedButton) {
@@ -54,5 +70,28 @@ function selectChoice(choice, selectedButton) {
   feedbackTitle.focus();
 }
 
-restartButton.addEventListener("click", () => showScene(scenario.start));
-showScene(scenario.start, false);
+for (const unit of scenario.units) {
+  const item = document.createElement("li");
+  const code = document.createElement("span");
+  const title = document.createElement("span");
+  code.className = "unit-code";
+  code.textContent = unit.code;
+  title.textContent = unit.title;
+  if (unit.start) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "unit-row unit-button";
+    button.append(code, title);
+    button.addEventListener("click", () => openUnit(unit, button));
+    item.append(button);
+  } else {
+    const row = document.createElement("div");
+    const status = document.createElement("span");
+    row.className = "unit-row";
+    status.className = "unit-status";
+    status.textContent = "Hazırlanıyor";
+    row.append(code, title, status);
+    item.append(row);
+  }
+  units.append(item);
+}

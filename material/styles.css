@@ -90,6 +90,59 @@ h3 {
   font-size: 1rem;
 }
 
+.units {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+}
+
+.units li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.unit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.65rem;
+  row-gap: 0.15rem;
+  padding: 0.7rem 0.5rem;
+}
+
+.unit-code {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.unit-status {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.unit-button {
+  width: 100%;
+  color: var(--ink);
+  background: #e6ebdf;
+  border: 0;
+  border-inline-start: 3px solid var(--ink);
+  text-align: left;
+}
+
+.unit-button:hover {
+  background: #d9e3d4;
+}
+
+.return {
+  margin: -0.3rem 0 0.7rem;
+  padding-inline: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .choices {
   display: grid;
   gap: 0.65rem;

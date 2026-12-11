@@ -8,23 +8,31 @@ sources:
     resource: SENG 440 – TMMi Learning Material Project (ders PDF'i, 3 Kasım 2026)
 ---
 
-# Kayıt bilgileri
+# Ortak ürün ve ders kaydı
 
-| Alan | Ekibin kaydı |
+| Alan | Kayıt |
 | --- | --- |
-| Co-group ve takım numarası | |
-| Üyeler (2–3 kişi) | |
-| Co-group içindeki ekip sayısı | 3 ekip, ekip başına 2 kişi |
-| Diğer ekiplerin üniteleri | |
-| Bu ekibin üniteleri | K2 ve K3 |
-| Materyal türü | Dallanan simülasyon (ekibin çalışma tercihi) |
+| Ortak ürün | Tek TMMi öğrenme materyali |
+| Ana akış | Dallanan simülasyon |
+| Ürün ekibi | 6 kişi |
+| Ürün kapsamı | K1–K6 |
+| Ders kaydındaki co-group ve takım numaraları | |
 | Kayıt formunun gönderim durumu ve tarihi | Henüz doğrulanmadı |
 
-K2'yi Mert üstleniyor. K3'ün sorumlusu ekip içinde teyit edilecek.
+## Ünite sorumluları
 
-# Kapsam menüsü
+| Ünite | Sorumlu |
+| --- | --- |
+| K1 | |
+| K2 | Mert |
+| K3 | |
+| K4 | |
+| K5 | |
+| K6 | |
 
-İki ekipli co-group'ta ekip başına 3 ünite, üç ekipli co-group'ta 2 ünite seçilir. Üniteler çakışmadan K1–K6'yı kapsar. K6 seçen ekip dallanan simülasyon dışındaki bir formatı kullanır. Seviye 4 ve 5 kısa bağlam bilgisiyle sınırlıdır.[^course-brief]
+# Ders yönergesindeki kapsam ve format
+
+Ders kaydında iki ekipli co-group'ta ekip başına 3 ünite, üç ekipli co-group'ta 2 ünite seçilir. Üniteler çakışmadan K1–K6'yı kapsar. Yönerge K6 seçen ekipten dallanan simülasyon dışında bir format ister. Ortak üründeki K6 bölümünün formatı ders kaydına göre netleştirilecek. Seviye 4 ve 5 kısa bağlam bilgisiyle sınırlıdır.[^course-brief]
 
 | Kod | Kapsam | Süreç alanları veya dayanak |
 | --- | --- | --- |

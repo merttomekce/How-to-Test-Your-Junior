@@ -1,15 +1,222 @@
-# SENG 440 · TMMi Learning Material Project
+# How to Test Your Junior?
 
-A six-person team is developing one TMMi learning material covering units K1–K6. The [OKF index](okf/index.md) brings together the course requirements and the registration, design, pilot, submission, and declaration templates.
+**SENG 440 · Master game design and development guide**
 
-1. Complete the [registration page](okf/registration.md) with unit owners, course registration details, and the submission status of the form.
-2. Once the registration form has been submitted, fill in the [design](okf/design.md) and [assessment and pilot](okf/pilot.md) pages.
-3. Use the [submission checklist](okf/submission.md) to track all five deliverables and the class demo.
+You arrive outside **Popstar Games** on your first day as a junior employee. The studio is about to launch **Grand Test Auto**. A playtester loaded a checkpoint midway through a city mission and the next objective vanished from the map. Can the player still progress if they know where to go? With one test window left, the Project Manager needs a release recommendation backed by results from the right build.
 
-## Branching simulation
+[Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-Download the repository as a ZIP or clone it. Open `material/index.html` in your browser. No installation or server is required.
+> **Project status** — This README is the shared design for all six units. The current browser prototype contains a K1–K6 menu and a playable K2 navigation preview using an older ticketing case. The studio, movement, roles, evidence and endings below are planned features.
 
-The shared entry screen lists all six units. Every K2 preview route takes the learner through K2-01 and K2-02. Draft these tasks in the [K2 worksheet](okf/k2.md), then transfer them to the [K2 scenario file](material/k2.js). The [shared scenario file](material/scenario.js) uses each unit's `start` field to open its first scene.
+## Building and controls
 
-The OKF bundle is in `okf/`. Open the Markdown files on GitHub or locally.
+### The walk to work
+
+The game opens on a street outside the studio. The player already controls the junior. A bus stop, passing clouds, trees and a lit studio sign frame a short walk to the front doors. The sign and the pavement lead to reception. A small WASD hint fades after the first movement. Crossing the threshold brings the player into the lobby, facing the receptionist.
+
+At reception, choose one of seven junior jobs and collect a badge. The badge shows the selected role, home floor and first assignment. At the elevator, the player receives a message from the Project Manager.
+
+> “Yesterday a playtester picked up a package, saved at a checkpoint and came back later. The package was still in the car, but the map no longer showed the drop-off point. Can you check today’s build and see if other missions are affected?”
+
+### Visual direction
+
+Use original pixel art with the warmth and readable room layouts of a cozy top-down RPG. *Stardew Valley* is a reference for the outdoor-to-indoor transition and the scale of the rooms. Design the studio’s architecture, characters, furniture, signs and animations specifically for Popstar Games.
+
+- **Outside** — Show the building façade, pavement and street in a slightly elevated view. The camera follows the player and stops at the map edges.
+- **Inside** — Show one floor at a time as a roofless cutaway with connected rooms. A central corridor links the rooms to the elevator. Doorways stay visible, so the player can walk from a meeting room to a desk without opening a room menu.
+- **2.5D depth** — Draw the floors as flat tiles. Show the tops and fronts of desks, cabinets and walls. Use the character’s feet to decide when a chair or colleague should appear in front of them. Fade a tall foreground object if it hides the character.
+- **Orientation** — Give every floor a distinct landmark, a numbered sign and a department name. Repeat the same elevator position and interaction prompt on all eight floors. Use text and symbols alongside color.
+
+### Eight floors
+
+The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor floors.** The elevator sits halfway along the far-right wall of every floor. The floor number matches the unit number throughout K1–K6.
+
+| Button | Department | Rooms and landmarks | What happens here |
+| --- | --- | --- | --- |
+| G | Reception | Front doors, badge desk, directory | Choose a role, receive the incident report and find the elevator. |
+| 1 · K1 | Game Design | City map, design desks, policy board | Define what every mission must restore when a player loads a checkpoint. |
+| 2 · K2 | Production | Planning room, task board, countdown clock | Budget the test window and respond to changing results. |
+| 3 · K3 | Build & Release | Build terminal, save archive, test stations | Prepare a build and reproduce the reported problem. |
+| 4 · K4 | Player Support | Ticket desk, training room, handoff board | Assign responsibility from the first report through retesting. |
+| 5 · K5 | Engineering & Art | Code review table, effects workstation, profiling rig | Review a change and measure how the map performs under load. |
+| 6 · K6 | Quality Assessment | Interview desk, evidence wall, assessment table | Assess the studio’s process and propose a measurable improvement. |
+| 7 | Project Manager’s Office | Assistant’s desk, release meeting room | Present the evidence, recommend a launch decision and see the consequences. |
+
+### Controls
+
+| Input | In the office or on the street | In a panel |
+| --- | --- | --- |
+| **W / A / S / D** | Walk up, left, down or right. | W/S moves through choices or floors. |
+| **E** | Talk to a colleague, inspect a highlighted object or call the elevator. | Confirm a selection or advance dialogue. |
+| **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
+| **Tab** | Open the badge, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
+| **Esc** | Pause the game. | Go back or leave without confirming a choice. |
+
+Walk to the elevator and press **E**. Its panel shows G through 7, the current floor, the next objective and a short label for each department. Select a destination and confirm. The character steps out just to the left of the elevator. Closing the panel keeps the player on the current floor. Freeze walking while a panel is open.
+
+Players can revisit any department without losing evidence. An early visit to the Project Manager reveals which reports are still missing. A blocked test is a valid report, so a player can reach the meeting even when the defect remains unresolved.
+
+## Roles and routes
+
+**One badge, one release, six departments.** The player keeps the same job throughout a run. The selected job determines the first message, the workstation the player operates and which decisions they own. Colleagues handle specialist work on the other floors. The player can question them, request a check or challenge a conclusion.
+
+For example, a Build & Release junior selects the build at the K3 terminal. A Producer visiting the same floor asks the engineer to show the build ID and decides whether to reserve time for another run. Both see the same recorded result.
+
+| Floor | Playable role | Key decision |
+| --- | --- | --- |
+| K1 | Junior Game Designer | What should a player see and be able to do after loading a checkpoint? |
+| K2 | Junior Producer | Which test gets the remaining time? |
+| K3 | Junior Build & Release Engineer | Which build and save can reproduce the report? |
+| K4 | Junior Player Support Specialist | Who owns the next step, and when can the ticket close? |
+| K5 | Junior Game Programmer | Does the proposed change address the observed failure? |
+| K5 | Junior Technical Artist | Is the objective marker visible and within the frame-time budget? |
+| K6 | Junior QA Tester | Which process claims can the studio support with records? |
+
+### How the departments connect
+
+1. **G · Choose a badge.** Start with a briefing from the selected department. Even a K6 starter can open an assessment plan before the test records arrive.
+2. **K1 and K2 · Agree on the target.** Define how mission progress should resume and decide how much time to reserve for verification.
+3. **K3, K4 and K5 · Investigate.** Link the run to the support ticket, review the suspected change and check performance. Missing player steps can send the junior to K4 before K3. A proposed fix can send them back to K3 for a retest.
+4. **K2 and K6 · Review the evidence.** Update the release plan with the actual results. Assess what the records say about the studio’s testing practices.
+5. **7 · Meet the Project Manager.** Give a recommendation, hear the decision and review how earlier choices affected the outcome.
+
+Each decision offers two or three plausible actions. After a choice, show the immediate consequence in the room and record its effect in the notebook. The elevator allows exploration in any order. When a task needs an earlier record, the colleague explains what is missing and points to its source. The notebook distinguishes **pending**, **completed** and **blocked** work. Opening a room alone never completes its task.
+
+### K1 · Junior Game Designer
+
+**Policy and institutionalization** · 2.1 Test Policy and Strategy · 2.6 Implementation and Habit
+
+At the city map, a designer asks, “If you remember the address and can deliver the package without a marker, should the checkpoint test pass?”
+
+- **K1-01 · Set the acceptance rule.** Compare the mission specification with the test policy. Decide which checks to include. Did the game preserve completed steps? Does the map show the current objective? Does reaching the destination advance the mission? K3 records each selected check separately.
+- **K1-02 · Make the check repeatable.** Choose between a one-time chat reminder and a reusable checkpoint checklist with an owner. Check whether the team behind a different mission, picking up a passenger across town, used the same checklist.
+
+**Handoff** — K2 receives the test priorities. K3 receives the expected behavior. K6 can compare the documented policy with the second mission’s records.
+
+### K2 · Junior Producer
+
+**Planning and monitoring** · 2.2 Test Planning · 2.3 Test Monitoring and Control
+
+The production board shows one open test station and a short window before the release meeting.
+
+- **K2-01 · Plan the window.** Divide the available time between an uninterrupted playthrough, a checkpoint reload, a second mission and a possible retest. Name the launch criteria and record anything that will remain uncovered.
+- **K2-02 · Compare the plan with progress.** Reopen the board after K3 and K5 report. If the checkpoint test is blocked, choose whether to recover the save, move another test or recommend delaying launch. Show how the choice affects time and coverage.
+
+**Handoff** — K3 receives a test order. Floor 7 receives the revised plan, the evidence behind it and any risk the Producer recommends accepting.
+
+### K3 · Junior Build & Release Engineer
+
+**Design, execution and environment** · 2.4 Test Design and Execution · 2.5 Test Environment
+
+The Project Manager asks whether the issue also affects the release candidate (RC), the build proposed for launch.
+
+- **K3-01 · Prepare the test station.** Compare yesterday’s build with the RC in the manifest. Check the environment and locate a compatible save made after pickup but before delivery. Restore missing data, run a comparison on the older build or record why the requested test is blocked.
+- **K3-02 · Design the check.** Choose between playing straight through and reloading the checkpoint after pickup. Write down the expected result before running the test. After loading, the package should still be in the car, the map should show the drop-off point and delivering the package should advance the mission.
+- **K3-03 · Run and report.** Compare each observation with the expected result. Record the build ID, environment, save, steps, expected behavior, observations and verdict. Preserve the original run if a fix produces a new build.
+
+**Handoff** — K2 receives the verdict and remaining uncertainty. K4 links the run to the ticket. K5 can investigate which part failed. An uninterrupted playthrough can pass while checkpoint recovery on the RC remains untested.
+
+### K4 · Junior Player Support Specialist
+
+**Organization and test process infrastructure** · Level 3 · Test Organization · Test Training Program · Test Lifecycle and Integration
+
+Two playtesters report a missing destination after loading a checkpoint. One remembered the address and completed the delivery. The other drove to the same address, but the game never registered the delivery.
+
+- **K4-01 · Triage the reports.** Ask for the build, mission, checkpoint and steps taken after loading. Decide whether to link the tickets or investigate the symptoms separately. Name the Project Manager as the escalation contact and assign an owner for the fix.
+- **K4-02 · Teach the handoff.** Walk a new colleague through a sample report. Decide what to capture, who requests a retest and which result allows Support to close the ticket.
+
+**Handoff** — K3 receives reproducible steps. K5 receives the distinct symptoms. K6 receives a record of who followed up and whether a retest took place.
+
+### K5 · Junior Game Programmer or Junior Technical Artist
+
+**Reviews and non-functional testing** · Level 3 · Peer Reviews · Non-functional Testing
+
+Two monitors show the same checkpoint loading. On one, the mission log lists the delivery but the map shows no destination. On the other, the marker appears after a noticeable pause in a crowded district.
+
+- **K5-01 · Review the checkpoint change.** The Programmer compares the proposed change with K1’s rules. Check whether the map refreshes before the game restores the active objective. Request a revision or accept the change with supporting evidence. Record the review finding and its owner.
+- **K5-02 · Profile the map update.** The Technical Artist reloads the same checkpoint under normal and heavy load. Record when the marker appears and compare frame times with the agreed budget. Check separately whether reaching the destination advances the mission.
+
+The selected specialist leads their own task and reviews the colleague’s result. A visitor from another department requests both findings and decides whether they support the same explanation.
+
+**Handoff** — K3 receives a build and retest request if the code changes. K2 receives the open review findings and performance risks. A smoother frame rate alone cannot confirm a functional fix.
+
+### K6 · Junior QA Tester
+
+**Assessment and improvement** · TAMAR · assessment planning, evidence, ratings, maturity level decision and improvement recommendations
+
+At the evidence wall, a lead says, “We test checkpoint recovery in every mission.” The junior can compare that claim with the policy, the delivery and passenger pickup checklists, support tickets, test runs and peer reviews.
+
+- **K6-01 · Check the claim.** Define the assessment scope and compare the interview with independent records. Mark supported claims, contradictions and missing evidence. Request a missing record from the relevant floor or document the gap.
+- **K6-02 · Recommend an improvement.** Explain which ratings the evidence supports and whether a maturity level decision is justified. Choose an improvement, assign an owner and decide how to measure adoption in the next release.
+
+**Handoff** — The Project Manager receives the assessment rationale and one follow-up action. A successful delivery test tells the team little about how consistently other mission teams check saved progress.
+
+## Release meeting
+
+The Project Manager asks two questions. **Can we launch with the current checkpoint system? What should we change before the next release?** The first answer draws on the current build and launch criteria. The second draws on K6’s assessment.
+
+| Evidence at the meeting | Player recommendation | Consequence shown in the ending |
+| --- | --- | --- |
+| The RC restores the expected progress and markers in the tested missions, and the remaining launch criteria are met. | Recommend launch. | The debrief identifies which missions and checkpoints the team verified. |
+| Loading a checkpoint prevents players from advancing on the RC. | Delay launch for a fix and retest the affected missions. | The team prevents a progression blocker from reaching players. The ending shows the schedule cost. |
+| Only an older build or an uninterrupted playthrough passed, or the reload was blocked. | Request a targeted RC check before deciding. | The team records the unanswered question and who will resolve it. |
+| A risk is still open and the player recommends shipping anyway. | Explain the exposure and ask the Project Manager to accept it. | If accepted, a later player report can bring the issue back to Support. The debrief links the report to the missing check. |
+
+**Example run.** The Producer reserves a retest slot. Build & Release needs a save from just after pickup, so Support retrieves one from a playtester. Reloading it on the RC reproduces the missing marker. Driving to the address still completes the delivery. Engineering fixes the map update, and the Producer uses the reserved slot to verify the fix on a new build. The Project Manager reviews K6’s findings and sees that only the delivery mission has a recorded checkpoint test. Before approving launch, the Project Manager requests a second check on the passenger pickup mission.
+
+End each run with a short timeline of decisions, their consequences, remaining uncertainty and the relevant TMMi or TAMAR concepts. Let the player replay with a different badge. Discovering a defect early enough to prevent a bad release counts as a successful investigation.
+
+## Technical design
+
+**Language and platform** — Write the game in **JavaScript** for desktop browsers. Use **HTML5 Canvas** for the map, sprites and animation, and **HTML and CSS** for dialogue, the elevator panel, the notebook and the debrief. This keeps the existing browser prototype useful and lets students play from a downloaded folder without installing an engine or running a server.
+
+| Component | Responsibility |
+| --- | --- |
+| World and camera | Load the street and eight indoor maps. Draw ground tiles, depth-sorted characters and props, then overhead details. Start with 16 × 16 pixel tiles, integer scaling and image smoothing disabled. |
+| Movement | Read held keys each frame. Use elapsed time, normalize diagonal movement and check collisions at the character’s feet. Clear held keys on focus loss. |
+| Interactions | Pick the nearest reachable colleague, door or workstation and show one short prompt. On exit, return keyboard control to the player. |
+| Floor transitions | Store an elevator arrival point on each indoor map. Prevent an automatic return trip by requiring a fresh interaction after arrival. |
+| Tasks | Give each task a stable ID, a responsible role, required records, choices, consequences and follow-up tasks. Keep narrative content separate from movement and drawing code. |
+| Shared case | Track the badge, location, remaining test time, tickets, builds, test runs, review findings and assessment notes. Link records by ID so the same run appears on every floor. |
+
+**Branching rule.** Derive the meeting summary from recorded decisions and evidence. Keep the build, scenario and verdict together. A blocked check leaves the question open. A new build requires a new run. Revisiting a completed task must not spend time twice or duplicate a report.
+
+## Learning goals
+
+The target learner is a software testing student new to TMMi or a newly hired test engineer. Plan for **30–45 minutes** of independent play. A first run includes one specialist role, shorter interactions with the other departments and a closing discussion.
+
+By the end of a run, the learner should be able to do the following.
+
+1. Turn a test policy into a repeatable check and identify evidence of its use on another mission (K1).
+2. Prioritize a limited test window and revise the plan when progress differs from expectations (K2).
+3. Prepare the environment, execute a checkpoint recovery test and explain exactly what its result establishes (K3).
+4. Assign responsibility for a defect and distinguish a peer review finding from a measured performance issue (K4 and K5).
+5. Compare claims with independent records, justify the limits of an assessment and propose a measurable improvement (K6).
+
+### Course records
+
+This README is the reference for the game design. The [OKF index](okf/index.md) links to the supporting course records. The seven in-game jobs are separate from the six contributors’ [unit assignments](okf/registration.md).
+
+- **Content** — Follow the [course requirements](okf/requirements.md). The team authors the final evidence, expert answers and misconceptions. In the [design worksheet](okf/design.md), map each task to the official TMMi v2.0 goal and practice or TAMAR clause, including the page from the class copy. Cover at least two goals in depth per selected unit.
+- **Learning checks** — Include at least six original evidence items, six active decisions and three explained misconceptions. Give each decision a visible consequence and explain the reasoning behind it.
+- **Assessment** — Prepare at least eight questions mapped to the outcomes, with an answer key for the pre-test and post-test. Record timing, anonymous feedback and revisions from at least three participants in the [pilot worksheet](okf/pilot.md).
+- **Delivery** — Use the [submission checklist](okf/submission.md) for the playable material and editable sources, user guide, demo video, design document and [declarations](okf/declarations.md).
+
+## Current prototype
+
+Clone the repository or extract the ZIP. Open [`material/index.html`](material/index.html) in a browser with JavaScript enabled. Select **K2** to try the existing planning and monitoring screens. Both paths reach K2-01 and K2-02. The other units appear as menu entries.
+
+| Existing file | Current purpose |
+| --- | --- |
+| [`material/index.html`](material/index.html) | Browser entry point and scene layout. |
+| [`material/scenario.js`](material/scenario.js) | Unit definitions and shared scene registry. |
+| [`material/k2.js`](material/k2.js) | Ticketing preview tasks from the [K2 worksheet](okf/k2.md). |
+| [`material/simulation.js`](material/simulation.js) | Evidence, choices, feedback and navigation. |
+| [`material/styles.css`](material/styles.css) | Current layout and visual styles. |
+
+### Implementation order and acceptance checks
+
+1. **Build the walk to work.** Test the street, lobby, badge desk and all eight elevator stops. Check that walls block movement, doorways stay passable and closing a panel restores movement.
+2. **Connect the first investigation.** Use K1’s checkpoint rules, adapt K2 to the studio and build K3’s three tasks. Verify an older-build pass, a baseline-only pass, a blocked reload and both pass and fail outcomes on the RC.
+3. **Complete K4–K6.** Carry the ticket through Support, both K5 workstations and the assessment room. Verify that a changed build triggers a new test request and that missing evidence stays visible.
+4. **Test every badge and ending.** Start once with each of the seven roles. Check that all six departments contribute, early visits to the Project Manager give directions, and no route requires a passing test to finish. Confirm a fresh run clears the previous case.

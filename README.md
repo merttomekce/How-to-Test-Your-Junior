@@ -49,6 +49,7 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | **W / A / S / D** | Walk up, left, down or right. | W/S moves through choices or floors. |
 | **E** | Talk to a colleague, inspect a highlighted object or call the elevator. | Confirm a selection or advance dialogue. |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
+| **1 / 2 / 3** | — | Select a numbered mission response directly. |
 | **Tab** | Open the badge, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
 | **H / ?** | Read the current department guide on floors 1–6. | Close the guide. Dialogue stays independent. |
 | **Esc** | Pause the game. | Go back or leave without confirming a choice. |

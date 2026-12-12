@@ -128,13 +128,15 @@ footer kbd:not(:first-child){margin-left:.6em}
 [data-mode=guide] .entry b{display:block;margin-bottom:.6em;line-height:1.5!important}
 [data-mode=book]{width:min(730px,94vw)}
 [data-mode=book] .entry{white-space:pre-line;line-height:1.4}
-#learn{position:absolute;top:8.6cqw;right:1.8cqw;display:grid;align-items:center;text-align:left;
+#learn{position:absolute;top:8.6cqw;right:1.8cqw;display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:left;
   gap:.36cqw .75cqw;padding:.65cqw 1cqw;color:#aff6df;font-size:1.12cqw}
-#learn b{grid-row:span 2;background:#ffce62;color:var(--ink);border-radius:50%;padding:.4cqw .7cqw;font:1.6cqw var(--pixel)}
+#learn b{grid-row:1/3;background:#ffce62;color:var(--ink);border-radius:50%;width:2.65cqw;aspect-ratio:1;display:grid;place-items:center;font:1.6cqw var(--pixel)}
 #learn small{font:bold 1.04cqw Arial;color:#fff3ce}
 #learn:hover{--edge:var(--gold)}
 .quest{max-width:36cqw}
 .quest svg{flex-shrink:0}
+#game:has(#panel[open]:is([data-mode=talk],[data-mode=mission],[data-mode=ending])) :is(.quest,#learn){visibility:hidden}
+#game.station-left .quest{top:10cqw;bottom:auto}
 @media (max-height:560px){
   #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]){font-size:14px;width:96vw}
   #learn{top:9.5cqw}

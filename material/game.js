@@ -44,6 +44,7 @@
     state.marker=node && floor===node.floor
       ?scene.targets.find(t=>t.id===node.at)
       :node && floor>=0?scene.targets.find(t=>t.type==='lift'):null;
+    $('game').classList.toggle('station-left',state.marker?.type==='station' && state.marker.x<200 && state.marker.y>220);
     const guide=Learning[floor];
     $('learn').hidden=!guide;
     if (guide) {
@@ -255,6 +256,10 @@
       return;
     }
     if (panel.open) {
+      if (mode==='mission' && /^[1-3]$/.test(key)) {
+        if (!e.repeat) $('contents').querySelectorAll('button')[Number(key)-1]?.click();
+        return;
+      }
       if (key==='Tab' && mode!=='book') return;
       if (!confirm && !arrow && !['Tab','Escape'].includes(key)) return;
       e.preventDefault();

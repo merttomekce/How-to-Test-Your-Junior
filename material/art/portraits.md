@@ -1,5 +1,11 @@
 # Dialogue portraits
 
+[Rosie](rosie.png) is the café cook, ID 44. Imagegen used the original studio portraits as a style reference. Her silver bun, red ribbon, glasses and teal apron also appear on her small counter sprite.
+
+The [staff sheet](staff.png) has six columns and four rows. Read left to right from ID 20 to 43 in world.js. Imagegen used the original cast as a style reference for the 24 new adult employees. The sprite palettes in actors.js follow the same order.
+
+The new [2 × 2 sheet](new-team.png) uses the original lineup as an Imagegen style reference. Slots 16 and 17 show the two junior designs in teal hoodies with star pins. Slots 18 and 19 show Tess in an orange beanie and Arda with red headphones. Use logical speaker 9 in missions so the interface can resolve the chosen portrait and name.
+
 Created with the built-in Imagegen tool using the studio's original character lineup as a reference. Read the 4 × 4 grid in row order using the IDs in world.js. The player occupies slot 9.
 
 Create a production ready portrait sprite atlas for a cozy professional indie pixel RPG. ONE SQUARE image divided into EXACTLY FOUR COLUMNS and FOUR ROWS of perfectly equal SQUARE portraits, 16 adult people total. No gaps, NO borders, NO titles, NO TEXT OR NAMES. Each person is centered exactly in their own cell, facing slightly to the right or front. Draw only expressive individual faces and upper shoulders with the whole top of head visible, head fills 70% cell height, pleasant subtle emotions, detailed distinct eyes and noses. The attached reference shows low-res world sprites of the first ten people. Reimagine them as gorgeous detailed hand-drawn 2D pixel art faces with adult realistic human proportions and expressive, distinct facial features, in cozy 16-bit RPG dialogue portrait style, rich deliberate pixel clusters like 96x96 pixel art per portrait with 3-4 shades per color, soft warm rim lights, matte colors, ink outlines. Not chibi, no 3D or photographic rendering. Each cell is a solid muted pastel desaturated teal or golden ochre or dusty lavender background, no scenery. Keep faces and heads completely within their respective cell. The grid must be EXACT with seams at 25%, 50%, 75%. Order left to right:

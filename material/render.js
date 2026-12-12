@@ -1,7 +1,7 @@
 const View = (() => {
   const canvas = document.querySelector('#world');
   const ctx = canvas.getContext('2d', {alpha:false});
-  const backgrounds = ['street2',...Interiors.map(room=>room.image)].map(name => {
+  const backgrounds = ['street2',...Interiors.map(room=>room.image),'facilities'].map(name => {
     const img = new Image();
     img.src = 'art/pixel/'+name+'.png';
     return img;
@@ -32,16 +32,48 @@ const View = (() => {
   }
 
   function drawPerson(actor,time,isHero,badge) {
-    const x=Math.round(actor.x), y=Math.round(actor.y);
-    const id=isHero?9:actor.id;
+    const x=Math.round(actor.seat?.sx??actor.x), y=Math.round(actor.seat?.sy??actor.y);
+    const id=actor.id;
     const step=Math.floor((actor.stride||0)/6);
     const blink=!reduced && (time+id*.47)%3.9<.14;
     const breath=!reduced && step===0 && (time+id*.33)%2.6<1.25 ? 1 : 0;
     rect(x-10,y-3,20,4,'#43224650');
     rect(x-7,y+1,14,1,'#43224642');
-    const sprite=Cast.sprite(id,actor.dir||'down',step,blink,isHero&&badge);
-    ctx.drawImage(sprite,0,0,26,29,x-13,y-40+breath,26,29);
-    ctx.drawImage(sprite,0,29,26,11,x-13,y-11,26,11);
+    const sprite=Cast.sprite(id,actor.seat?'down':actor.dir||'down',step%4,blink,isHero&&badge);
+    const offset=actor.seat?6:0;
+    ctx.drawImage(sprite,0,0,26,29,x-13,y-40+offset+breath,26,29);
+    if (actor.seat) {
+      for (const dx of [-7,1]) {
+        rect(x+dx,y-6,6,6,ink);
+        rect(x+dx+1,y-6,4,4,'#596a96');
+        rect(x+dx,y-2,6,3,ink);
+        rect(x+dx+1,y-1,4,1,'#fff1cd');
+      }
+    } else ctx.drawImage(sprite,0,29,26,11,x-13,y-11,26,11);
+    if (actor.coffee || actor.sip>time) {
+      const cx=x+(actor.dir==='left' && !actor.seat?-9:5);
+      const cy=y-17+offset-(actor.sip>time?6:0);
+      rect(cx,cy,7,8,ink);
+      rect(cx+1,cy+1,5,6,'#ffe9bf');
+      rect(cx+1,cy+3,5,2,'#d47240');
+      rect(cx-1,cy,9,2,ink);
+      rect(cx,cy,7,1,'#fffdeb');
+      if (!reduced) rect(cx+3+Math.round(Math.sin(time*6)),cy-4,1,3,'#fff6ddbd');
+    }
+  }
+  function espresso(x,y) {
+    rect(x-13,y-3,28,4,'#22163177');
+    rect(x-11,y-22,22,22,ink);
+    rect(x-10,y-21,20,20,'#a74235');
+    rect(x-9,y-21,18,5,'#f47a4b');
+    rect(x-8,y-15,16,12,'#432438');
+    rect(x-9,y-3,18,2,'#a5abbe');
+    rect(x-4,y-15,8,3,'#827587');
+    rect(x-3,y-15,4,2,'#ede4c5');
+    rect(x-4,y-9,8,6,'#ffedc7');
+    rect(x+4,y-8,2,3,'#ffedc7');
+    rect(x-7,y-20,8,2,ink);
+    rect(x+5,y-20,2,2,'#69f2bf');
   }
   function indicator(x,y,time) {
     // A small brass marker leaves the architectural landmarks visible.
@@ -53,6 +85,33 @@ const View = (() => {
     }
     rect(x-1,y-11,2,5,ink);
     rect(x-1,y-5,2,2,ink);
+  }
+  function hallSign(label,right,cameraX) {
+    const w=label==='WC'?27:43;
+    const x=cameraX+(right?509-w:3), y=197;
+    rect(x+2,y+2,w,17,'#2b1d344f');
+    rect(x,y,w,17,ink);
+    rect(x+1,y+1,w-2,15,'#f7bf61');
+    rect(x+2,y+2,w-4,13,'#373456');
+    ctx.save();
+    ctx.fillStyle='#fff1c2';
+    ctx.font='7px Popstar';
+    ctx.textAlign='center';
+    ctx.fillText(label,x+Math.floor(w/2)+(right?-4:4),y+11,w-13);
+    ctx.restore();
+    for (let i=-3;i<=3;i++) rect(x+(right?w-6:5)+(right?-1:1)*Math.abs(i),y+8+i,2,1,gold);
+  }
+  function recyclingBin(x,y) {
+    rect(x-12,y-2,25,4,'#23172d55');
+    rect(x-9,y-20,18,21,ink);
+    rect(x-8,y-18,16,17,'#136566');
+    rect(x-8,y-18,13,16,'#289871');
+    rect(x-11,y-23,22,6,ink);
+    rect(x-10,y-22,20,4,'#70d496');
+    rect(x-6,y-21,12,2,ink);
+    rect(x-7,y-16,1,13,'#73d4a0');
+    const icon=['...###..','..##.##.','.....###','.##...#.','###.....','.##...##','..#.###.','...####.'];
+    icon.forEach((line,j)=>[...line].forEach((p,i)=>{if(p==='#') rect(x-4+i,y-14+j,1,1,'#fff4cd')}));
   }
 
   function sparkle(x,y,t) {
@@ -125,15 +184,29 @@ const View = (() => {
     const floor=scene.floor;
     const x=clamp(Math.round(player.x-256),0,48);
     const y=floor===-1 ? clamp(Math.round(player.y-167),0,27)
-      : clamp(Math.round((player.y-225)/3),0,27);
+      : clamp(Math.round(((player.seat?.sy??player.y)-225)/3),0,27);
     ctx.setTransform(scale,0,0,scale,-scale*x,-scale*y);
-    if (cachedFloor!==floor) {
-      paint.drawImage(backgrounds[floor+1],0,0,mapCanvas.width,mapCanvas.height);
-      cachedFloor=floor;
+    const index=scene.breakRoom||floor+1;
+    if (cachedFloor!==index) {
+      if (scene.breakRoom) {
+        const sheet=backgrounds.at(-1), half=sheet.naturalHeight/2;
+        const top=scene.breakRoom==='cafe'?0:half;
+        paint.drawImage(sheet,0,top+2,sheet.naturalWidth,half-4,0,0,mapCanvas.width,mapCanvas.height);
+      } else paint.drawImage(backgrounds[index],0,0,mapCanvas.width,mapCanvas.height);
+      cachedFloor=index;
     }
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(mapCanvas,0,0,560,315);
-    ambience(floor,time);
+    if (scene.breakRoom) hallSign('OFFICE',scene.breakRoom==='cafe',x);
+    else {
+      ambience(floor,time);
+      if (floor>=0) {
+        if (floor===0) hallSign('CAFE',false,x);
+        hallSign('WC',true,x);
+        recyclingBin(541,240);
+      }
+      if (floor===3) espresso(425,250);
+    }
     const seated=scene.room?.seated;
     if (seated) {
       // The desk edge occludes the seated colleague, not the player's sprite.
@@ -145,14 +218,23 @@ const View = (() => {
       ctx.restore();
     }
     const actors=[player,...scene.actors];
-    actors.sort((a,b)=>a.y-b.y);
+    actors.sort((a,b)=>(a.seat?.sy??a.y)-(b.seat?.sy??b.y));
     for (const actor of actors) drawPerson(actor,time,actor===player,!!role);
+    if (scene.breakRoom) return;
+    if (state.helper) {
+      const {x,y}=state.helper;
+      rect(x-8,y-54,16,10,ink);
+      rect(x-4,y-44,4,3,ink);
+      rect(x-7,y-53,14,8,'#89f1d9');
+      rect(x-3,y-45,2,3,'#89f1d9');
+      for (const dx of [-5,-1,3]) rect(x+dx,y-50,2,2,ink);
+    }
     if (floor===-1 && !role && player.y>205) indicator(280,168,time);
     if (floor===0 && !role) indicator(280,78,time);
     if (floor===0 && role && !met.has(role[1]) && !state.marker) indicator(521,151,time);
     if (state.marker) {
       const {x,y,type}=state.marker;
-      if (type==='person' && seated) indicator(seated.x,seated.edge-28,time);
+      if (type==='person' && seated?.id===state.marker.id) indicator(seated.x,seated.edge-28,time);
       else indicator(x,y-(type==='person'?44:type==='lift'?50:7),time);
     } else if (floor>0 && !met.has(floor)) {
       if (seated) indicator(seated.x,seated.edge-28,time);

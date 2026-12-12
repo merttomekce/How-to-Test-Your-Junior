@@ -42,7 +42,7 @@ kbd{display:inline-block;font:1.2cqw var(--pixel);border:.14cqw solid var(--ink)
 kbd:last-of-type,#hint kbd:nth-child(4){margin-right:.4cqw}
 i{height:1.45cqw;width:.14cqw;background:#81779c;margin:0 .7cqw}
 #prompt kbd{background:var(--gold)}
-.low #prompt{bottom:auto;top:11cqw}
+.low #prompt{bottom:auto;top:2.5cqw}
 .low.left .quest{top:10cqw;bottom:auto}
 .low:not(.left) #touch{top:10cqw;bottom:auto}
 dialog{width:min(520px,88vw);max-height:91dvh;overscroll-behavior:contain;overflow:auto;margin:auto;padding:clamp(18px,2cqw,34px);color:var(--ink);font-size:clamp(16px,1.24cqw,21px);user-select:text}
@@ -144,4 +144,39 @@ footer kbd:not(:first-child){margin-left:.6em}
 @media (max-width:650px){
   #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]){--face:84px;padding:16px;width:96vw;margin:auto auto 2dvh}
   #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]) header{padding-left:96px;min-height:84px}
+}
+#sip{position:absolute;bottom:2.4cqw;right:1.8cqw;padding:.65cqw 1cqw}
+@media (pointer:coarse){#sip{top:16cqw;bottom:auto}}
+[data-mode=welcome] #close,[data-mode=welcome] header .portrait{display:none}
+#panel[data-mode=welcome] header{padding-right:var(--inset)}
+#profile{display:grid;grid-template-columns:1fr auto;gap:.55em .8em}
+#profile fieldset{grid-column:1/-1;display:flex;gap:1em;border:none;padding:0;margin:0 0 .5em;min-width:0}
+#profile legend,#profile>label{grid-column:1/-1;font:bold 1em "Trebuchet MS",Arial;color:var(--teal)}
+#profile legend{margin-bottom:.55em}
+#profile fieldset label{flex:1;display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;
+  gap:.52em;padding:.5em;background:#ffedc6;border:3px solid #cb9659;border-radius:8px;cursor:pointer;font-weight:bold}
+#profile fieldset label:has(:checked){background:#d4f5e6;border-color:var(--teal);box-shadow:0 3px #165154}
+#profile fieldset label:has(:focus-visible){outline:3px solid #bf6328;outline-offset:2px}
+#profile input[type=radio]{grid-row:2;margin:0;accent-color:var(--teal);justify-self:end}
+#profile canvas{grid-column:1/-1;grid-row:1;width:min(32vw,23dvh,160px);height:auto;image-rendering:auto;border-radius:5px;border:2px solid var(--ink)}
+#first-name{width:100%;min-width:0;background:#fffdf1;border:2px solid #b77c49;border-radius:5px;color:var(--ink);font:inherit;padding:.7em}
+#first-name:focus{outline:2px solid var(--teal);outline-offset:1px}
+#profile button{border:2px solid var(--ink);border-radius:5px;padding:.8em;font:.9em var(--pixel);background:var(--gold);box-shadow:0 3px var(--ink),inset 0 -4px #e49845}
+#profile button:hover{background:#ffda79}
+#panel.reply:is([data-mode=talk],[data-mode=mission]){padding-left:var(--pad);padding-right:calc(var(--face) + 2 * var(--pad));background:linear-gradient(115deg,#fff6db,#e0f5dd)}
+#panel.reply header .portrait{left:auto;right:var(--pad);box-shadow:0 3px #184651,0 0 0 3px #4abfa9}
+#panel.reply h1{background:var(--teal)}
+#panel.reply #close{right:calc(var(--face) + 2 * var(--pad))}
+@media(max-width:650px){
+  #panel.reply:is([data-mode=talk],[data-mode=mission]){padding:16px}
+  #panel.reply:is([data-mode=talk],[data-mode=mission]) header{padding:0 120px 0 0}
+  #profile button{font-size:.72em}
+}
+@media(max-height:550px){
+  #panel[data-mode=welcome]{font-size:14px;--inset:14px}
+  #profile canvas{width:17dvh}
+  #profile{gap:.3em}
+  #profile fieldset{margin:0}
+  #profile legend{margin-bottom:.2em}
+  #panel[data-mode=welcome] footer{margin:.65em 0 0}
 }

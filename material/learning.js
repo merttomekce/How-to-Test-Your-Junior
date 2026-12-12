@@ -1,21 +1,21 @@
-// Floor guide. Course scope follows okf/registration.md, independent of mission state.
+// Course titles follow okf/registration.md. Use short questions for the floor guide.
 const Learning = {
-  1:['TMMi 2.1 / 2.6','Define a repeatable rule',[
-    ['2.1 · Test Policy and Strategy','Decide what must work after loading a checkpoint. List the mission state, marker and next step separately.'],
-    ['2.6 · Implementation and Habit','Give the rule an owner and use it again on another mission. What would show that it became routine?']]],
-  2:['TMMi 2.2 / 2.3','Plan and adjust a test window',[
-    ['2.2 · Test Planning','Choose which risks to cover, who will test them and how much time to reserve.'],
-    ['2.3 · Test Monitoring and Control','Compare progress with the plan. If a save is missing, what can you move or recover?']]],
-  3:['TMMi 2.4 / 2.5','Reproduce a checkpoint issue',[
-    ['2.4 · Test Design and Execution','Pick steps that exercise the reported event. Predict the result, run the test and compare what happened. Can a drive with no reload tell you what loading does?'],
-    ['2.5 · Test Environment','Check the build, test station and compatible save before running. If a required file is missing, record the blocker. Which version does each result describe?']]],
-  4:['TMMi Level 3','Trace a report to its owner',[
-    ['Organization and training','Specify who triages the report and teach a teammate to reproduce it.'],
-    ['Lifecycle and integration','Connect the ticket to a build and keep the retest owner visible.']]],
-  5:['TMMi Level 3','Review a change and its cost',[
-    ['Peer Reviews','Inspect the change with another developer. Record questions and owners for unresolved findings.'],
-    ['Non-functional Testing','Measure frame time under load. How would you separately check that the marker still appears?']]],
-  6:['TAMAR','Check a process claim',[
-    ['Assessment scope','Define the work and records to sample. Ask who can explain how the process is used.'],
-    ['Evidence and improvement','Compare the claim with more than one mission. Identify a gap and propose a measurable follow-up.']]]
+  1:['TMMi 2.1 / 2.6','Make a test rule',[
+    ['2.1 · Test Policy and Strategy','What should happen after you load a save? Check the box, the map pin and the next step in the job.'],
+    ['2.6 · Implementation and Habit','Who will check this rule? Try it in another job. Can you find a note that shows the team used it again?']]],
+  2:['TMMi 2.2 / 2.3','Plan your test time',[
+    ['2.2 · Test Planning','What could go wrong? Choose what to test first, who will do it and how much time they need.'],
+    ['2.3 · Test Monitoring and Control','Are you on time? If a file is missing, can you get it back or start another test?']]],
+  3:['TMMi 2.4 / 2.5','Test a saved game',[
+    ['2.4 · Test Design and Execution','Write what you think will happen. Try the same steps as the player. What did you see? Can you test a save without loading it?'],
+    ['2.5 · Test Environment','Check the PC, game version and save file. Does the file work with this version? If you cannot start, write down why.']]],
+  4:['TMMi Level 3','Find the right person',[
+    ['Organization and training','Who reads new bug reports? Show a teammate how to make the bug happen again.'],
+    ['Lifecycle and integration','Write the game version in the report. Who will test the fix?']]],
+  5:['TMMi Level 3','Check a change',[
+    ['Peer Reviews','Read the code with a teammate. What do you need to ask? Who can help?'],
+    ['Non-functional Testing','Does the game slow down in a busy street? How can you also check if the map pin is there?']]],
+  6:['TAMAR','Check the team’s work',[
+    ['Assessment scope','Which notes will you read? Ask the team to show how they work.'],
+    ['Evidence and improvement','Look at two different jobs. Did the team use the same steps? What can they do better next time?']]]
 };

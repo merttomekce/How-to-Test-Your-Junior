@@ -6,15 +6,15 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-> **Project status** — `main` contains the playable studio, colleagues, portraits, department guides and shared mission system. Switch to [`k3`](../../tree/k3) for the first playable case on floor 3. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
+> **Project status** — The studio includes the playable [K3 case](#play-k3) on floor 3, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
 
 ## Building and controls
 
 ### The walk to work
 
-The game opens with a short first-day briefing over the street outside the studio. Select **Start my day** to control the junior. A bus stop, trees and a lit studio sign frame a short walk to the front doors. A small WASD hint fades after the first movement. Crossing the threshold brings the player into the lobby, facing the receptionist.
+Choose a portrait, enter a name and select **Start my day**. A bus stop, trees and a lit studio sign frame a short walk to the front doors. A small WASD hint fades after the first movement. Crossing the threshold brings the player into the lobby, facing the receptionist.
 
-At reception, choose one of seven junior jobs and collect a badge. The badge shows the selected role, home floor and first assignment. At the elevator, the player receives a message from the Project Manager.
+Introduce yourself to Mina, choose one of seven jobs, collect your badge and thank her or ask for directions. Ride to your department, approach the lead and press **E** to hear the assignment. The elevator leaves you free to explore. Picking a reply moves straight to the next line or back to the map. Your own portrait appears during personal actions such as eating lunch or washing your hands. The Project Manager’s question reaches the team through the lead.
 
 > “Yesterday a playtester picked up a package, saved at a checkpoint and came back later. The package was still in the car, but the map no longer showed the drop-off point. Can you check today’s build and see if other missions are affected?”
 
@@ -47,7 +47,8 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | Input | In the office or on the street | In a panel |
 | --- | --- | --- |
 | **W / A / S / D** | Walk up, left, down or right. | W/S moves through choices or floors. |
-| **E** | Talk to a colleague, inspect a highlighted object or call the elevator. | Confirm a selection or advance dialogue. |
+| **E** | Talk, inspect, use the elevator, get coffee, sit down or stand up. | Confirm a selection or advance dialogue. |
+| **C** | Sip a coffee you picked up. | — |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
 | **1 / 2 / 3** | — | Select a numbered mission response directly. |
 | **Tab** | Open the badge, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
@@ -217,16 +218,16 @@ Start your department branch from current `main`, or merge `main` into an existi
 | 5 | Kai 5 / Iris 14 | Reviews and non-functional checks |
 | 6 | Zoe 6 / Emre 15 | Assessment evidence |
 
-1. **Arrival.** Mina (0) assigns one fixed badge. The first registered department you enter opens its lead’s briefing. Sam (7) owns the release question. The junior (9) operates their own station or asks the specialist to run a check as a visitor. The current engine runs one case per day. Other floors remain open for visits.
+1. **Arrival.** Mina (0) assigns one fixed badge. Start a case only on interaction with the registered department lead whose ID matches the floor. Sam (7) owns the release question. The junior (logical speaker 9, selected portrait 16 or 17) operates their own station or asks the specialist to run a check as a visitor. The current engine runs one case per day. Other floors remain open for visits.
 2. **Conversation.** Show the speaker portrait, a short request and two or three choices. Offer a real refusal or handoff. Give the second colleague a task which changes what can happen next. Each option should change the route, evidence or outcome. Esc leaves the question open. Follow the gold marker and press E to resume.
 3. **Learning.** Edit [learning.js](material/learning.js) using the scope in [registration](okf/registration.md). The HUD shows the objective and the question mark opens a separate explanation. Keep hints independent of choices. Treat prototype examples as drafts until the team checks the wording and sources against its course records.
 4. **Evidence.** Append records to the notebook. Preserve previous builds and blocked checks. On 7, have Sam explain the scope of the recommendation, consequences for the player and studio and what remains unknown. Let players review decisions or restart.
 
-Add a classic `<script defer src="kN.js"></script>` after [missions.js](material/missions.js) and before [game.js](material/game.js) in [index.html](material/index.html). This small example shows the interface. Replace the sample floor, content and outcomes with the team’s case.
+Add a classic `<script defer src="kN.js"></script>` after [missions.js](material/missions.js) and before [game.js](material/game.js) in [index.html](material/index.html). Write each answer in the player's voice. The choice itself is the reply. An optional `hint(node)` supplies directions when another colleague is asked for help. This small example shows the interface. Replace the sample floor, content and outcomes with the team’s case.
 
 ```js
 Missions.register({
-  floor: 1, title: 'K1', start: 'offer', invite: 'Meet Leo on floor 1.',
+  floor: 1, title: 'K1', start: 'offer',
   scene(id, data) {
     if (id === 'offer') return {
       at: 1, speaker: 1, goal: 'Meet Leo',
@@ -249,18 +250,41 @@ Run `node skills/seng440-testing/scripts/check-studio.cjs` for reachability and 
 
 ## Current prototype
 
-### Play K3 on this branch
+### Play K3
 
-In VS Code choose **Play Popstar Games (Chrome)** and press **F5**, or open the offline HTML file. Pick **Junior Build & Release Engineer** for hands-on access to Rig 3. The other six badges bring a department perspective and ask Owen to operate the rig. Ride to **3 · Build & Release**. Owen opens the assignment automatically. You can accept, ask Noor for a save or decline and arrange a handoff with Sam.
+In VS Code choose **Play Popstar Games (Chrome)** and press **F5**, or open the offline HTML file. Pick **Junior Build & Release Engineer** for hands-on access to Rig 3. The other six badges bring a department perspective and ask Owen to operate the rig. Ride to **3 · Build & Release**. Walk over to Owen in the blue cap and press **E**. You can accept, ask Noor for a save or decline and arrange a handoff with Sam.
+
+Talk to Tess in the lobby or Arda near the server racks for a chat or directions. Look for a coffee prompt at the street vending machine, reception counter or break areas on 2, 3 and 4. Carry your cup between floors and sit at a nearby seat. Press **E** to stand up on the same walkable spot.
+
+### Meet the studio
+
+Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
+
+Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from K3 test records. On the other team floors, leads offer short tours of a landmark.
+
+| Floor | Lead | Side job | Other staff | Tools in the story |
+| --- | --- | --- | --- | --- |
+| G | Mina | Tess | Can, Ayla, Ali | Staff list and badge printer |
+| 1 | Leo | Pia | Ece, Max, Jay | Blender and Unreal Engine |
+| 2 | Ada | Ben | Lina, Cem, Nia | Jira and Teams |
+| 3 | Owen | Noor | Arda, Deniz, Maya | Git, Jenkins and Rig 3 |
+| 4 | June | Dev | Ken, Joy, Selin | Zendesk and OBS |
+| 5 | Kai | Iris | Eren, Lara, Noah | C++, Blender and Unreal Engine |
+| 6 | Zoe | Emre | İpek, Omar, Duru | TestRail and Excel |
+| 7 | Sam | Bora | Mei, Grace, Alex | Jira and Excel |
+
+The **CAFE** is on the left of the ground floor (G). Press **E** to enter, get lunch or coffee, or sit at a table. Leave through **OFFICE** on the right. Every floor has a **WC** at the far right, just past the elevator. Press **E** near a door or sink. Leave through **OFFICE** on the left to return to the same floor. The green bin near each elevator takes paper and the empty can from lunch. The tools in the table are part of the fictional studio. The browser game runs locally with no extra software.
 
 Follow the gold marker. Noor stands near the elevator, Owen stands by the middle desk and Rig 3 is the lower-left workstation. Press **E** to resume after leaving a conversation. Use **H** outside dialogue for the 2.4 and 2.5 guide. **Tab** shows the records and decision history. Travel to **7** and speak to Sam to review the release. Returning early keeps the case open.
 
 The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Other departments are available to visit. Their full tasks and cross-department handoffs are still planned.
 
-Run these checks from the repository root. The first uses Node alone. The two browser tests require Playwright and Chrome.
+Run these checks from the repository root. The first uses Node alone. The browser tests require Playwright and Chrome.
 
 ```sh
 node skills/seng440-testing/scripts/check-k3.cjs
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --social
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --office
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3 --visitor
 ```
@@ -285,6 +309,7 @@ The [older ticketing preview](material/preview.html) is separate from the tour. 
 | [`material/game.js`](material/game.js) | Travel, active case, input, panels and sound effects. |
 | [`material/missions.js`](material/missions.js) | Department registry, choices, history and run state. |
 | [`material/learning.js`](material/learning.js) | Independent department objectives and help. |
+| [`material/office.js`](material/office.js) | Team tools, short jobs and staff handoffs. |
 | [Portrait sheet](material/art/portraits.png) | Sixteen faces in people ID order, four per row. See [art notes](material/art/portraits.md). |
 | [`material/studio.css`](material/studio.css) | HUD and panel layout. |
 | [`material/art/`](material/art/) | [Playable pixel backgrounds and prompts](material/art/pixel/), earlier reference art and the Popstar typeface with its source. |

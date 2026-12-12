@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-module.exports = async function play({page,walk,value,press}) {
+module.exports = async function play({page,walk,value,press,name:junior}) {
   const shot=async name=>{
     if (process.env.K3_SHOTS) await page.screenshot({path:path.join(process.env.K3_SHOTS,name+'.png')});
   };
@@ -10,7 +10,6 @@ module.exports = async function play({page,walk,value,press}) {
     for (let i=1;i<n;i++) await press('s');
     await press('e');
   };
-  const junior='Junior';
   const visitor=process.argv.includes('--visitor');
   if (!visitor) await shot('K3-Owen');
   await page.setViewportSize({width:800,height:450});
@@ -18,7 +17,11 @@ module.exports = async function play({page,walk,value,press}) {
   if (!visitor) await shot('K3-Compact');
   await page.setViewportSize({width:1280,height:720});
   await press('1');
+  assert.equal(await value('#heading'),'Owen');
   await choose('Owen',1);
+  assert(await page.locator('#panel').isHidden());
+  await walk('s',260);
+  await walk('d',2420);
   if (visitor) {
     await walk('a',1040);
     await walk('w',260);
@@ -104,6 +107,9 @@ module.exports = async function play({page,walk,value,press}) {
   assert.equal(await value('#heading'),'A new lead');
   await shot('K3-Ending');
   await choose('A new lead',2);
+  assert.equal(await value('#heading'),'Your first day');
+  await page.locator('#first-name').fill('New player');
+  await press('Enter');
   await press('Tab');
   assert.doesNotMatch(await value('#contents'),/RC-42|Noor/);
   assert.match(await value('#contents'),/Visitor/);

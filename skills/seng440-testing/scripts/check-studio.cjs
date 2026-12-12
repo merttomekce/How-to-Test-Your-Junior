@@ -1,6 +1,6 @@
 // Run with node. The four-way search only connects positions with a clear footprint.
 const assert = require('node:assert/strict');
-const {map, roles, floors, clear, nearest, move, arrival} = require('../../../material/world.js');
+const {map, breakRoom, people, roles, floors, clear, nearest, move, arrival} = require('../../../material/world.js');
 
 function reachable(scene,start) {
   const found = new Set();
@@ -13,7 +13,7 @@ function reachable(scene,start) {
     const x = pos%560, y = Math.floor(pos/560);
     // Crossing these thresholds leaves the map, so they cannot be shortcuts.
     if (scene.floor===-1 && y<=180) continue;
-    if (scene.floor===0 && y>=304 && Math.abs(x-280)<=54) continue;
+    if (!scene.breakRoom && scene.floor===0 && y>=304 && Math.abs(x-280)<=54) continue;
     const item = nearest(scene,{x,y});
     if (item) found.add(item);
     for (const next of [pos-560,pos+560,pos-1,pos+1]) {
@@ -30,6 +30,7 @@ function reachable(scene,start) {
 assert.equal(floors.length,8);
 assert.equal(roles.length,7);
 for (const [,floor] of roles) assert(floor>0 && floor<7);
+const staff=new Set();
 for (let i=-1;i<=7;i++) {
   const scene = map(i);
   const start = arrival(i,i===0?-1:0);
@@ -39,7 +40,30 @@ for (let i=-1;i<=7;i++) {
     assert.equal(nearest(scene,start),null);
     reachable(scene,arrival(0,1));
   }
-  if (i>=0) assert.equal(nearest(scene,arrival(i,1)).type,'lift');
+  if (i>=0) {
+    assert.equal(nearest(scene,arrival(i,1)).type,'lift');
+    const crew=scene.targets.filter(t=>t.type==='person');
+    assert.equal(crew.length,5);
+    assert(crew.some(t=>t.id===i));
+    for (const person of crew) {
+      assert(people[person.id] && !staff.has(person.id));
+      staff.add(person.id);
+    }
+    for (const type of ['recycle','restroom']) assert.equal(scene.targets.filter(t=>t.type===type).length,1);
+    assert.equal(scene.targets.filter(t=>t.type==='cafe').length,i===0?1:0);
+    assert.equal(nearest(scene,{x:546,y:212}).type,'restroom');
+    const wc=breakRoom(i,'restroom');
+    assert(!wc.targets.some(t=>['lunch','coffee'].includes(t.type)));
+    assert.equal(nearest(wc,wc.entry).type,'return');
+    if (i>0) assert.throws(()=>breakRoom(i,'cafe'));
+  }
+}
+assert.equal(staff.size,40);
+for (const kind of ['cafe','restroom']) {
+  const room=breakRoom(0,kind);
+  reachable(room,room.entry);
+  assert.equal(move(room,{x:280,y:303,stride:0},0,1,.08),null);
+  if (kind==='cafe') assert(!room.targets.some(t=>['wc','sink'].includes(t.type)));
 }
 const street = map(-1);
 const straight = {x:158,y:224,stride:0};

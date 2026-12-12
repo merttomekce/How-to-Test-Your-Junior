@@ -14,6 +14,9 @@ The course brief allows AI for language editing, image generation, and coding. T
 
 | Tool | Where | Purpose |
 | --- | --- | --- |
+| OpenAI Codex and Imagegen | Café | Created Rosie’s portrait, counter sprite and lunch dialogue. |
+| OpenAI Codex and Imagegen | Studio expansion on K3 | Added staff, side jobs, a ground-floor café, separate restrooms, recycling, simpler English dialogue and checks for the new interactions. |
+| OpenAI Codex and Imagegen | K3 studio interactions | Added character selection, two player portraits, Tess and Arda, everyday dialogue, seating and coffee interactions, and browser checks. |
 | OpenAI Codex | K3 branch | Implemented the simulated checkpoint case, role-specific interactions, example outcomes and automated tests from the game design. Team review of the teaching content is pending. |
 | OpenAI Codex and Imagegen | Studio prototype, character art, floor guides and project skills | Implemented the reusable dialogue and mission code, illustrated the cast and drafted interface copy for team review |
 | OpenAI Codex | GitHub repository and OKF starter bundle | Set up the repository, transferred requirements from the course PDF to the worksheets, and prepared blank templates |

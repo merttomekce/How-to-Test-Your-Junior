@@ -1,4 +1,4 @@
-// Native 26 x 40 sprites for the world, with a separate 4 x 4 dialogue atlas.
+// Native 26 x 40 sprites for the world. Dialogue sheets use the same IDs.
 const Cast = (() => {
   const ink = '#291d3c';
   const styles = [
@@ -18,8 +18,26 @@ const Cast = (() => {
     ['#312439','#5a3e50','#dc7826','#ffbd41','#7f442c','bob'],
     ['#372136','#6e4338','#338877','#9ad7ac','#215958','waves'],
     ['#28203e','#47427b','#c23b43','#fc7360','#87334a','glasses'],
-    ['#3d2936','#705040','#42734b','#8da752','#294645','beard']
+    ['#3d2936','#705040','#42734b','#8da752','#294645','beard'],
+    ['#53203e','#a33e64','#158c92','#46d5cb','#175575','clips'],
+    ['#542a36','#a84b30','#158c92','#46d5cb','#175575','hood'],
+    ['#362031','#6b3d54','#385da2','#7296d0','#263963','glasses'],
+    ['#372439','#764862','#713556','#b56780','#482940','waves']
   ];
+  const staffLooks=[
+    // Hair and coat palettes from the original team, accessory and complexion.
+    [14,1,'glasses',0],[10,3,'bun',1],[7,11,'beard',2],[14,10,'bob',0],
+    [1,14,'phones',0],[6,5,'cap',1],[10,5,'bun',0],[13,8,'waves',2],
+    [6,6,'glasses',1],[13,1,'phones',0],[10,7,'bob',0],[14,11,'glasses',0],
+    [6,10,'phones',1],[7,1,'bob',0],[14,8,'hood',0],[10,14,'bob',0],
+    [6,18,'glasses',1],[0,5,'bun',2],[7,10,'glasses',0],[10,3,'bun',0],
+    [13,5,'beard',2],[14,14,'glasses',0],[7,11,'bun',1],[9,7,'tie',0],
+    [7,10,'glasses',0]
+  ];
+  for (const [hair,coat,kind] of staffLooks) {
+    styles.push([...styles[hair].slice(0,2),...styles[coat].slice(2,5),kind]);
+  }
+  for (const id of [26,35]) styles[id].splice(0,2,'#b46931','#ffda83');
   const faces = [
     ['#ffcf92','#dc805b','#ff9673'], ['#bf7051','#8a4342','#d45850'],
     ['#f6b57c','#ba6051','#ed775e']
@@ -149,7 +167,8 @@ const Cast = (() => {
     cell.height = 40;
     const ctx = cell.getContext('2d');
     const [h,H,c,L,d,kind] = styles[id];
-    const [f,s,r] = faces[[2,0,1,2,0,2,1,0,1,0,0,1,2,1,0,2][id]];
+    const [f,s,r] = faces[id>=20?staffLooks[id-20][3]:[2,0,1,2,0,2,1,0,1,0,0,1,2,1,0,2,2,0,1,2][id]];
+    const junior=id===9 || id===16 || id===17;
     const colors = {'#':ink,h,H,c,L,d,f,F:f,s,r,W:'#fff7db',Y:'#ffdc51',O:'#f59534',o:'#ad4c35',
       p:'#384469',P:'#58699a',R:'#dc4543'};
     function rect(color,x,y,w=1,t=1) {
@@ -177,7 +196,7 @@ const Cast = (() => {
       rect('p',x+1,y,4,6);
       rect('P',x+1,y,2,4);
       rect('#',x-(profile?0:1),y+5,7,5);
-      rect(id===9?'R':'h',x+1,y+6,4,2);
+      rect(junior?'R':'h',x+1,y+6,4,2);
       rect('W',x,y+8,profile?6:5);
       rect('W',x+3,y+6,2);
     }
@@ -186,7 +205,7 @@ const Cast = (() => {
       rect('#',7,17,12,15);
       rect('c',8,18,10,12);
       rect('L',17,21,1,8);
-      if (id===9) stamp(bag,3,20);
+      if (junior) stamp(bag,3,20);
       const arm = 11-3*stride;
       rect('#',arm,21,6,10);
       rect('L',arm+1,22,4,3);
@@ -208,8 +227,8 @@ const Cast = (() => {
           if (swing<0) ctx.clearRect(x,30,4,2);
         }
       }
-      if (id===9 && back) stamp(bag,8,21);
-      if (!back && (badge || id!==9)) {
+      if (junior && back) stamp(bag,8,21);
+      if (!back && (badge || !junior)) {
         rect('#',14,24,4,5);
         rect('W',14,25,4,3);
         rect('Y',15,24,2,2);
@@ -231,8 +250,10 @@ const Cast = (() => {
       ctx.clearRect(0,0,26,11);
       stamp(['....########....','..##ffffffff##..','.#fFFFffffffff#.','#ffffffffffffff#','#ffffffffffffff#','#ffffffffffffff#'],5,5);
     }
-    if (id===13) stamp(['hhhhh','hh.hh'],11,16);
-    if (id===11 || id===15) stamp(['h..........h','hh........hh','.hhhffffhhh.','..hhhhhhhh..','....hhhh....'],7,16);
+    if (id===13 || id===27) stamp(['hhhhh','hh.hh'],11,16);
+    if (id===11 || id===25 || id===36 || kind==='beard') stamp(['h..........h','hh........hh','.hhhffffhhh.','..hhhhhhhh..','....hhhh....'],7,16);
+    if ([28,32,39,41].includes(id)) for (const x of [3,19]) stamp(['#Hh#','#hh#','#Hh#','#hh#','#Hh#','.#h#','.##.'],x,15);
+    if (id===43) stamp(['dWWWWWWd','cdWRRWdc','ccdRRdcc','ccdRRdcc','ccddddcc'],9,22);
     if (id===14) {
       stamp(['.####.','#HHhh#','#hhhh#','.####.'],5,0);
       rect('h',6,10,13,2);
@@ -272,18 +293,48 @@ const Cast = (() => {
       }
       rect('#',17,17,4); rect('#',16,16,2);
     }
-    if (id!==9) details(id,stamp,rect);
+    if (id===16) {
+      for (const x of profile?[3]:[2,19]) stamp(['#HHhh','#Hhh#','#hhH#','#hHHh','#hhH#','.hh##','..##.'],x,13);
+      if (!back && dir!=='right') stamp(['YY..','.YY.','YY..','.YY.'],5,7);
+      if (back) rect('h',6,17,14,3);
+    }
+    if (id===17 && !back) stamp(['...Y','..YY','.YY.','YY..'],10,4);
+    if (id===18) {
+      stamp(['.....########.....','...##YYYYYOOO##...','..#YOOOOOOOOOo#...','.#YOOOOOOOOOOoo#..','.#OOOOOOOOOOOOo#..','##################','#YOYOYOYOYOYOYOoO#','#OOOOOOOOOOOOOOoo#','##################'],4,1);
+      for (const x of [3,19]) stamp(['#Hh#','#hh#','.#hh#','#hh#','.##.'],x,15);
+    }
+    if (id===19) {
+      stamp(['hhh.hhh','hh...hh'],10,16);
+      stamp(['.###....###.','#RRR####RRR#','#RoR#..#RoR#','.###....###.'],7,20);
+    }
+    if (id===44) {
+      colors.T='#159b98';
+      colors.H='#f1dbcd';
+      stamp(['...#####...','..#HHHHH#..','.#HHHHHhh#.','#HHHhhhhh#.','#HHhhhhhh#.','.#hhRRRWRRR','..#RRWRRRR.','..RRRR.....'],2,0);
+      stamp(['.....HHHHHH','...HHHHHHh.','.HHHHHHhh..','HHHHhhh....','HHhh.......'],6,5);
+      for (const x of [4,20]) rect('Y',x,16,2,2);
+      stamp(['#..#','.##.'],11,17);
+      stamp(['TWWWWWWT','TTWWWWTT','TTTTTWWT','TTTTWYYW','TTTTTWWT','TTTTTTTT','TTTTTTTT'],9,21);
+    }
+    if (!junior) details(id,stamp,rect);
     cache.set(key,cell);
     return cell;
   }
   const atlas=new Image();
   atlas.src='art/portraits.png';
-  const ready=atlas.decode();
+  const newTeam=new Image();
+  newTeam.src='art/new-team.png';
+  const staff=new Image();
+  staff.src='art/staff.png';
+  const cook=new Image();
+  cook.src='art/rosie.png';
+  const ready=Promise.all([atlas.decode(),newTeam.decode(),staff.decode(),cook.decode()]);
   function portrait(canvas,id,large=false) {
     if (large && atlas.naturalWidth) {
-      const w=atlas.naturalWidth/4, h=atlas.naturalHeight/4;
+      const [sheet,cols,rows,slot]=id===44?[cook,1,1,0]:id>=20?[staff,6,4,id-20]:id>=16?[newTeam,2,2,id-16]:[atlas,4,4,id];
+      const w=sheet.naturalWidth/cols, h=sheet.naturalHeight/rows;
       canvas.width=canvas.height=300;
-      canvas.getContext('2d').drawImage(atlas,(id%4)*w+2,Math.floor(id/4)*h+2,w-4,h-4,0,0,300,300);
+      canvas.getContext('2d').drawImage(sheet,(slot%cols)*w+3,Math.floor(slot/cols)*h+3,w-6,h-6,0,0,300,300);
       return;
     }
     canvas.width=24;

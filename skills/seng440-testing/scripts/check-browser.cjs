@@ -14,6 +14,12 @@ async function tour(page) {
   await page.evaluate(() => View.ready);
   const press = key => page.keyboard.press(key);
   const value = selector => page.locator(selector).innerText();
+  const visitor=process.argv.includes('--visitor');
+  const social=process.argv.includes('--social');
+  const name=visitor?'Mert':'Esin Şen';
+  async function shot(label) {
+    if (process.env.K3_SHOTS && !visitor) await page.screenshot({path:path.join(process.env.K3_SHOTS,label+'.png')});
+  }
   async function walk(key,ms) {
     await page.keyboard.down(key);
     await page.clock.runFor(ms);
@@ -39,24 +45,127 @@ async function tour(page) {
   await page.clock.runFor(100);
   assert(await page.locator('#learn').isHidden());
   assert.equal(await value('#heading'),'Your first day');
-  await walk('d',400);
+  assert.doesNotMatch(await value('#message'),/floor 3/i);
+  await shot('First-day');
+  if (social) {
+    await page.setViewportSize({width:800,height:450});
+    await shot('Welcome-compact');
+    await page.setViewportSize({width:1280,height:720});
+  }
+  await press('Escape');
+  await press('Enter');
   assert(await page.locator('#panel').isVisible());
+  if (visitor) await page.locator('#man').click();
+  await page.locator('#first-name').focus();
+  await page.keyboard.type('Wasedhm');
+  assert.equal(await page.locator('#first-name').inputValue(),'Wasedhm');
+  await page.locator('#first-name').fill(name);
   await press('Enter');
   assert(await page.locator('#panel').isHidden());
+  if (process.argv.includes('--office')) {
+    await walk('d',3490);
+    await press('e');
+    assert.equal(await value('#heading'),'Remy');
+    assert.match(await value('#contents'),/Thanks, Remy/);
+    await shot('Remy');
+    await press('1');
+    assert(await page.locator('#panel').isHidden());
+    await walk('a',3490);
+  }
   await walk('d',1440);
   await walk('w',560);
   assert.equal(await value('#location'),'Reception');
+  if (social) {
+    // Visit the lobby counter, sit with the cup, then return to the starting tile.
+    await walk('d',2350);
+    assert.match(await value('#prompt'),/Get coffee/);
+    await press('e');
+    assert(await page.locator('#sip').isVisible());
+    await walk('a',720);
+    assert.match(await value('#prompt'),/bench/);
+    await press('e');
+    await walk('a',480);
+    assert.match(await value('#prompt'),/Stand up/);
+    await shot('Coffee');
+    await press('c');
+    assert(await page.locator('#sip').isHidden());
+    await press('e');
+    assert.match(await value('#prompt'),/bench/);
+    await walk('a',1630);
+  }
   await walk('w',1140);
+  if (social) {
+    await walk('a',1110);
+    await press('e');
+    assert.equal(await value('#heading'),'Tess');
+    await press('1');
+    assert.equal(await value('#heading'),'Tess');
+    assert.match(await value('#message'),/sketchbook/);
+    await press('Escape');
+    await walk('d',1110);
+  }
   await press('e');
+  assert.equal(await value('#heading'),'Mina');
+  await shot('Mina');
+  await press('1');
   assert.equal(await value('#heading'),'Choose your badge');
   await press('s');
   await press('s');
-  if (process.argv.includes('--visitor')) await press('s');
+  if (visitor) await press('s');
   await press('Enter');
-  await press('e');
+  assert.equal(await value('#heading'),'Mina');
+  assert.match(await value('#message'),visitor?/floor 4/:/floor 3/);
+  assert.match(await value('#contents'),/Thank you/);
+  await press('1');
+  assert(await page.locator('#panel').isHidden());
 
   await walk('s',490);
-  await walk('d',2760);
+  if (process.argv.includes('--office')) {
+    await shot('Lobby');
+    await walk('a',3030);
+    assert.match(await value('#prompt'),/café/);
+    await press('e');
+    assert.equal(await value('#location'),'Café');
+    await walk('a',2190);
+    await shot('Cafe');
+    await walk('a',950);
+    assert.match(await value('#prompt'),/Rosie/);
+    await press('e');
+    assert.equal(await value('#heading'),'Rosie');
+    assert((await value('#message')).includes(name));
+    await shot('Rosie');
+    await press('3');
+    assert.match(await value('#message'),/apple cookies/);
+    await press('2');
+    await walk('a',1000);
+    await walk('w',180);
+    assert.match(await value('#prompt'),/lunch/);
+    await press('e');
+    assert.equal(await value('#heading'),'Rosie');
+    await press('e');
+    assert.equal(await value('#heading'),name);
+    assert.match(await value('#message'),/sandwich/);
+    await shot('Lunch');
+    await press('e');
+    await walk('s',180);
+    await walk('d',1000);
+    await press('e');
+    assert.match(await value('#message'),/like your cheese sandwich/);
+    await press('3');
+    await press('Tab');
+    assert.match(await value('#contents'),/Rosie/);
+    await press('Tab');
+    await walk('d',3140);
+    await press('e');
+    assert.equal(await value('#location'),'Reception');
+    await walk('d',6290);
+    assert.match(await value('#prompt'),/WC/);
+    await press('e');
+    assert.equal(await value('#location'),'WC');
+    await press('e');
+    assert.equal(await value('#location'),'Reception');
+    await walk('a',540);
+  } else await walk('d',2760);
   await press('e');
   assert.equal(await value('#heading'),'Elevator');
   await press('Escape');
@@ -65,16 +174,25 @@ async function tour(page) {
   await press('s');
   await press('e');
   assert.equal(await value('#location'),'Build & Release');
-  if (process.argv.includes('--k3')) {
-    await require('./play-k3.cjs')({page,walk,value,press});
+  assert(await page.locator('#panel').isHidden());
+  assert.equal(await value('#goal'),visitor?'Take the elevator to floor 4':'Meet Owen');
+  await shot('Arrival');
+  if (process.argv.includes('--office')) {
+    await require('./check-office.cjs')({walk,press,shot,value,page});
     assert.deepEqual(errors,[]);
     return;
   }
-  if (await page.locator('[data-mode=mission][open]').count()) {
+  if (process.argv.includes('--k3')) {
+    await walk('a',2420);
+    await walk('w',260);
+    await press('e');
     assert.equal(await value('#heading'),'Owen');
-    await press('h');
-    assert.equal(await value('#heading'),'Owen');
-    await press('Escape');
+    assert.match(await value('#message'),/Grand Test Auto.*Jenkins/s);
+    await shot('Team');
+    await press('1');
+    await require('./play-k3.cjs')({page,walk,value,press,name});
+    assert.deepEqual(errors,[]);
+    return;
   }
   const goal=await value('#goal');
   await press('?');
@@ -87,8 +205,27 @@ async function tour(page) {
   await walk('w',260);
   await press('e');
   assert.equal(await value('#heading'),'Owen');
+  await press('h');
+  assert.equal(await value('#heading'),'Owen');
+  await press('1');
   assert(await page.locator('#speaker').evaluate(c=>c.width===300 && c.offsetWidth>=135));
   await press('Escape');
+  if (social) {
+    await walk('s',260);
+    await walk('a',1130);
+    await walk('w',260);
+    await press('e');
+    assert.equal(await value('#heading'),'Arda');
+    await press('2');
+    assert.equal(await value('#heading'),'Arda');
+    assert.match(await value('#message'),/blue cap/);
+    await shot('Arda');
+    await press('Escape');
+    await walk('s',260);
+    await walk('d',1130);
+    await walk('w',260);
+    assert.match(await value('#goal'),/Owen/);
+  }
   await press('Tab');
   assert.match(await value('#contents'),/Owen/);
   await press('Tab');
@@ -113,7 +250,7 @@ async function tour(page) {
       await press('e');
       assert.equal(await value('#heading'),'Sam');
       assert(await page.locator('#detail').isHidden());
-      await press('Enter');
+      await press('Escape');
       await walk('s',600);
       await walk('d',2530);
     }
@@ -125,7 +262,11 @@ async function tour(page) {
   await walk('a',2560);
   await walk('s',1200);
   assert.equal(await value('#location'),'Studio Street');
-  for (const key of ['Escape','s','Enter','s','Enter','Tab']) await press(key);
+  for (const key of ['Escape','s','Enter','s','Enter']) await press(key);
+  assert.equal(await value('#heading'),'Your first day');
+  await page.locator('#first-name').fill('New player');
+  await press('Enter');
+  await press('Tab');
   assert.match(await value('#contents'),/Visitor/);
   assert.deepEqual(errors,[]);
   console.log('Street, badge, lift, eight landmarks, team, manager, notebook, exit and reset verified.');

@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="studio.css">
   <script defer src="interiors.js"></script>
   <script defer src="world.js"></script>
+  <script defer src="office.js"></script>
   <script defer src="actors.js"></script>
   <script defer src="render.js"></script>
   <script defer src="learning.js"></script>
@@ -50,6 +51,7 @@
     </div>
     <div class="box" id="hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move <i></i><kbd>E</kbd> Interact</div>
     <button class="box" id="prompt" hidden><kbd>E</kbd><span></span></button>
+    <button class="box" id="sip" hidden><kbd>C</kbd> Sip coffee</button>
     <div id="touch" hidden>
       <button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button>
       <button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button>
@@ -62,6 +64,16 @@
       </header>
       <canvas id="detail" hidden aria-hidden="true"></canvas>
       <p id="message"></p>
+      <form id="profile" hidden>
+        <fieldset>
+          <legend>Choose your character</legend>
+          <label><input type="radio" name="look" value="16" checked><canvas id="woman"></canvas>Woman</label>
+          <label><input type="radio" name="look" value="17"><canvas id="man"></canvas>Man</label>
+        </fieldset>
+        <label for="first-name">Your name</label>
+        <input id="first-name" required maxlength="18" pattern=".*\S.*" autocomplete="off" placeholder="Enter your name">
+        <button type="submit">Start my day</button>
+      </form>
       <section id="contents"></section>
       <footer id="help"></footer>
     </dialog>

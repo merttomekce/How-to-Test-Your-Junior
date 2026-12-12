@@ -1,5 +1,9 @@
 # Studio tour pixel backgrounds
 
+## facilities.png
+
+Imagegen used the [earlier shared room](../scenes/break.png) as a reference for two independent 16:9 scenes in a vertical sheet. The top scene is the ground-floor café with lunch tables and a counter. The lower scene is the tiled WC with three closed stalls and three sinks. Both have a clear horizontal aisle. The game draws the office exit on opposite sides of the two rooms.
+
 The built-in Imagegen tool re-illustrated each scene using the matching file from the preceding version in `art/scenes`. The game uses only these new images.
 
 ## street2.png

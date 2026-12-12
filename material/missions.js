@@ -7,11 +7,11 @@ const Missions = (() => {
     units.set(unit.floor,unit);
   }
 
-  function begin(floor,badge) {
+  function begin(floor,badge,name) {
     const unit=units.get(floor);
     if (!unit) return null;
     const history=[];
-    let data={badge}, current;
+    let data={badge,name}, current;
     function resolve(id,record) {
       const node=unit.scene(id,record);
       if (!node || !node.goal || !node.text || !Number.isInteger(node.speaker)) {

@@ -37,6 +37,9 @@ for (const [badge] of studio.roles) {
       assert.match(node.goal,/^[A-Z][^.]*[^.]$/,'Goal reads badly at '+node.id);
       assert(!rows.some(([label])=>label.startsWith('Expert')),'Expert path shown before the ending at '+node.id);
       assert.equal(new Set(node.options.map(o=>o.label)).size,node.options.length);
+      if (node.text.includes('Nobody owns it')) {
+        assert(!node.options.some(o=>o.label.includes('Pia owns it')),'An option names Pia as owner under "Nobody owns it" at '+node.id);
+      }
       node.options.forEach((o,i)=>visit([...path,i]));
       return;
     }

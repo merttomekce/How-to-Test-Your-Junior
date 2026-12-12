@@ -51,6 +51,7 @@ async function tour(page) {
   assert.equal(await value('#heading'),'Choose your badge');
   await press('s');
   await press('s');
+  if (process.argv.includes('--visitor')) await press('s');
   await press('Enter');
   await press('e');
 
@@ -64,6 +65,11 @@ async function tour(page) {
   await press('s');
   await press('e');
   assert.equal(await value('#location'),'Build & Release');
+  if (process.argv.includes('--k3')) {
+    await require('./play-k3.cjs')({page,walk,value,press});
+    assert.deepEqual(errors,[]);
+    return;
+  }
   if (await page.locator('[data-mode=mission][open]').count()) {
     assert.equal(await value('#heading'),'Owen');
     await press('h');

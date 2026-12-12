@@ -17,6 +17,8 @@ Run `node skills/seng440-testing/scripts/check-routes.cjs` from the project root
 
 ## Exercise implemented behavior
 
+On the K3 branch, run `node skills/seng440-testing/scripts/check-k3.cjs` for the decision tree. Run `node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3` for the engineer and append `--visitor` for Support. The legacy preview checker covers a separate entry point.
+
 1. Record the badge, floor, input sequence, build, mission, save and preconditions. Start with a clean run. Recheck with existing records to detect duplicate charges and stale state.
 2. Walk from street to G and back to the elevator on every implemented floor. Check walls, diagonal speed, doors, blocked workstation prompts, NPC overlap, Esc, held E, focus loss and return from panels. Try an early visit to 7.
 3. Cover the seven badges including both K5 perspectives. For K3 compare older-build pass, uninterrupted pass, missing save, matching RC pass, missing marker with successful progression and actual progression failure. Carry each through K2 and the meeting. A new build requires its own record.

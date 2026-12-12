@@ -249,6 +249,24 @@ Run `node skills/seng440-testing/scripts/check-studio.cjs` for reachability and 
 
 ## Current prototype
 
+### Play K3 on this branch
+
+In VS Code choose **Play Popstar Games (Chrome)** and press **F5**, or open the offline HTML file. Pick **Junior Build & Release Engineer** for hands-on access to Rig 3. The other six badges bring a department perspective and ask Owen to operate the rig. Ride to **3 · Build & Release**. Owen opens the assignment automatically. You can accept, ask Noor for a save or decline and arrange a handoff with Sam.
+
+Follow the gold marker. Noor stands near the elevator, Owen stands by the middle desk and Rig 3 is the lower-left workstation. Press **E** to resume after leaving a conversation. Use **H** outside dialogue for the 2.4 and 2.5 guide. **Tab** shows the records and decision history. Travel to **7** and speak to Sam to review the release. Returning early keeps the case open.
+
+The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Other departments are available to visit. Their full tasks and cross-department handoffs are still planned.
+
+Run these checks from the repository root. The first uses Node alone. The two browser tests require Playwright and Chrome.
+
+```sh
+node skills/seng440-testing/scripts/check-k3.cjs
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3 --visitor
+```
+
+### Studio tour
+
 Clone the repository or extract the ZIP. Keep the contents of `material/` together and open [`material/index.html`](material/index.html) directly in a desktop browser. No server or installation is required.
 
 Walk right from the bus stop and up to the glass doors. Approach Mina at the reception desk and press **E** to choose a badge. Walk to the elevator on the right and select your home floor. Introduce yourself to your colleague, then explore freely. Each department has its own layout, from the city model in Design to the server racks in Build & Release. The Project Manager's office on 7 has a private desk and a meeting area. The notebook tracks your badge, visits and introductions for this session. **Esc → Start over** or reloading the page resets the tour.

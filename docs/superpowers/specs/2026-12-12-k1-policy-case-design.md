@@ -66,11 +66,19 @@ The course brief allows AI-drafted content only under this arrangement, which th
 - **Language:** English game text in the short, plain style of `k3.js`.
 - **Script order:** In `index.html`, load `k1.js` after `missions.js` and before `game.js`, next to `k3.js`.
 
-## Evidence (draft wording)
+## Evidence (owner-approved wording)
 
-- **E1 · Sam's directive.** Leo reads it out at the start. *"To every mission team: no player should get stuck in a mission because they loaded a checkpoint. If our tests can't show that, we don't ship. — Sam"*
-- **E2 · Design wiki "Checkpoint Rules" (draft).** *"Missions should work after loading a save."* Author: Leo. Last edit: 8 months ago. Owner: none. Reviewed by: none. Views in the last 3 months: 2.
-- **E4 · Hotel Run test notes, taxi team (Jay).** Template: the team's own notes. *1. Pick up passenger: Pass · 2. Drive to the hotel: Pass · 3. Fare paid: Pass.* No step loads a checkpoint and no step checks the map pin.
+The owner chose E1's wording so that Sam states only the business problem. The learner turns it into the test goal at P1.1.
+
+- **E1 · Sam's directive.** Leo reads it out at the start. *"Last month, 1 in 20 refund requests said: 'I loaded my save and couldn't finish the job.' I don't want that at launch. — Sam"*
+- **E2 · Design wiki "Checkpoint Rules" (draft).** *"Missions should work after loading a save. Test it if you have time."* Author: Leo. Last edit: 8 months ago. Owner: none. Reviewed by: none. Views in the last 3 months: 2.
+- **E4 · Hotel Run test notes, taxi team (Jay).** Build RC-42, using the team's own template.
+  - *1. Pick up passenger: Pass*
+  - *2. Drive to the hotel: Pass*
+  - *3. Fare paid: Pass*
+  - *Checkpoints: see Design wiki.*
+
+  The notes point to the policy, but no step loads a save or checks the map pin.
 
 ## Scene graph
 
@@ -100,12 +108,13 @@ The course brief allows AI-drafted content only under this arrangement, which th
 
 The decline path gives **handoff** or **absent**.
 
-## Endings (draft wording)
+## Endings (owner-approved wording)
 
 | Key | Title | Consequence |
 | --- | --- | --- |
 | `habit` | A rule that sticks | Every mission team now runs the checkpoint steps from its test notes. Pia found and closed two more gaps this month. Sam asked you to review the next team with her. |
-| `paper` | A rule on paper | The rule was on the wiki, but the taxi team never used it. After launch, players lost the hotel pin after loading a save. Support got 300 tickets. You will help the taxi team catch up. |
+| `paper` | A rule on paper | Sam told every team the rule was ready. Two weeks after launch, Hotel Run players lost the map pin after loading. Jay’s notes still said “Checkpoints: see Design wiki.” |
+| `paper` (`gap:'quiet'` variant) | A rule on paper | You fixed the taxi notes, but nobody checked the other teams. Two weeks after launch, the bike courier mission lost its map pin after loading. |
 | `reminder` | A forgotten reminder | Your message got three likes. Two weeks later nobody remembered it. The same bug came back in the bike courier mission. |
 | `vague` | A rule nobody can check | Each team read the rule differently. One team only checked the delivery, so a missing map pin passed again. Sam asked you and Leo to rewrite the goal. |
 | `fired` | Job lost | You told Sam every team used the rule. You had seen the taxi notes. Jay showed Sam the same page. You lost your job. |
@@ -127,7 +136,7 @@ Each ending text starts with a one-line scope summary, as in K3, e.g. *"The rule
   The rows only appear after the ending so they do not reveal the answers earlier. Together they meet MR7 ("why" plus TMMi basis) and the README's closing timeline.
 - A **Field notes** row, as in K3: *"2.1 · Is the goal tied to Sam's need? 2.6 · Who owns the rule, and where is the proof teams use it?"*
 
-## Badges
+## Badges (owner-approved wording)
 
 `assignments[badge] = [brief, acceptLine]`. The Junior Game Designer works the desk as speaker 9. Other badges watch Leo at the desk (speaker 1), who asks "What should I write?" and lets them decide. Draft lines:
 

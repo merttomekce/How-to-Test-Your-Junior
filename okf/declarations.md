@@ -14,6 +14,7 @@ The course brief allows AI for language editing, image generation, and coding. T
 
 | Tool | Where | Purpose |
 | --- | --- | --- |
+| OpenAI Codex and Imagegen | Studio prototype, character art, floor guides and project skills | Implemented the reusable dialogue and mission code, illustrated the cast and drafted interface copy for team review |
 | OpenAI Codex | GitHub repository and OKF starter bundle | Set up the repository, transferred requirements from the course PDF to the worksheets, and prepared blank templates |
 | OpenAI Codex | Branching simulation preview and OKF worksheets | Built the browser interface and sample navigation, recorded team decisions, and organized the K2 task plan |
 | OpenAI Codex | Shared unit entry screen | Built the K1–K6 entry screen and unit navigation |

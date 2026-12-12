@@ -37,6 +37,7 @@ async function tour(page) {
   }
 
   await page.clock.runFor(100);
+  assert(await page.locator('#learn').isHidden());
   assert.equal(await value('#heading'),'Your first day');
   await walk('d',400);
   assert(await page.locator('#panel').isVisible());
@@ -63,12 +64,25 @@ async function tour(page) {
   await press('s');
   await press('e');
   assert.equal(await value('#location'),'Build & Release');
+  if (await page.locator('[data-mode=mission][open]').count()) {
+    assert.equal(await value('#heading'),'Owen');
+    await press('h');
+    assert.equal(await value('#heading'),'Owen');
+    await press('Escape');
+  }
+  const goal=await value('#goal');
+  await press('?');
+  assert.match(await value('#contents'),/Test Environment/);
+  await press('h');
+  assert.equal(await value('#goal'),goal);
   await inspect(3);
 
   await walk('a',2420);
   await walk('w',260);
   await press('e');
-  await press('e');
+  assert.equal(await value('#heading'),'Owen');
+  assert(await page.locator('#speaker').evaluate(c=>c.width===300 && c.offsetWidth>=135));
+  await press('Escape');
   await press('Tab');
   assert.match(await value('#contents'),/Owen/);
   await press('Tab');
@@ -80,6 +94,12 @@ async function tour(page) {
     await page.locator('#contents button').nth(floor).click({timeout:2000});
     await page.clock.runFor(50);
     assert.equal(await value('#floor'),'FLOOR '+(floor||'G'));
+    assert.equal(await page.locator('#learn').isVisible(),floor>0 && floor<7);
+    if (floor>0 && floor<7) {
+      await page.locator('#learn').click({timeout:2000});
+      assert.equal(await value('#heading'),await page.evaluate(n=>Learning[n][1],floor));
+      await press('Escape');
+    }
     await inspect(floor);
     if (floor===7) {
       await walk('a',2530);

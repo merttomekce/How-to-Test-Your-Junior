@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mission Flow Developer"
+  short_description: "Kat görevleri, NPC geçişleri ve farklı oyun sonları"
+  default_prompt: "$seng440-mission-flow ile kat görevini ortak konuşma ve kayıt sistemine bağla."

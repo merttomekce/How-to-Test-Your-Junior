@@ -1,0 +1,43 @@
+// A floor owns its scenes. The shared game owns movement, dialogue and reset.
+const Missions = (() => {
+  const units=new Map();
+
+  function register(unit) {
+    if (units.has(unit.floor)) throw Error('Duplicate unit on floor '+unit.floor);
+    units.set(unit.floor,unit);
+  }
+
+  function begin(floor,badge) {
+    const unit=units.get(floor);
+    if (!unit) return null;
+    const history=[];
+    let data={badge}, current;
+    function resolve(id,record) {
+      const node=unit.scene(id,record);
+      if (!node || !node.goal || !node.text || !Number.isInteger(node.speaker)) {
+        throw Error('Incomplete scene '+id);
+      }
+      if (!node.ending && ![2,3].includes(node.options?.length)) throw Error('Expected 2 or 3 options at '+id);
+      return {floor,id,...node};
+    }
+    current=resolve(unit.start,data);
+    return {
+      unit,history,
+      get node(){return current},
+      get data(){return data},
+      choose(expected,index) {
+        if (expected!==current || current.ending) return false;
+        const choice=current.options[index];
+        if (!choice) return false;
+        const record={...data,...choice.set};
+        const next=resolve(choice.to,record);
+        history.push({id:current.id,label:choice.label,log:choice.log||choice.label});
+        data=record;
+        current=next;
+        return true;
+      }
+    };
+  }
+  return {register,begin,units};
+})();
+if (typeof module!=='undefined') module.exports=Missions;

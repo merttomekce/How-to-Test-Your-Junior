@@ -28,6 +28,8 @@
     const {role,scene,met}=state;
     if (scene.floor===-1) return role?'Return to the studio':'Enter Popstar Games';
     if (!role) return 'Get your badge at reception';
+    const node=state.story?.node;
+    if (node) return node.floor===scene.floor?node.goal:'Take the elevator to floor '+node.floor;
     if (met.has(role[1])) return 'Explore the studio';
     if (scene.floor===role[1]) return 'Meet '+people[scene.floor][0];
     return 'Take the elevator to floor '+role[1];
@@ -37,7 +39,17 @@
     const floor=scene.floor;
     $('floor').textContent=floor===-1?'':'Floor '+(floor||'G');
     $('location').textContent=floors[floor]||'Studio Street';
-    $('goal-title').textContent=role && met.has(role[1])?'Free roam':'First day';
+    const story=state.story, node=story?.node;
+    $('goal-title').textContent=node?(node.ending?'Outcome':story.unit.title):role && met.has(role[1])?'Free roam':'First day';
+    state.marker=node && floor===node.floor
+      ?scene.targets.find(t=>t.id===node.at)
+      :node && floor>=0?scene.targets.find(t=>t.type==='lift'):null;
+    const guide=Learning[floor];
+    $('learn').hidden=!guide;
+    if (guide) {
+      $('learn').querySelector('span').textContent=guide[0];
+      $('learn').querySelector('small').textContent=guide[1];
+    }
     $('goal').textContent=objective();
     updatePrompt();
   }
@@ -59,7 +71,7 @@
   }
   function start() {
     Object.assign(state,{scene:map(-1),player:{x:158,y:224,dir:'down',stride:0},
-      role:null,visited:new Set(),met:new Set()});
+      story:null,role:null,visited:new Set(),met:new Set()});
     $('hint').classList.remove('gone');
     updateHud();
   }
@@ -68,10 +80,16 @@
     if (floor===from) return;
     stop();
     state.scene=map(floor);
+    const unit=Missions.units.get(floor);
+    for (const station of unit?.stations||[]) state.scene.targets.push({...station,type:'station'});
     state.player=arrival(floor,from);
     if (floor>=0) state.visited.add(floor);
     $('hint').classList.add('gone');
     chime(523,659,784);
+    if (unit && state.role && !state.story) {
+      state.story=Missions.begin(floor,state.role[0]);
+      return showStep();
+    }
     updateHud();
   }
 
@@ -92,7 +110,7 @@
     $('heading').textContent=title;
     $('message').textContent=message;
     $('detail').hidden=kind!=='inspect';
-    Cast.portrait($('speaker'),portrait);
+    Cast.portrait($('speaker'),portrait,true);
     const contents=$('contents');
     contents.replaceChildren();
     function tag(parent,element,value) {
@@ -116,7 +134,7 @@
       button.onclick=()=>{chime(640);action()};
       contents.append(button);
     }
-    $('help').textContent=kind==='book'?'Tab or Esc to close':
+    $('help').textContent=kind==='book'?'Tab or Esc to close':kind==='guide'?'H or Esc to close':
       choices.length>1?'W / S to select   ·   E to confirm   ·   Esc to cancel':'E to continue   ·   Esc to close';
     if (!panel.open) panel.showModal();
     panel.scrollTop=0;
@@ -125,6 +143,28 @@
   function say(id,line) {
     const [name,job,defaultLine]=people[id];
     show('talk',id,job,name,line||defaultLine,[['Continue',close]]);
+  }
+  function showStep() {
+    const story=state.story, node=story.node;
+    const [name,job]=people[node.speaker];
+    state.met.add(node.speaker);
+    updateHud();
+    View.render(state,clock);
+    if (node.ending) {
+      return show('ending',node.speaker,name+' / '+job,node.ending,node.text,[
+        ['Review my notebook',notebook],['Play another day',()=>{start();close()}],['Stay in the studio',close]
+      ]);
+    }
+    const choices=node.options.map((choice,index)=>[choice.label,()=>{
+      if (!story.choose(node,index)) return;
+      if (node.floor===story.node.floor && node.at===story.node.at) showStep();
+      else close();
+    },index+1]);
+    show('mission',node.speaker,job+' / '+story.unit.title,name,node.text,choices);
+  }
+  function guide() {
+    const info=Learning[state.scene.floor];
+    if (info) show('guide',9,'Field notes / '+info[0],info[1],floors[state.scene.floor],[],info[2]);
   }
   function reception() {
     show('badge',0,'Mina / Reception','Choose your badge',
@@ -141,28 +181,35 @@
     show('lift',9,'Popstar Games','Elevator',objective()+'.',floors.map((name,n)=>{
       const current=n===state.scene.floor;
       const detail=current?'Here':n===state.role[1]?'Home':state.visited.has(n)?'Visited':'';
-      return [name,()=>{travel(n);close()},n||'G',detail,current];
+      return [name,()=>{close();travel(n)},n||'G',detail,current];
     }));
   }
   function notebook() {
-    const {role,visited,met}=state;
+    const {role,visited,met,story}=state;
     const contacts=[...met].map(n=>people[n][0]).join(', ');
     show('book',9,'Day 01 / Popstar Games','Notebook',objective()+'.',[],[
       ['Badge',role?role[0]:'Visitor'],['Team',role?floors[role[1]]+' / Floor '+role[1]:'Check in at reception'],
       ['Floors',visited.size+' / 8 visited'],['Met',contacts||'No introductions yet'],
-      ['Evidence','No records yet']
+      ...(story?[
+        ...(story.node.ending?[['Outcome',story.node.ending]]:[]),
+        ...(story.unit.records?.(story.data)||[]),
+        ...story.history.map((event,i)=>['Choice '+(i+1),event.log])
+      ]:[['Evidence','No records yet']])
     ]);
   }
   function pause() {
     show('pause',9,'How to Test Your Junior?','Paused',
-      'Walk with WASD or the arrow keys. Press E or Enter to interact. Open your notebook with Tab. Press M to toggle sound.',
+      'Walk with WASD or the arrow keys. Press E or Enter to interact. Tab opens your notebook. Use H for the floor guide and M for sound.',
       [['Resume',close],['Start over',()=>show('reset',9,'Day 01','Start over?',
-        'Your badge and tour progress will be cleared.',[['Keep playing',close],['Restart day',()=>{start();close()}]])]]);
+        'Your badge, choices and records will be cleared.',[['Keep playing',close],['Restart day',()=>{start();close()}]])]]);
   }
   function interact() {
     if (!target || panel.open) return;
     chime(523);
+    const node=state.story?.node;
+    if (node && node.floor===state.scene.floor && node.at===target.id) return showStep();
     switch (target.type) {
+      case 'station': return show('talk',9,state.role[0],target.label,objective()+'.',[['Step away',close]]);
       case 'enter': return travel(0);
       case 'exit': return travel(-1);
       case 'lift': return elevator();
@@ -174,8 +221,9 @@
       case 'person': {
         const id=target.id;
         if (id===0 && !state.role) return reception();
-        if (id>0 && id<8) state.met.add(id);
+        if (id>0 && id!==8) state.met.add(id);
         updateHud();
+        if (id===7 && node) return say(7,'I’ll need your findings first. '+node.goal+' on floor '+node.floor+'.');
         say(id,id===8 && state.role?'That badge looks good on you. See you upstairs!':null);
         break;
       }
@@ -187,6 +235,7 @@
   $('close').onclick=close;
   $('pause').onclick=pause;
   $('book').onclick=notebook;
+  $('learn').onclick=guide;
   $('sound').onclick=()=>{
     sound=!sound;
     $('sound').setAttribute('aria-pressed',String(sound));
@@ -200,6 +249,11 @@
     const key=keyName(e);
     const confirm=key==='Enter'||key.toLowerCase()==='e';
     const arrow=key.startsWith('Arrow');
+    if (key==='?'||key.toLowerCase()==='h') {
+      if (!e.repeat && !panel.open) guide();
+      else if (!e.repeat && mode==='guide') close();
+      return;
+    }
     if (panel.open) {
       if (key==='Tab' && mode!=='book') return;
       if (!confirm && !arrow && !['Tab','Escape'].includes(key)) return;
@@ -262,7 +316,7 @@
     show('welcome',9,'How to Test Your Junior?', 'Your first day',
       'Welcome to Popstar Games! You’re the new junior, and the team is getting ready to launch Grand Test Auto.\n\n' +
       'Meet Mina at reception to choose one of seven jobs. Take the elevator to your team, then explore the studio. Each floor has something to inspect.\n\n' +
-      'Today is a tour. In future missions, your choices will shape the launch.',
+      ([...Missions.units.values()].map(u=>u.invite).join('\n') || 'Find the ? on each department floor for a short field guide.'),
       [['Start my day',close]]);
     $('help').innerHTML='<kbd>WASD</kbd> Walk <kbd>E</kbd> Talk or inspect <kbd>Tab</kbd> Notebook';
     requestAnimationFrame(tick);

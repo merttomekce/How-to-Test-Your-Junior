@@ -6,7 +6,7 @@ const View = (() => {
     img.src = 'art/pixel/'+name+'.png';
     return img;
   });
-  const ready = Promise.all([...backgrounds.map(img=>img.decode()),document.fonts.load('20px Popstar')]);
+  const ready = Promise.all([...backgrounds.map(img=>img.decode()),Cast.ready,document.fonts.load('20px Popstar')]);
   // Keep scenery at canvas resolution while sprites stay on the world pixel grid.
   const scale=3;
   const mapCanvas = document.createElement('canvas');
@@ -144,15 +144,19 @@ const View = (() => {
       drawPerson({x:seated.x,y:seated.edge+14,id:seated.id},time,false,false);
       ctx.restore();
     }
-    const actors=scene.actor ? [player,scene.actor] : [player];
+    const actors=[player,...scene.actors];
     actors.sort((a,b)=>a.y-b.y);
     for (const actor of actors) drawPerson(actor,time,actor===player,!!role);
     if (floor===-1 && !role && player.y>205) indicator(280,168,time);
     if (floor===0 && !role) indicator(280,78,time);
-    if (floor===0 && role && !met.has(role[1])) indicator(521,151,time);
-    if (floor>0 && !met.has(floor)) {
+    if (floor===0 && role && !met.has(role[1]) && !state.marker) indicator(521,151,time);
+    if (state.marker) {
+      const {x,y,type}=state.marker;
+      if (type==='person' && seated) indicator(seated.x,seated.edge-28,time);
+      else indicator(x,y-(type==='person'?44:type==='lift'?50:7),time);
+    } else if (floor>0 && !met.has(floor)) {
       if (seated) indicator(seated.x,seated.edge-28,time);
-      else indicator(scene.actor.x,scene.actor.y-44,time);
+      else indicator(scene.actors[0].x,scene.actors[0].y-44,time);
     }
   }
   return {ready,render,detail};

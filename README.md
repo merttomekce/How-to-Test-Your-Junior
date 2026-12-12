@@ -6,7 +6,7 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-> **Project status** — The first playable version is a free-roaming studio tour. Walk in from the street, collect a badge, ride the elevator and meet the team. The case, K1–K6 tasks, evidence and endings below are planned for later versions.
+> **Project status** — `main` contains the playable studio, colleagues, portraits, department guides and shared mission system. Switch to [`k3`](../../tree/k3) for the first playable case on floor 3. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
 
 ## Building and controls
 
@@ -50,6 +50,7 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | **E** | Talk to a colleague, inspect a highlighted object or call the elevator. | Confirm a selection or advance dialogue. |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
 | **Tab** | Open the badge, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
+| **H / ?** | Read the current department guide on floors 1–6. | Close the guide. Dialogue stays independent. |
 | **Esc** | Pause the game. | Go back or leave without confirming a choice. |
 
 Walk to the elevator and press **E**. Its panel shows G through 7, the current floor, the next objective and a short label for each department. Select a destination and confirm. The character steps out just to the left of the elevator. Closing the panel keeps the player on the current floor. Freeze walking while a panel is open.
@@ -202,6 +203,49 @@ This README is the reference for the game design. The [OKF index](okf/index.md) 
 - **Assessment** — Prepare at least eight questions mapped to the outcomes, with an answer key for the pre-test and post-test. Record timing, anonymous feedback and revisions from at least three participants in the [pilot worksheet](okf/pilot.md).
 - **Delivery** — Use the [submission checklist](okf/submission.md) for the playable material and editable sources, user guide, demo video, design document and [declarations](okf/declarations.md).
 
+## Building a department
+
+Start your department branch from current `main`, or merge `main` into an existing branch. Keep the common cast, guide, inputs and mission engine shared. Put the playable case and its tests on the department branch. Use [Mission Flow Developer](skills/seng440-mission-flow/SKILL.md) and [Floor Guide Designer](skills/seng440-floor-guide/SKILL.md) with the [project skills](AGENTS.md).
+
+| Floor | Lead / colleague (people IDs) | Department focus |
+| --- | --- | --- |
+| 1 | Leo 1 / Pia 10 | Policy and repeatable practice |
+| 2 | Ada 2 / Ben 11 | Planning and adjustment |
+| 3 | Owen 3 / Noor 12 | Test design, execution and environment |
+| 4 | June 4 / Dev 13 | Ownership and training |
+| 5 | Kai 5 / Iris 14 | Reviews and non-functional checks |
+| 6 | Zoe 6 / Emre 15 | Assessment evidence |
+
+1. **Arrival.** Mina (0) assigns one fixed badge. The first registered department you enter opens its lead’s briefing. Sam (7) owns the release question. The junior (9) operates their own station or asks the specialist to run a check as a visitor. The current engine runs one case per day. Other floors remain open for visits.
+2. **Conversation.** Show the speaker portrait, a short request and two or three choices. Offer a real refusal or handoff. Give the second colleague a task which changes what can happen next. Each option should change the route, evidence or outcome. Esc leaves the question open. Follow the gold marker and press E to resume.
+3. **Learning.** Edit [learning.js](material/learning.js) using the scope in [registration](okf/registration.md). The HUD shows the objective and the question mark opens a separate explanation. Keep hints independent of choices. Treat prototype examples as drafts until the team checks the wording and sources against its course records.
+4. **Evidence.** Append records to the notebook. Preserve previous builds and blocked checks. On 7, have Sam explain the scope of the recommendation, consequences for the player and studio and what remains unknown. Let players review decisions or restart.
+
+Add a classic `<script defer src="kN.js"></script>` after [missions.js](material/missions.js) and before [game.js](material/game.js) in [index.html](material/index.html). This small example shows the interface. Replace the sample floor, content and outcomes with the team’s case.
+
+```js
+Missions.register({
+  floor: 1, title: 'K1', start: 'offer', invite: 'Meet Leo on floor 1.',
+  scene(id, data) {
+    if (id === 'offer') return {
+      at: 1, speaker: 1, goal: 'Meet Leo',
+      text: 'Sam needs a checkpoint rule. Can you help as our ' + data.badge + '?',
+      options: [
+        {label: 'Draft it with Pia.', to: 'review', set: {owner: 'Pia and Junior'}},
+        {label: 'Ask Leo to take over.', to: 'review', set: {owner: 'Leo'}}
+      ]
+    }
+    return {floor: 7, at: 7, speaker: 7, goal: 'Meet Sam',
+      ending: 'Owner assigned', text: data.owner + ' will document the checkpoint rule.'}
+  },
+  records: data => data.owner ? [['Owner', data.owner]] : []
+})
+```
+
+Use a stable scene ID for each decision. `at` is a numeric person ID or a station ID from the unit’s optional `stations` array, e.g. `{id:'bench', label:'Test bench', x:120, y:253, range:24}`. Coordinates use the 560 × 315 map. `speaker` selects a portrait. A choice merges its `set` fields into a new record and adds its `log` or label to history. Keep scene evaluation free of side effects. A change of target or floor sends the player back to the map. Endings have an `ending` title instead of options.
+
+Run `node skills/seng440-testing/scripts/check-studio.cjs` for reachability and `node skills/seng440-testing/scripts/check-browser.cjs` with Playwright and Chrome for the offline tour. Add a branch test that walks every choice with all seven badges, checks every new target and reopens a pending conversation. Play through a release meeting in the browser.
+
 ## Current prototype
 
 Clone the repository or extract the ZIP. Keep the contents of `material/` together and open [`material/index.html`](material/index.html) directly in a desktop browser. No server or installation is required.
@@ -219,7 +263,10 @@ The [older ticketing preview](material/preview.html) is separate from the tour. 
 | [`material/actors.js`](material/actors.js) | Pixel character designs, walk frames and portraits. |
 | [`material/render.js`](material/render.js) | Camera, scenery, depth order and animation. |
 | [`material/interiors.js`](material/interiors.js) | Room geometry, seated characters, landmarks and detail views. |
-| [`material/game.js`](material/game.js) | Tour state, input, panels and sound effects. |
+| [`material/game.js`](material/game.js) | Travel, active case, input, panels and sound effects. |
+| [`material/missions.js`](material/missions.js) | Department registry, choices, history and run state. |
+| [`material/learning.js`](material/learning.js) | Independent department objectives and help. |
+| [Portrait sheet](material/art/portraits.png) | Sixteen faces in people ID order, four per row. See [art notes](material/art/portraits.md). |
 | [`material/studio.css`](material/studio.css) | HUD and panel layout. |
 | [`material/art/`](material/art/) | [Playable pixel backgrounds and prompts](material/art/pixel/), earlier reference art and the Popstar typeface with its source. |
 | [`material/preview.html`](material/preview.html) | Standalone legacy preview. |

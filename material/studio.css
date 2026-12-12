@@ -98,3 +98,48 @@ footer kbd:not(:first-child){margin-left:.6em}
 }
 @media (pointer:coarse){#hint,#book kbd{display:none}.tools button{width:6.3cqw}#prompt{font-size:2cqw}}
 @media (prefers-reduced-motion:reduce){#hint{transition:none}}
+
+/* A brass-edged radio card, anchored to the lower edge of the game. */
+#panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]){
+  --face:clamp(135px,16cqw,232px);
+  --pad:clamp(16px,1.65cqw,28px);
+  width:min(94vw,90cqw,1220px);min-height:calc(var(--face) + 2 * var(--pad) + 8px);
+  margin:auto auto max(2dvh,calc(50dvh - 26.5cqw));
+  padding:var(--pad) var(--pad) var(--pad) calc(var(--face) + 2 * var(--pad));
+  background:linear-gradient(110deg,#ffe8ad,#fff4d3 47%,#ffebbd);
+  box-shadow:0 4px var(--ink),inset 0 0 0 4px #ce7a3f,inset 0 0 0 7px #ffd067;
+}
+#panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending])::backdrop{background:#19142d40}
+:is([data-mode=talk],[data-mode=mission],[data-mode=ending]) header .portrait{
+  position:absolute;top:var(--pad);left:var(--pad);width:var(--face);
+  border-radius:8px;box-shadow:0 3px #c88348,0 0 0 3px #ffc05c
+}
+#panel header canvas{image-rendering:auto}
+:is([data-mode=talk],[data-mode=mission],[data-mode=ending]) header>div+div{display:flex;align-items:center;gap:1em;flex-wrap:wrap-reverse}
+:is([data-mode=talk],[data-mode=mission],[data-mode=ending]) h1{
+  order:-1;margin:0;padding:.29em .68em;background:var(--night);color:#fff2bd;border-radius:5px;
+  box-shadow:0 3px #cb773d;font-size:1.26em
+}
+[data-mode=mission] p,[data-mode=ending] p{margin:.8em 0}
+[data-mode=mission] #contents button:focus b{background:var(--teal)}
+#panel[data-mode=guide]{margin:auto max(2vw,calc(50vw - 48cqw)) auto auto;width:min(425px,92vw)}
+[data-mode=guide] header .portrait{display:none}
+[data-mode=guide] .entry{display:block;line-height:1.45}
+[data-mode=guide] .entry b{display:block;margin-bottom:.6em;line-height:1.5!important}
+[data-mode=book]{width:min(730px,94vw)}
+[data-mode=book] .entry{white-space:pre-line;line-height:1.4}
+#learn{position:absolute;top:8.6cqw;right:1.8cqw;display:grid;align-items:center;text-align:left;
+  gap:.36cqw .75cqw;padding:.65cqw 1cqw;color:#aff6df;font-size:1.12cqw}
+#learn b{grid-row:span 2;background:#ffce62;color:var(--ink);border-radius:50%;padding:.4cqw .7cqw;font:1.6cqw var(--pixel)}
+#learn small{font:bold 1.04cqw Arial;color:#fff3ce}
+#learn:hover{--edge:var(--gold)}
+.quest{max-width:36cqw}
+.quest svg{flex-shrink:0}
+@media (max-height:560px){
+  #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]){font-size:14px;width:96vw}
+  #learn{top:9.5cqw}
+}
+@media (max-width:650px){
+  #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]){--face:84px;padding:16px;width:96vw;margin:auto auto 2dvh}
+  #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]) header{padding-left:96px;min-height:84px}
+}

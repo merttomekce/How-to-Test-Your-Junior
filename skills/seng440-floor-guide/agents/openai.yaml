@@ -1,0 +1,4 @@
+interface:
+  display_name: "Floor Guide Designer"
+  short_description: "Kat kazanımları ve sohbet dışı TMMi yardım paneli"
+  default_prompt: "$seng440-floor-guide ile katın öğrenme hedefini ve soru işareti panelini doğrula."

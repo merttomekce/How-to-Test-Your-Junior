@@ -1,4 +1,4 @@
-// Native 26 x 40 cells. The same sprites are cropped for the HUD and conversations.
+// Native 26 x 40 sprites for the world, with a separate 4 x 4 dialogue atlas.
 const Cast = (() => {
   const ink = '#291d3c';
   const styles = [
@@ -12,7 +12,13 @@ const Cast = (() => {
     ['#263047','#40557b','#8547a7','#ce81df','#512e81','phones'],
     ['#5f5974','#b1abbf','#384568','#586992','#26304c','tie'],
     ['#4c3050','#884a64','#e27331','#ffbc43','#a44142','cap'],
-    ['#542a36','#a84b30','#008789','#38d3bc','#254e68','hood']
+    ['#542a36','#a84b30','#008789','#38d3bc','#254e68','hood'],
+    ['#a84225','#ee8736','#cc7621','#ffd166','#763d2c','bob'],
+    ['#432338','#784038','#823048','#cc5667','#592039','glasses'],
+    ['#312439','#5a3e50','#dc7826','#ffbd41','#7f442c','bob'],
+    ['#372136','#6e4338','#338877','#9ad7ac','#215958','waves'],
+    ['#28203e','#47427b','#c23b43','#fc7360','#87334a','glasses'],
+    ['#3d2936','#705040','#42734b','#8da752','#294645','beard']
   ];
   const faces = [
     ['#ffcf92','#dc805b','#ff9673'], ['#bf7051','#8a4342','#d45850'],
@@ -143,7 +149,7 @@ const Cast = (() => {
     cell.height = 40;
     const ctx = cell.getContext('2d');
     const [h,H,c,L,d,kind] = styles[id];
-    const [f,s,r] = faces[[2,0,1,2,0,2,1,0,1,0][id]];
+    const [f,s,r] = faces[[2,0,1,2,0,2,1,0,1,0,0,1,2,1,0,2][id]];
     const colors = {'#':ink,h,H,c,L,d,f,F:f,s,r,W:'#fff7db',Y:'#ffdc51',O:'#f59534',o:'#ad4c35',
       p:'#384469',P:'#58699a',R:'#dc4543'};
     function rect(color,x,y,w=1,t=1) {
@@ -213,6 +219,24 @@ const Cast = (() => {
       stamp(['..#####..','.#HHHHH#.','#HHHHHhh#','#HHHhhhh#','.#hhhhh#.'],3,0);
     }
     stamp(profile?side:front,2,2);
+    if (kind==='bob') {
+      for (const x of [3,19]) stamp(['#Hh#','#Hh#','#Hh#','#Hh#','#hh#','###.'],x,14);
+      if (id===12) {
+        ctx.fillStyle='#44c7bb';
+        ctx.fillRect(6,10,4,2); ctx.fillRect(9,8,3,2);
+        stamp(['.##......##.','#YO######OY#','#YO#....#OY#','.##......##.'],7,20);
+      } else stamp(['..WW#','.WWs#','WWs#.','Ws#..','s#...'],4,23);
+    }
+    if (id===11) {
+      ctx.clearRect(0,0,26,11);
+      stamp(['....########....','..##ffffffff##..','.#fFFFffffffff#.','#ffffffffffffff#','#ffffffffffffff#','#ffffffffffffff#'],5,5);
+    }
+    if (id===13) stamp(['hhhhh','hh.hh'],11,16);
+    if (id===11 || id===15) stamp(['h..........h','hh........hh','.hhhffffhhh.','..hhhhhhhh..','....hhhh....'],7,16);
+    if (id===14) {
+      stamp(['.####.','#HHhh#','#hhhh#','.####.'],5,0);
+      rect('h',6,10,13,2);
+    }
     if (back) {
       rect('h',5,10,15,8);
       rect('H',6,9,12,3);
@@ -252,10 +276,19 @@ const Cast = (() => {
     cache.set(key,cell);
     return cell;
   }
-  function portrait(canvas,id) {
+  const atlas=new Image();
+  atlas.src='art/portraits.png';
+  const ready=atlas.decode();
+  function portrait(canvas,id,large=false) {
+    if (large && atlas.naturalWidth) {
+      const w=atlas.naturalWidth/4, h=atlas.naturalHeight/4;
+      canvas.width=canvas.height=300;
+      canvas.getContext('2d').drawImage(atlas,(id%4)*w+2,Math.floor(id/4)*h+2,w-4,h-4,0,0,300,300);
+      return;
+    }
     canvas.width=24;
     canvas.height=24;
     canvas.getContext('2d').drawImage(sprite(id,'down',0,false,false),-1,0);
   }
-  return {sprite,portrait};
+  return {sprite,portrait,ready};
 })();

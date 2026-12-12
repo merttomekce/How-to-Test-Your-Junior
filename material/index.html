@@ -9,6 +9,9 @@
   <script defer src="world.js"></script>
   <script defer src="actors.js"></script>
   <script defer src="render.js"></script>
+  <script defer src="learning.js"></script>
+  <script defer src="missions.js"></script>
+  <!-- Register department scripts here, before game.js. -->
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -34,6 +37,7 @@
         </button>
       </div>
     </div>
+    <button id="learn" class="box" hidden title="Floor guide (H or ?)"><b>?</b><span></span><small></small></button>
     <div class="quest paper" role="status">
       <svg viewBox="0 0 17 17" aria-hidden="true">
         <path fill="#642f3c" d="M7 0h3v3h2v2h5v4h-2v2h-2v5h-3v-1H7v1H4v-5H2V9H0V5h5V3h2z"/>

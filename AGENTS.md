@@ -13,6 +13,8 @@ For work on **How to Test Your Junior?**, read the most specific instructions be
 | Player, colleagues, sprite sheets, idle and walk cycles | [Character & Animation Designer](skills/seng440-characters/SKILL.md) |
 | JavaScript movement, camera, collisions, interaction and game state | [Game Mechanics Developer](skills/seng440-mechanics/SKILL.md) |
 | Dialogue, K1–K6 tasks, consequences, branching and endings | [Branching Narrative Designer](skills/seng440-narrative/SKILL.md) |
+| Registering a playable department, NPC handoffs and replay | [Mission Flow Developer](skills/seng440-mission-flow/SKILL.md) |
+| Floor objectives, TMMi or TAMAR help and learning checks | [Floor Guide Designer](skills/seng440-floor-guide/SKILL.md) |
 | Dialogue panels, notebook, elevator controls, accessibility | [Game UI/UX Designer](skills/seng440-ui/SKILL.md) |
 | Regression checks, playtesting, route validation, bug reports | [Game Tester](skills/seng440-testing/SKILL.md) |
 

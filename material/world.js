@@ -16,7 +16,14 @@ const Studio = (() => {
     ['Kai', 'Technical Artist', 'Artists and programmers share this floor. Pull up a chair and I’ll show you how we make those windows sparkle.'],
     ['Zoe', 'QA Lead', 'Welcome to QA! I keep a notebook for everything that surprises me in a game. Sometimes it’s my favorite part.'],
     ['Sam', 'Project Manager', 'Welcome to Popstar Games! We meet here to review each release. Take a look around, then introduce yourself to your team.'],
-    ['Remy', 'Studio Artist', 'First day? Look for the glass doors under the studio sign. Mina has your badge at the front desk.']
+    ['Remy', 'Studio Artist', 'First day? Look for the glass doors under the studio sign. Mina has your badge at the front desk.'],
+    ['Junior','New hire',''],
+    ['Pia','Level Architect','Try tracing both roads on the city model. You can reach the docks through the hills even when the bridge is closed.'],
+    ['Ben','Release Planner','Every note here costs someone time. I keep the last slot open in case we need a retest.'],
+    ['Noor','Save Archivist','I keep the saves beside the test rigs. Tell me the build and the last completed step and I can find the right file.'],
+    ['Dev','Support Trainer','We record walkthroughs in the booth. A good report tells me where to start and exactly what happened next.'],
+    ['Iris','Gameplay Programmer','Kai drew the marker. I make sure it comes back when you load a save. We check the two parts separately.'],
+    ['Emre','Process Auditor','One successful run tells a story. I look for the same steps in records from more than one mission.']
   ];
   const street = -1;
   const lift = {x:521, y:201, label:'Elevator', type:'lift', range:32};
@@ -31,7 +38,7 @@ const Studio = (() => {
     const room=rooms[floor];
     if (!room) {
       const actor={x:455,y:212,id:8};
-      return {floor,actor,solids:[[449,208,12,8]],
+      return {floor,actors:[actor],solids:[[449,208,12,8]],
         targets:[door,{...actor,type:'person',range:27,label:'Talk to Remy'}]};
     }
     const solids=[cabin,...room.islands,
@@ -39,12 +46,12 @@ const Studio = (() => {
     const targets=[lift,call];
     if (!floor) targets.push(desk,exit);
     if (floor===7) targets.push({x:283,y:142,type:'person',id:7,range:37,label:'Talk to Sam'});
-    let actor=null;
-    if (room.colleague) {
-      const [x,y]=room.colleague;
-      actor={x,y,id:floor};
+    const actors=[];
+    for (const [id,x,y] of room.colleague ? [[floor,...room.colleague],room.partner] : []) {
+      const actor={x,y,id};
+      actors.push(actor);
       solids.push([x-6,y-4,12,8]);
-      targets.push({...actor,type:'person',range:27,label:'Talk to '+people[floor][0]});
+      targets.push({...actor,type:'person',range:27,label:'Talk to '+people[id][0]});
     }
     if (room.arcade) {
       const [x,y]=room.arcade;
@@ -52,7 +59,7 @@ const Studio = (() => {
     }
     const [x,y,label,crop,description]=room.exhibit;
     targets.push({x,y,label,crop,description,range:25,type:'inspect'});
-    return {floor,actor,solids,targets,room};
+    return {floor,actors,solids,targets,room};
   }
 
   function clear(scene, x, y, marginX = 5, marginY = 3) {

@@ -250,6 +250,12 @@ Run `node skills/seng440-testing/scripts/check-studio.cjs` for reachability and 
 
 ## Current prototype
 
+### Play K1
+
+Pick **Junior Game Designer**, ride to **1 · Game Design** and talk to Leo below the city model. Sam's email reports refund requests from players who loaded a save and could not finish a mission. At the design desk on the top left, turn that email into a test goal and write the checkpoint rule. Pia asks how teams will keep using the rule and says the taxi team already follows it. Ask Jay right of the city model for his team's notes, or take Pia at her word, then answer Sam on 7. The other six badges bring a department perspective, and Leo writes the rule for them.
+
+The [K1 module](material/k1.js) has seven endings, from **A rule that sticks** to **A rule on paper**. After Sam's decision, **Tab** shows the expert path for each choice with its TMMi v2.0 reference. The [K1 worksheet](okf/k1.md) holds the mapping. The first department lead you take a job from sets the day's case, so a visitor who accepts Leo's job plays K1 instead of their home floor.
+
 ### Play K3
 
 In VS Code choose **Play Popstar Games (Chrome)** and press **F5**, or open the offline HTML file. Pick **Junior Build & Release Engineer** for hands-on access to Rig 3. The other six badges bring a department perspective and ask Owen to operate the rig. Ride to **3 · Build & Release**. Walk over to Owen in the blue cap and press **E**. You can accept, ask Noor for a save or decline and arrange a handoff with Sam.
@@ -260,7 +266,7 @@ Talk to Tess in the lobby or Arda near the server racks for a chat or directions
 
 Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
 
-Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from K3 test records. On the other team floors, leads offer short tours of a landmark.
+Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1 and K3 records. On floors without a case, leads offer short tours of a landmark.
 
 | Floor | Lead | Side job | Other staff | Tools in the story |
 | --- | --- | --- | --- | --- |
@@ -279,10 +285,12 @@ Follow the gold marker. Noor stands near the elevator, Owen stands by the middle
 
 The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Other departments are available to visit. Their full tasks and cross-department handoffs are still planned.
 
-Run these checks from the repository root. The first uses Node alone. The browser tests require Playwright and Chrome.
+Run these checks from the repository root. The first two use Node alone. The browser tests require Playwright and Chrome.
 
 ```sh
+node skills/seng440-testing/scripts/check-k1.cjs
 node skills/seng440-testing/scripts/check-k3.cjs
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k1
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --social
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --office
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3

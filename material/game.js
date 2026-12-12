@@ -307,7 +307,9 @@
       if (node.floor===story.node.floor && node.at===story.node.at) showStep();
       else close();
     },index+1]);
-    show('mission',node.speaker,node.speaker===9?'Rig 3 / '+story.unit.title:job+' / '+story.unit.title,
+    // The junior's own actions take place at a station, so its short name heads the panel.
+    const place=story.unit.stations?.find(s=>s.id===node.at)?.label.split(' · ')[0]||state.name;
+    show('mission',node.speaker,node.speaker===9?place+' / '+story.unit.title:job+' / '+story.unit.title,
       node.speaker===9?state.name:name,node.text,choices);
   }
   function guide() {

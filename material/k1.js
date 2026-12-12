@@ -15,7 +15,7 @@
   const evidence={
     E1:'“Last month, 1 in 20 refund requests said: ‘I loaded my save and couldn’t finish the job.’ I don’t want that at launch.” — Sam',
     E2:'“Missions should work after loading a save. Test it if you have time.”\nAuthor: Leo · Last edit: 8 months ago · Owner: none · Reviewed by: none · Views in 3 months: 2',
-    E4:'Hotel Run · RC-42 · own template\n1. Pick up passenger: Pass  2. Drive to the hotel: Pass  3. Fare paid: Pass\nCheckpoints: see Design wiki.'
+    E4:'Hotel Run · RC-42 · own template\n1. Pick up passenger: Pass\n2. Drive to the hotel: Pass\n3. Fare paid: Pass\nCheckpoints: see Design wiki.'
   };
   const goals={
     bugfree:'Ship a bug-free game.',

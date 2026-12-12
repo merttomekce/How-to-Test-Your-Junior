@@ -12,6 +12,7 @@ description: Course requirements and team worksheets for the TMMi learning mater
 # Development and submission
 
 * [Material design](design.md) - Design card, TMMi mapping, and learning alignment.
+* [K1 · Policy and institutionalization](k1.md) - Worksheet for the K1 goals, course rules that shape K1, and the TMMi v2.0 basis for 2.1 and 2.6.
 * [K2 · Planning and monitoring](k2.md) - Worksheet for the K2 goals, first decision node, and learning alignment.
 * [Assessment and pilot](pilot.md) - Pre-test, post-test, anonymous observations, and revisions.
 * [Submission and demo](submission.md) - Checklist for the five deliverables and the class demo.

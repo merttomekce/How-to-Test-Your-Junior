@@ -307,7 +307,9 @@
       if (node.floor===story.node.floor && node.at===story.node.at) showStep();
       else close();
     },index+1]);
-    show('mission',node.speaker,node.speaker===9?'Rig 3 / '+story.unit.title:job+' / '+story.unit.title,
+    const station=story.unit.stations?.find(s=>s.id===node.at);
+    const place=station?station.label.split(' · ')[0]:state.name;
+    show('mission',node.speaker,node.speaker===9?place+' / '+story.unit.title:job+' / '+story.unit.title,
       node.speaker===9?state.name:name,node.text,choices);
   }
   function guide() {

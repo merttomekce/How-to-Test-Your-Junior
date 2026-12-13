@@ -6,7 +6,7 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-> **Project status** — The studio includes the playable [K3 case](#play-k3) on floor 3, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
+> **Project status** — The studio includes the playable [K3 case](#play-k3) on floor 3 and [K4 case](#play-k4) on floor 4, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
 
 ## Building and controls
 
@@ -255,6 +255,16 @@ Run `node skills/seng440-testing/scripts/check-studio.cjs` for reachability and 
 In VS Code choose **Play Popstar Games (Chrome)** and press **F5**, or open the offline HTML file. Pick **Junior Build & Release Engineer** for hands-on access to Rig 3. The other six badges bring a department perspective and ask Owen to operate the rig. Ride to **3 · Build & Release**. Walk over to Owen in the blue cap and press **E**. You can accept, ask Noor for a save or decline and arrange a handoff with Sam.
 
 Talk to Tess in the lobby or Arda near the server racks for a chat or directions. Look for a coffee prompt at the street vending machine, reception counter or break areas on 2, 3 and 4. Carry your cup between floors and sit at a nearby seat. Press **E** to stand up on the same walkable spot.
+
+### Play K4
+
+Pick **Junior Player Support Specialist** and ride to **4 · Player Support**. Talk to June near the desks on the left and press **E**. Read the two playtester tickets at the support desk in the lower right. Gather the missing details, decide how to file the two symptoms and name an owner for each step. Take the steps to Owen on 3, teach Ken the handoff with Dev on 4, ask Owen for the RC-43 retest and report to Sam on 7. The other six badges ask June to work the desk.
+
+The [K4 module](material/k4.js) keeps the same builds and saves as K3. The [K4 worksheet](okf/k4.md) lists the decisions, records and ten endings. Each run plays one case, so start K3 or K4 on a new day.
+
+```sh
+node skills/seng440-testing/scripts/check-k4.cjs
+```
 
 ### Meet the studio
 

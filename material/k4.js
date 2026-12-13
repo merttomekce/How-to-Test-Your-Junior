@@ -25,8 +25,8 @@
   };
   const tickets='SUP-208 · Kit: “The map pin vanished after I loaded my save. I remembered the depot, drove there and finished the job.”\n'+
     'SUP-211 · Ozan: “No pin after loading. I drove to the depot and nothing happened. I can’t finish the job.”';
-  const replies='Kit: RC-42, Dock 17 at 09:12. No pin after loading. Kit drove to the depot and finished.\n'+
-    'Ozan: RC-42, Garage 18 at 09:16. No pin after loading. The depot did not take the box.';
+  const replies='SUP-208 · Kit: RC-42, Dock 17 at 09:12. No pin after loading. Kit drove to the depot and finished.\n'+
+    'SUP-211 · Ozan: RC-42, Garage 18 at 09:16. No pin after loading. The depot did not take the box.';
   const option=(label,to,set,log)=>({label,to,set,log});
   const finish=(label,result)=>option(label,'end',{result});
   const lead=(text,options)=>({at:4,speaker:4,goal:'Talk to June',text,options});
@@ -80,7 +80,7 @@
     ignored:['Unanswered tickets','Nobody answered Kit and Ozan. They posted about the bug online, and we spent a day answering questions.'],
     blocked:['An honest gap','We still need the build and the save. Sam books Rig 3 for tomorrow, and Support will ask the testers first.'],
     unowned:['Nobody’s bug','The bug had no owner, so no one fixed it. Sam names Iris today. Launch moves by a day.'],
-    pending:['One more check','Owen will run the missing save tomorrow. We lose a day, but we know exactly what is left.'],
+    pending:['One more check','Owen will run the missing checks tomorrow. We lose a day, but we know exactly what is left.'],
     reopened:['The ticket came back','We closed the tickets too soon. A week after launch, players reported the same problem and the ticket is open again.'],
     shipped:['Stuck at the depot','We closed the tickets and launched. Players who saved in the garage could not finish the job, and many asked for their money back.'],
     verified:['Closed with proof','Owen ran the same saves on RC-43 and both problems are gone. We launch, and Kit and Ozan get a thank-you.'],
@@ -119,7 +119,7 @@
       case 'inbox': return desk(tickets+'\nNeither ticket lists a build or a save. What do you ask?',[
         option(operate('Ask both testers for the build, mission, save and steps after loading.','Could you ask both testers for the build, mission, save and steps after loading?'),'details',{asked:'full'}),
         option(operate('Ask both for a short video.','Could you ask both for a short video?'),'details',{asked:'video'}),
-        option(operate('Same report twice. Link them and send them on.','It’s the same report twice. Could you link them and send them on?'),'owner',{asked:'none',link:'merged'})
+        option(operate('Same report twice. Merge them and send them on.','It’s the same report twice. Could you merge them and send them on?'),'owner',{asked:'none',link:'merged'})
       ],local);
       case 'details': return desk((data.asked==='full'?replies:
         'Kit’s video shows no pin, then a delivery. Ozan’s video ends at the depot gate. Neither video shows the build or the save.')+'\nHow do we file them?',[
@@ -150,7 +150,7 @@
           option('I’ll take this straight to Sam.','decision',logged(data,rc,true))
         ],goal);
       }
-      case 'followup': return desk(replies,[
+      case 'followup': return desk(replies+'\nHow do we send them to Owen?',[
         option(operate('Send the details to Owen.','Could you send the details to Owen?'),'repro',{asked:'full',late:true}),
         data.link==='split'
           ?option(operate('Send them and flag Ozan’s ticket as a blocker.','Could you send them and flag Ozan’s ticket as a blocker?'),'repro',{asked:'full',late:true,blocker:true})
@@ -237,6 +237,7 @@
     if (!kit && data.link==='merged') return 'Merged into SUP-208';
     if (['verified','mentor'].includes(data.result)) return 'Closed after retest';
     if (['reopened','shipped'].includes(data.result)) return 'Closed without a full retest';
+    if (data.result==='pending' && data.closeRule==='merged') return 'Reopened until every save passes';
     if (data.closeRule==='merged' && fixed(data) && data.retest) return 'Closed at merge';
     if (!kit && data.blocker) return 'Open · Blocker';
     return data.waiting?'Waiting for an owner':'Open';
@@ -259,7 +260,8 @@
     return template+' · '+retest+' · '+close+' · '+record;
   }
   function followUp(data) {
-    const by={support:'Support asks Owen',eng:'Iris checks her own PC',player:'Players try after launch'}[data.retestBy]||'Nobody named';
+    const by=['both','dock','garage','pin'].includes(data.retest)?'Support asks Owen':
+      {support:'Support asks Owen',eng:'Iris checks her own PC',player:'Players try after launch'}[data.retestBy]||'Nobody named';
     const done={both:'Dock 17 and Garage 18',dock:'Dock 17',garage:'Garage 18',pin:'Pin only'}[data.retest];
     return by+' · '+(done?'RC-43 retest · '+done:'No retest yet')+' · '+(data.trainingRecord?'Training logged':'No training record');
   }

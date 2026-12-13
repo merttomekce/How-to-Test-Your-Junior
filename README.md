@@ -270,7 +270,7 @@ node skills/seng440-testing/scripts/check-k4.cjs
 
 Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
 
-Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from K3 test records. On the other team floors, leads offer short tours of a landmark.
+Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from K3 test records. On team floors without a case, leads offer short tours of a landmark.
 
 | Floor | Lead | Side job | Other staff | Tools in the story |
 | --- | --- | --- | --- | --- |
@@ -287,7 +287,7 @@ The **CAFE** is on the left of the ground floor (G). Press **E** to enter, get l
 
 Follow the gold marker. Noor stands near the elevator, Owen stands by the middle desk and Rig 3 is the lower-left workstation. Press **E** to resume after leaving a conversation. Use **H** outside dialogue for the 2.4 and 2.5 guide. **Tab** shows the records and decision history. Travel to **7** and speak to Sam to review the release. Returning early keeps the case open.
 
-The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Other departments are available to visit. Their full tasks and cross-department handoffs are still planned.
+The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Floors 3 and 4 have playable cases. The other departments are available to visit, and their full tasks and cross-department handoffs are still planned.
 
 Run these checks from the repository root. The first two use Node alone. The browser tests require Playwright and Chrome.
 

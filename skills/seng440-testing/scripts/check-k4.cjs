@@ -61,6 +61,9 @@ for (const [badge] of studio.roles) {
     assert(!story.choose(node,0));
     assert.equal(node.floor,7);
     ends.add(data.result);
+    const rows=Object.fromEntries(unit.records(data));
+    if (data.result==='pending') assert(!/Closed (at merge|after retest)/.test(rows['SUP-208']+rows['SUP-211']),'A reopened ticket still reads closed');
+    if (['both','dock','garage','pin'].includes(data.retest)) assert.match(rows['To K6'],/^Support asks Owen/);
     const logs=data.logs||[];
     for (const log of logs) {
       for (const key of ['build','save','steps','observed','verdict']) assert(log[key]);

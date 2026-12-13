@@ -289,10 +289,11 @@ Follow the gold marker. Noor stands near the elevator, Owen stands by the middle
 
 The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Other departments are available to visit. Their full tasks and cross-department handoffs are still planned.
 
-Run these checks from the repository root. The first uses Node alone. The browser tests require Playwright and Chrome.
+Run these checks from the repository root. The first two use Node alone. The browser tests require Playwright and Chrome.
 
 ```sh
 node skills/seng440-testing/scripts/check-k3.cjs
+node skills/seng440-testing/scripts/check-k4.cjs
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --social
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --office
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3

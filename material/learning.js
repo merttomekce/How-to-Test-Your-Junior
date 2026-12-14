@@ -13,8 +13,8 @@ const Learning = {
     ['Organization and training','Who reads new bug reports? Show a teammate how to make the bug happen again.'],
     ['Lifecycle and integration','Write the game version in the report. Who will test the fix?']]],
   5:['TMMi Level 3','Check a change',[
-    ['Peer Reviews','Read the code with a teammate. What do you need to ask? Who can help?'],
-    ['Non-functional Testing','Does the game slow down in a busy street? How can you also check if the map pin is there?']]],
+    ['3.5 · Peer Reviews','Which rule should the change meet? Compare them. Write each finding with an owner and keep it open until a retest passes.'],
+    ['3.4 · Non-functional Testing','Write your target before you measure. Try normal and busy traffic. Smooth frames do not show that the job works.']]],
   6:['TAMAR','Check the team’s work',[
     ['Assessment scope','Which notes will you read? Ask the team to show how they work.'],
     ['Evidence and improvement','Look at two different jobs. Did the team use the same steps? What can they do better next time?']]]

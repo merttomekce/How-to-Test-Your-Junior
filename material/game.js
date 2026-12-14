@@ -66,8 +66,18 @@
     $('goal').textContent=objective();
     updatePrompt();
   }
+  // A station marked chair:true is used by sitting in the chair at its position.
+  function chairOf(station) {
+    return station?.chair && state.scene.targets.find(t=>t.type==='seat' && Math.hypot(t.x-station.x,t.y-station.y)<12);
+  }
+  function workStation(item) {
+    const node=state.story?.node;
+    if (item?.type!=='seat' || !node || node.floor!==state.scene.floor) return item;
+    const station=state.scene.targets.find(t=>t.type==='station' && t.id===node.at);
+    return chairOf(station)===item?station:item;
+  }
   function updatePrompt() {
-    const item=state.player.seat?stand:nearest(state.scene,state.player);
+    const item=state.player.seat?stand:workStation(nearest(state.scene,state.player));
     if (item!==target) {
       target=item;
       if (item) $('prompt').querySelector('span').textContent=item.type==='coffee' && state.player.coffee?'Drink coffee':item.label;
@@ -157,6 +167,8 @@
     panel.close();
     mode=null;
     stop();
+    // Leaving a work chair's conversation stands the player up again.
+    if (state.player?.working) Object.assign(state.player,{seat:null,working:false});
     (opener || $('world')).focus({preventScroll:true});
     updateHud();
   }
@@ -368,7 +380,7 @@
   }
   function pause() {
     show('pause',9,'How to Test Your Junior?','Paused',
-      'Walk with WASD or the arrow keys. Press E to talk, get coffee, sit or stand up. Press C to sip. Tab opens your notebook. Use H for the floor guide and M for sound.',
+      'Walk with WASD or the arrow keys. Hold Shift to run. Press E to talk, get coffee, sit or stand up. Press C to sip. Tab opens your notebook. Use H for the floor guide and M for sound.',
       [['Resume',close],['Start over',()=>show('reset',9,'Day 01','Start over?',
         'Your badge, choices and records will be cleared.',[['Keep playing',close],['Restart day',welcome]])]]);
   }
@@ -392,7 +404,14 @@
     chime(523);
     const node=state.story?.node;
     if (node?.ending && currentJob()?.back && target.id===currentJob().owner) return smallJob(target.id);
-    if (node && node.floor===state.scene.floor && node.at===target.id) return showStep();
+    if (node && node.floor===state.scene.floor && node.at===target.id) {
+      const chair=chairOf(target);
+      if (chair) {
+        stop();
+        Object.assign(state.player,{seat:chair,working:true});
+      }
+      return showStep();
+    }
     switch (target.type) {
       case 'cafe':
       case 'restroom':
@@ -492,6 +511,8 @@
     if (key.toLowerCase()==='m' && !e.repeat) return $('sound').click();
     if (key.toLowerCase()==='c' && state.player.coffee && !e.repeat) return coffee();
     if (key==='Enter' && e.target.closest?.('.tools button')) return;
+    // Holding Shift runs. The keyup listener and stop() release it.
+    if (key==='Shift') return held.add(key);
     if (!confirm && !arrow && !['Tab','Escape'].includes(key)) return;
     e.preventDefault();
     if (e.repeat) return;
@@ -522,7 +543,7 @@
       clock+=dt;
       const dx=Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft'));
       const dy=Number(held.has('ArrowDown'))-Number(held.has('ArrowUp'));
-      const floor=state.player.seat?null:move(state.scene,state.player,dx,dy,dt);
+      const floor=state.player.seat?null:move(state.scene,state.player,dx,dy,dt,held.has('Shift')?1.75:1);
       if (dx||dy) $('hint').classList.add('gone');
       if (floor!==null) travel(floor);
       updatePrompt();
@@ -536,7 +557,7 @@
     View.render(state,0);
     show('welcome',9,'Popstar Games / New hire','Your first day',
       'Grand Test Auto launches soon. Meet Mina at reception to choose your job, then introduce yourself to your team.');
-    $('help').innerHTML='<kbd>WASD</kbd> Walk <kbd>E</kbd> Talk or inspect <kbd>Tab</kbd> Notebook';
+    $('help').innerHTML='<kbd>WASD</kbd> Walk <kbd>Shift</kbd> Run <kbd>E</kbd> Talk or inspect <kbd>Tab</kbd> Notebook';
     $('first-name').focus();
   }
   profile.onchange=()=>{

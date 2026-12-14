@@ -15,7 +15,11 @@ async function tour(page) {
   const press = key => page.keyboard.press(key);
   const value = selector => page.locator(selector).innerText();
   const visitor=process.argv.includes('--visitor');
+  const k4=process.argv.includes('--k4');
   const social=process.argv.includes('--social');
+  const k5=process.argv.includes('--k5');
+  const k6=process.argv.includes('--k6');
+  const artist=process.argv.includes('--artist');
   const k1=process.argv.includes('--k1');
   const name=visitor?'Mert':'Esin Şen';
   async function shot(label) {
@@ -44,6 +48,18 @@ async function tour(page) {
   }
 
   await page.clock.runFor(100);
+  assert.equal(await value('#heading'),'How to Test Your Junior?');
+  if (process.argv.includes('--explore')) {
+    await require('./check-explore.cjs')({page,press,walk,value});
+    assert.deepEqual(errors,[]);
+    return;
+  }
+  if (process.argv.includes('--controls')) {
+    await require('./check-controls.cjs')({page,press,walk,value});
+    assert.deepEqual(errors,[]);
+    return;
+  }
+  await press('Enter');
   assert(await page.locator('#learn').isHidden());
   assert.equal(await value('#heading'),'Your first day');
   assert.doesNotMatch(await value('#message'),/floor 3/i);
@@ -54,6 +70,8 @@ async function tour(page) {
     await page.setViewportSize({width:1280,height:720});
   }
   await press('Escape');
+  assert.equal(await value('#heading'),'How to Test Your Junior?');
+  await press('Enter');
   await press('Enter');
   assert(await page.locator('#panel').isVisible());
   if (visitor) await page.locator('#man').click();
@@ -81,12 +99,18 @@ async function tour(page) {
     await walk('d',2350);
     assert.match(await value('#prompt'),/Get coffee/);
     await press('e');
+    assert.equal(await value('#heading'),'Coffee bar');
+    assert.match(await value('#contents'),/Filter coffee.*Espresso.*Latte/s);
+    await press('s');
+    await press('Enter');
+    assert.equal(await value('#money'),'21 cr');
     assert(await page.locator('#sip').isVisible());
     await walk('a',720);
     assert.match(await value('#prompt'),/bench/);
     await press('e');
     await walk('a',480);
     assert.match(await value('#prompt'),/Stand up/);
+    assert.match(await value('#energy'),/Resting/);
     await shot('Coffee');
     await press('c');
     assert(await page.locator('#sip').isHidden());
@@ -110,20 +134,21 @@ async function tour(page) {
   await shot('Mina');
   await press('1');
   assert.equal(await value('#heading'),'Choose your badge');
-  // The Game Designer is the first badge; K3 routes pick Build & Release or Support.
-  if (!k1) {
-    await press('s');
-    await press('s');
-  }
-  if (visitor) await press('s');
+  const [badge,home]=k6?(visitor?[3,4]:[6,6]):k5?[artist?5:4,5]:k1?[0,1]:k4?(visitor?[6,6]:[3,4]):(visitor?[3,4]:[2,3]);
+  for (let i=0;i<badge;i++) await press('s');
   await press('Enter');
   assert.equal(await value('#heading'),'Mina');
-  assert.match(await value('#message'),visitor?/floor 4/:k1?/floor 1/:/floor 3/);
+  assert.match(await value('#message'),new RegExp('floor '+home));
   assert.match(await value('#contents'),/Thank you/);
   await press('1');
   assert(await page.locator('#panel').isHidden());
 
   await walk('s',490);
+  if (process.argv.includes('--daily')) {
+    await require('./check-daily.cjs')({page,walk,value,press});
+    assert.deepEqual(errors,[]);
+    return;
+  }
   if (process.argv.includes('--office')) {
     await shot('Lobby');
     await walk('a',3030);
@@ -172,6 +197,21 @@ async function tour(page) {
   } else await walk('d',2760);
   await press('e');
   assert.equal(await value('#heading'),'Elevator');
+  if (k6) {
+    await require('./play-k6.cjs')({page,walk,value,press});
+    assert.deepEqual(errors,[]);
+    return;
+  }
+  if (k5) {
+    await require('./play-k5.cjs')({page,walk,value,press});
+    assert.deepEqual(errors,[]);
+    return;
+  }
+  if (k4) {
+    await require('./play-k4.cjs')({page,walk,value,press,name,visitor});
+    assert.deepEqual(errors,[]);
+    return;
+  }
   if (k1) {
     await page.locator('#contents button').nth(1).click({timeout:2000});
     await page.clock.runFor(50);

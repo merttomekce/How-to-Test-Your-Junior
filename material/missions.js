@@ -35,7 +35,9 @@ const Missions = (() => {
         if (choice.validate && !patch) return false;
         const record={...data,...patch};
         const next=resolve(choice.to,record);
-        history.push({id:current.id,label:choice.label,log:choice.log||choice.label});
+        const event={id:current.id,label:choice.label,log:choice.log||choice.label};
+        if (current.worksheet) event.submission=structuredClone(submission);
+        history.push(event);
         data=record;
         current=next;
         return true;

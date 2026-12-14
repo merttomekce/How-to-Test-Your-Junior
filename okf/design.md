@@ -33,6 +33,10 @@ Add one row per outcome. Connect the TMMi basis, task, feedback, and assessment 
 
 | Outcome and Bloom's level | TMMi basis | Task | Feedback and misconception | Assessment question |
 | --- | --- | --- | --- | --- |
+| K4-A · Analyze reports for distinct symptoms | 3.1 (draft) | K4-01 · E4-1 to E4-4 | Compare Kit’s delivery with Ozan’s before merging | K4-Q1, Q2 |
+| K4-B · Apply the responsibility split | 3.1 (draft) | K4-01 · assign owners | Sam handles escalation. An unassigned fix leaves Owen without a new build. | K4-Q3, Q4 |
+| K4-C · Evaluate closure evidence | 3.1 and 3.3 context (draft) | K4-02 · E4-4 and E4-7 | The notebook distinguishes merge time, retest coverage and closure. | K4-Q5, Q6 |
+| K4-D · Apply a checklist and evaluate a trainee’s report | 3.2 (draft) | K4-02 · E4-5 and E4-6 | Dev checks whether Owen can repeat Ken’s report. | K4-Q7, Q8 |
 | LO1-1 · Apply · Given E1 (Sam: “1 in 20 refund requests… I loaded my save and couldn’t finish the job”), derive a test goal traceable to that business need that a test can show. | 2.1 Test Policy and Strategy · G1 · P1.1 · pp. 28–29 | K1-01 | Choosing “bug-free” hears “No test can prove a game is bug-free.” Choosing “test every mission” hears that it says what we will do, not what we want to learn. A vague goal ends in **A rule nobody can check**. | Q1-1 (pre and post) |
 | LO1-2 · Apply · Write the checkpoint policy rule as separate pass/fail checks tied to the goal, so a missing map pin cannot hide behind a finished delivery. | 2.1 Test Policy and Strategy · G1 · P1.2 · p. 29 | K1-01 | The delivery-only rule hears “Yesterday’s build passes that rule, and the map pin was missing.” A vague rule ends in **A rule nobody can check**. | Q1-2 (pre and post) |
 | LO1-3 · Evaluate · Judge a claim that a team uses the rule by checking its records (E4), embedding the rule in every mission’s test template with a named owner, monitoring use, and logging/reporting any gap to the owner and Sam. | 2.6 Implementation and Habit · G2 · P2.1 · pp. 68–69; P2.4 subpractices 1–3 · pp. 69–70; G1 · P1.3 · p. 68 | K1-02 | A chat reminder ends in **A forgotten reminder**. Unchecked claims, a wiki-only plan or a quiet fix end in **A rule on paper**. Claiming every team uses the rule after reading E4 ends in **Job lost**. Misconception: “Written policy = practice.” | Q1-3, Q1-4 (pre and post) |
@@ -51,6 +55,9 @@ Use the copies of TMMi v2.0 and TAMAR shared in class. Cover at least two goals 
 
 | Content or task ID | Unit | Process area | Goal | Practice or TAMAR clause | Source, version, and page |
 | --- | --- | --- | --- | --- | --- |
+| K4-01 | K4 | Test Organization | G2 | [P2.1 and P2.3](k4.md#tmmi-mapping) | TMMi v2.0 pp. 75–77 |
+| K4-02 | K4 | Test Training Program | G2 | [P2.1–P2.3](k4.md#tmmi-mapping) | TMMi v2.0 pp. 85–86 |
+| K4-02 | K4 | Test Process and Integration | G1, context only | [P1.2](k4.md#tmmi-mapping) | TMMi v2.0 pp. 88–89 |
 | K1-01 | K1 | 2.1 Test Policy and Strategy | G1 Establish a Test Policy | P1.1 Define test goals · P1.2 Define test policy | TMMi Framework Model v2.0, pp. 28–29 |
 | K1-02 | K1 | 2.6 Implementation and Habit | G2 Implement infrastructure | P2.1 Develop and maintain test processes · P2.4 Monitor implementation, subpractices 1–3 | TMMi Framework Model v2.0, pp. 68–70 |
 | K1-02 | K1 | 2.6 Implementation and Habit | G1 Establish Governance | P1.3 Assign authority for test process improvement | TMMi Framework Model v2.0, p. 68 |
@@ -71,6 +78,8 @@ Write the company profile, triggering incident, and role of the learner as a tea
 
 | Evidence ID | Type | Fictional document, observation, or data | Linked task |
 | --- | --- | --- | --- |
+| E4-1 to E4-4 | Tickets, replies and reproduction logs | [Port delivery records](k4.md#evidence) | K4-01 |
+| E4-5 to E4-7 | Training example, trainee report and retest logs | [Training and retest records](k4.md#evidence) | K4-02 |
 | K1 · E1 | Email | Sam: “Last month, 1 in 20 refund requests said: ‘I loaded my save and couldn’t finish the job.’ I don’t want that at launch.” | K1-01 |
 | K1 · E2 | Wiki draft | “Missions should work after loading a save. Test it if you have time.” Author: Leo · Last edit: 8 months ago · Owner: none · Reviewed by: none · Views in 3 months: 2 | K1-01, K1-02 |
 | K1 · E4 | Test notes | Hotel Run · RC-42 · own template: pick up passenger Pass, drive to the hotel Pass, fare paid Pass, then “Checkpoints: see Design wiki.” No step loads a save or checks the map pin. | K1-02 |

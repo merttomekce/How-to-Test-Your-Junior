@@ -26,7 +26,7 @@ sources:
 | K1 | berkekus |
 | [K2](k2.md) | Mert |
 | K3 | |
-| K4 | |
+| [K4](k4.md) | Ahmet (ahmetkrkyn0) |
 | K5 | |
 | [K6](k6.md) | Oğuzhan Tarhan |
 
@@ -39,7 +39,7 @@ For course registration, each team selects three units in a two-team co-group or
 | K1 | Policy and institutionalization | 2.1 Test Policy and Strategy · 2.6 Implementation and Habit |
 | K2 | Planning and monitoring | 2.2 Test Planning · 2.3 Test Monitoring and Control |
 | K3 | Design, execution, and environment | 2.4 Test Design and Execution · 2.5 Test Environment |
-| K4 | Organization and test process infrastructure | Level 3 Test Organization · Test Training Program · Test Lifecycle and Integration |
+| K4 | Organization and test process infrastructure | Level 3 Test Organization · Test Training Program · Test Process and Integration |
 | K5 | Reviews and non-functional testing | Level 3 Peer Reviews · Non-functional Testing |
 | K6 | Assessment and improvement | TAMAR planning, evidence, rating, maturity level decision, and improvement recommendation |
 

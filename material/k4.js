@@ -58,19 +58,19 @@
     if (!fixed(data)) return 'Nobody owns the fix. RC-42 still loses the pin.';
     const text={
       both:'RC-43 passed Dock 17 and Garage 18. The pin is back and the depot takes the box. We did not test other jobs.',
-      garage:'RC-43 passed Garage 18. Kit’s ticket was closed before any retest.',
+      garage:'RC-43 passed Garage 18. Kit completed the job from memory. We closed SUP-208 without checking Dock 17.',
       dock:'RC-43 brought the pin back from Dock 17. The ticket never mentioned the depot problem from Garage 18.',
       pin:'The pin is back on RC-43. Nobody drove to the depot.',
       none:'RC-43 has a fix, but nobody ran the same saves on it.'
     }[data.retest]||'Owen reproduced the bug on RC-42. Nobody has tested a fix yet.';
-    const rule={merged:' Your rule closed the tickets when Iris merged the fix.',
-      silence:' The tickets are waiting for the players to stop writing.'}[data.closeRule]||'';
+    const rule={merged:' Support closed the remaining tickets at merge, before Owen could verify the fix.',
+      silence:' Player silence tells us nothing about the fix.'}[data.closeRule]||'';
     return text+(data.retest?rule:'');
   }
   function status(data) {
     if (data.blocked) return 'blocked';
     if (!fixed(data)) return 'nofix';
-    return ['both','garage'].includes(data.retest)?'verified':'partial';
+    return data.retest==='both'?'verified':'partial';
   }
   const mentor=data=>data.link==='split' && data.template==='full' && data.retestBy==='support' &&
     data.closeRule==='retest' && data.trainingRecord===true;
@@ -81,7 +81,7 @@
     blocked:['An honest gap','We still need the build and the save. Sam books Rig 3 for tomorrow, and Support will ask the testers first.'],
     unowned:['Nobody’s bug','The bug had no owner, so no one fixed it. Sam names Iris today. Launch moves by a day.'],
     pending:['One more check','Owen will run the missing checks tomorrow. We lose a day, but we know exactly what is left.'],
-    reopened:['The ticket came back','We closed the tickets too soon. A week after launch, players reported the same problem and the ticket is open again.'],
+    reopened:['The ticket came back','We closed the case with checks missing. A week after launch, players reported the problem again. Support reopened the case.'],
     shipped:['Stuck at the depot','We closed the tickets and launched. Players who saved in the garage could not finish the job, and many asked for their money back.'],
     verified:['Closed with proof','Owen ran the same saves on RC-43 and both problems are gone. We launch, and Kit and Ozan get a thank-you.'],
     mentor:['A new trainer','Your checklist is on the handoff board, and Ken filed a complete report on his first day. June asks you to run next week’s training.'],
@@ -127,7 +127,9 @@
         option(operate('Link them to one bug, but keep both symptoms.','Could you link them to one bug, but keep both symptoms?'),'owner',{link:'split'}),
         option(operate('Close SUP-208. Kit found a way to finish.','Could you close SUP-208? Kit found a way to finish.'),'owner',{link:'closed'})
       ],local);
-      case 'owner': return lead('Sam wants a name next to each step. Who does what?',[
+      case 'owner': return lead((data.link==='closed'?'Kit remembered the depot, but the pin was still missing. ':
+        data.link==='merged'?'Ozan could not deliver the box. That detail is missing from the merged ticket. ':'')+
+        'Sam wants a name next to each step. Who does what?',[
         option('Iris fixes it, Owen retests and we keep the tickets. Sam is our escalation contact.','repro',{owner:'clear'}),
         option('Everyone can take a look. We’ll talk tomorrow.','repro',{owner:'team'}),
         option('Send it all to Sam. Sam can decide.','escalation')
@@ -177,8 +179,10 @@
           thin:'a photo and “Pin gone??”. No build, no save.',
           video:'a two-minute video. We can see the problem, but not the build or the save.'
         }[data.template];
-        return trainer('Ken filed his first report: '+report+'\nShould we keep a record of today’s training?',[
-          option('Yes. Log Ken’s training and pin the checklist to the handoff board.','retest',{trainingRecord:true}),
+        const complete=data.template==='full';
+        return trainer('Ken filed his first report: '+report+'\nCan Owen repeat it? What should we record?',[
+          option(complete?'Yes. Log Ken’s training and share the checklist.':
+            'No. Log the training and ask Ken for the build and save.','retest',{trainingRecord:true}),
           option('No need. Ken will remember.','retest',{trainingRecord:false})
         ]);
       }
@@ -201,7 +205,7 @@
         ],goal);
       }
       case 'decision': {
-        const ask=scope(data)+' Can we close the tickets?';
+        const ask=scope(data)+' What should Support do?';
         switch (status(data)) {
           case 'blocked': return meeting(ask,[
             finish('Keep them open. We need the build and the save.','blocked'),
@@ -218,14 +222,18 @@
             finish('Close them and tell players every mission is fixed.','reopened')
           ]);
           default: return meeting(ask,[
-            finish(data.closeRule==='merged'?'Reopen them until Owen checks every save.':'Keep them open. We haven’t checked every save.','pending'),
+            finish(data.closeRule==='merged'?'Reopen the case until Owen checks every save.':
+              data.link==='closed'?'Reopen Kit’s ticket and check Dock 17.':'Keep them open. We haven’t checked every save.','pending'),
             finish('Close the tickets now.',data.link==='merged'?'shipped':'reopened'),
             finish('I’ll say every save passed a retest.','fired')
           ]);
         }
       }
       case 'end': {
-        const [ending,consequence]=outcomes[data.result];
+        const [ending,standard]=outcomes[data.result];
+        const consequence=data.result==='reopened' && data.retest==='both'
+          ?'We promised a fix for every mission. Support reopened the case to check the other missions. Both port saves still pass.'
+          :standard;
         return {floor:7,at:7,speaker:7,goal:'Review the outcome with Sam',ending,text:scope(data)+'\n'+consequence};
       }
       default: throw Error('Unknown K4 scene '+id);
@@ -233,12 +241,16 @@
   }
 
   function ticket(data,kit) {
-    if (kit && data.link==='closed') return 'Closed without a fix';
+    if (kit && data.link==='closed') return data.result==='pending'?'Reopened · Dock 17 unchecked':'Closed without a fix';
     if (!kit && data.link==='merged') return 'Merged into SUP-208';
+    const early=data.closeRule==='merged' && data.retest;
+    if (data.result==='reopened') {
+      const reason=data.retest==='both'?'Other missions unchecked':'Incomplete retest';
+      return (early?'Closed at merge · ':'')+'Reopened · '+reason;
+    }
+    if (early) return data.result==='pending'?'Reopened until every save passes':'Closed at merge';
     if (['verified','mentor'].includes(data.result)) return 'Closed after retest';
-    if (['reopened','shipped'].includes(data.result)) return 'Closed without a full retest';
-    if (data.result==='pending' && data.closeRule==='merged') return 'Reopened until every save passes';
-    if (data.closeRule==='merged' && fixed(data) && data.retest) return 'Closed at merge';
+    if (data.result==='shipped') return 'Closed without a full retest';
     if (!kit && data.blocker) return 'Open · Blocker';
     return data.waiting?'Waiting for an owner':'Open';
   }
@@ -247,12 +259,12 @@
     if (data.blocked) return 'Blocked · '+data.blocked;
     if (!data.link) return 'Pending · read the tickets at the desk';
     const asked={full:'Build, save and steps',video:'Videos only',none:'No questions asked'}[data.asked];
-    const filed={split:'One bug, two symptoms',merged:'Merged into one ticket',closed:'SUP-208 closed, SUP-211 open'}[data.link];
+    const filed={split:'One bug, two symptoms',merged:'Merged into one ticket',closed:'Initially closed SUP-208 and kept SUP-211'}[data.link];
     const owner={clear:'Iris fixes · Owen retests · Support owns · Sam escalates',team:'No owner named',sam:'Sent to Sam'}[data.owner]||'Owner pending';
     return asked+(data.late?' (late)':'')+' · '+filed+' · '+owner;
   }
   function training(data) {
-    if (!data.template) return 'Pending · teach Ken the handoff';
+    if (!data.template) return data.result?'Skipped · Ken was not trained':'Pending · teach Ken the handoff';
     const template={full:'Full template',thin:'Screenshot and words',video:'Video only'}[data.template];
     const retest={support:'Support requests the retest',eng:'Engineering checks its own PC',player:'Players retest after launch'}[data.retestBy]||'Retest owner pending';
     const close={retest:'Close after retest',merged:'Close at merge',silence:'Close when players stop writing'}[data.closeRule]||'Close rule pending';
@@ -261,7 +273,7 @@
   }
   function followUp(data) {
     const by=['both','dock','garage','pin'].includes(data.retest)?'Support asks Owen':
-      {support:'Support asks Owen',eng:'Iris checks her own PC',player:'Players try after launch'}[data.retestBy]||'Nobody named';
+      data.retest==='none' && data.retestBy==='eng'?'Iris checked her own PC':'No retest requested';
     const done={both:'Dock 17 and Garage 18',dock:'Dock 17',garage:'Garage 18',pin:'Pin only'}[data.retest];
     return by+' · '+(done?'RC-43 retest · '+done:'No retest yet')+' · '+(data.trainingRecord?'Training logged':'No training record');
   }
@@ -280,7 +292,10 @@
         ['To K6',followUp(data)]
       ]:[]),
       ...logs.map((log,i)=>['Log '+(i+1),log.build+' · '+log.save+'\n'+log.steps+'\nObserved · '+log.observed+'\nVerdict · '+log.verdict]),
-      ['Field notes','Test Organization · Who owns each step?  Training · Can Ken file a complete report on his own?']
+      ['Field notes','Test Organization · Who owns each step?  Training · Can Ken file a complete report on his own?'],
+      ...(data.link==='closed'?[['SUP-208 review','Kit remembered the address. The missing pin still needs a check.']]:[]),
+      ...(data.closeRule==='merged'?[['Closure review','A merge changes the build. Repeat the same delivery before closing.']]:[]),
+      ...(data.trainingRecord!==undefined?[['Training review',data.template==='full'?'Ken included the build, save and expected result. Owen can repeat the run.':'Ken left out the build and save. Owen cannot repeat the run.']]:[])
     ];
   }
   function hint(node) {

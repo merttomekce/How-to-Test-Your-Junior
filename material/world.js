@@ -174,9 +174,10 @@ const Studio = (() => {
     return selected;
   }
 
-  function move(scene, p, dx, dy, seconds, running=false) {
+  // speed scales the walking pace, e.g. 1.6 while Shift is held.
+  function move(scene, p, dx, dy, seconds, speed = 1) {
     const length = Math.hypot(dx,dy);
-    const distance = length ? Math.min(seconds,0.08)*(running?136:85) : 0;
+    const distance = length ? Math.min(seconds,0.08)*85*speed : 0;
     const steps = Math.ceil(distance/2);
     let traveled = 0;
     if (length) {
@@ -193,7 +194,7 @@ const Studio = (() => {
       if (clear(scene,p.x,nextY)) p.y = nextY;
       traveled += Math.hypot(p.x-x,p.y-y);
     }
-    p.running=running && traveled>0;
+    p.running=speed>1 && traveled>0;
     p.stride = traveled ? (p.stride+traveled)%24 : 0;
     if (scene.floor === street && Math.abs(p.x-280)<=27 && p.y<=180) return 0;
     if (!scene.breakRoom && scene.floor === 0 && Math.abs(p.x-280)<=54 && p.y>=304) return street;

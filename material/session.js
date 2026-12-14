@@ -27,7 +27,7 @@ const Session=(()=>{
     if (!state.name) return;
     const {name,player,role,scene,story,visited,met,briefed,recycled,jobs,meal,can}=state;
     const {id,x,y,dir,coffee,seat}=player;
-    const json=JSON.stringify({name,id,x,y,dir,coffee,seat:scene.targets.indexOf(seat),
+    const json=JSON.stringify({name,id,x,y,dir,coffee,seat:player.working?-1:scene.targets.indexOf(seat),
       elapsed:Math.floor(state.elapsed),age:(scene.office||scene).routine?.age,day:state.day,explore:state.explore,
       floor:scene.floor,room:scene.breakRoom,origin:scene.origin,washNeeded:scene.washNeeded,
       badge:Studio.roles.indexOf(role),visited:[...visited],met:[...met],briefed:[...briefed],

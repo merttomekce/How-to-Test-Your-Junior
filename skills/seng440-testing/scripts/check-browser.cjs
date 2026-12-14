@@ -17,6 +17,9 @@ async function tour(page) {
   const visitor=process.argv.includes('--visitor');
   const k4=process.argv.includes('--k4');
   const social=process.argv.includes('--social');
+  const k5=process.argv.includes('--k5');
+  const artist=process.argv.includes('--artist');
+  const k1=process.argv.includes('--k1');
   const name=visitor?'Mert':'Esin Şen';
   async function shot(label) {
     if (process.env.K3_SHOTS && !visitor) await page.screenshot({path:path.join(process.env.K3_SHOTS,label+'.png')});
@@ -130,7 +133,7 @@ async function tour(page) {
   await shot('Mina');
   await press('1');
   assert.equal(await value('#heading'),'Choose your badge');
-  const [badge,home]=k4?(visitor?[6,6]:[3,4]):(visitor?[3,4]:[2,3]);
+  const [badge,home]=k5?[artist?5:4,5]:k1?[0,1]:k4?(visitor?[6,6]:[3,4]):(visitor?[3,4]:[2,3]);
   for (let i=0;i<badge;i++) await press('s');
   await press('Enter');
   assert.equal(await value('#heading'),'Mina');
@@ -193,8 +196,26 @@ async function tour(page) {
   } else await walk('d',2760);
   await press('e');
   assert.equal(await value('#heading'),'Elevator');
+  if (k5) {
+    await require('./play-k5.cjs')({page,walk,value,press});
+    assert.deepEqual(errors,[]);
+    return;
+  }
   if (k4) {
     await require('./play-k4.cjs')({page,walk,value,press,name,visitor});
+    assert.deepEqual(errors,[]);
+    return;
+  }
+  if (k1) {
+    await page.locator('#contents button').nth(1).click({timeout:2000});
+    await page.clock.runFor(50);
+    assert.equal(await value('#location'),'Game Design');
+    await walk('a',3620);
+    await walk('w',260);
+    await press('e');
+    assert.equal(await value('#heading'),'Leo');
+    await press('1');
+    await require('./play-k1.cjs')({page,walk,value,press,name});
     assert.deepEqual(errors,[]);
     return;
   }

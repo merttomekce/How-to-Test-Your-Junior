@@ -23,7 +23,7 @@ sources:
 
 | Unit | Owner |
 | --- | --- |
-| K1 | |
+| K1 | berkekus |
 | [K2](k2.md) | Mert |
 | K3 | |
 | [K4](k4.md) | Ahmet (ahmetkrkyn0) |

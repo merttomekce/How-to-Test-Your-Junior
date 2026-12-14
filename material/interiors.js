@@ -77,7 +77,7 @@ const Interiors = [
     wall:[[0,196,144],[196,364,152],[366,478,140]],
     islands:[[34,257,37,46],[74,254,90,35],[79,285,61,22],[374,265,143,43]],
     colleague:[347,183],
-    partner:[14,121,173],
+    partner:[14,195,178],
     arcade:[53,250],
     exhibit:[253,157,'Concept art',[207,23,148,62],
       'The artist painted the last bend in the coastal road at sunset. Look for the same curve on the drawing tablet below.']

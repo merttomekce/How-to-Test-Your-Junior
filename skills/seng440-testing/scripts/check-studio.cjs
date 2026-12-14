@@ -158,9 +158,13 @@ for (let i=0;i<10;i++) {
 }
 assert(Math.abs(Math.hypot(diagonal.x-158,diagonal.y-224)-(straight.x-158))<1e-8);
 const runner={x:158,y:224,stride:0};
-for(let i=0;i<10;i++) move(street,runner,1,1,.02,true);
+for(let i=0;i<10;i++) move(street,runner,1,1,.02,1.6);
 assert(Math.abs(Math.hypot(runner.x-158,runner.y-224)-1.6*(straight.x-158))<1e-8);
 assert(runner.running);
+// A custom speed multiplier travels 1.75 times as far in the same time.
+const running = {x:158,y:224,stride:0};
+move(street,running,1,0,.02,1.75);
+assert(Math.abs((running.x-158)-1.75*(straight.x-158)/10)<1e-8);
 const visitor = {x:280,y:181,stride:0};
 assert.equal(move(street,visitor,0,-1,.08),0);
 const lobby = map(0);
@@ -171,7 +175,7 @@ for (let i=0;i<10;i++) {
 }
 move(lobby,atDesk,0,-1,.08);
 assert.equal(atDesk.stride,0);
-move(lobby,atDesk,0,-1,.08,true);
+move(lobby,atDesk,0,-1,.08,1.6);
 assert.equal(atDesk.running,false);
 assert(clear(lobby,atDesk.x,atDesk.y));
 assert.equal(move(lobby,{x:280,y:303,stride:0},0,1,.08),-1);

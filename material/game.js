@@ -99,8 +99,18 @@
     $('goal').textContent=objective();
     updatePrompt();
   }
+  // A station marked chair:true is used by sitting in the chair at its position.
+  function chairOf(station) {
+    return station?.chair && state.scene.targets.find(t=>t.type==='seat' && Math.hypot(t.x-station.x,t.y-station.y)<12);
+  }
+  function workStation(item) {
+    const node=state.story?.node;
+    if (item?.type!=='seat' || !node || node.floor!==state.scene.floor) return item;
+    const station=state.scene.targets.find(t=>t.type==='station' && t.id===node.at);
+    return chairOf(station)===item?station:item;
+  }
   function updatePrompt() {
-    const item=state.player.seat?stand:nearest(state.scene,state.player);
+    const item=state.player.seat?stand:workStation(nearest(state.scene,state.player));
     state.focusTarget=item;
     if (item!==target) {
       target=item;
@@ -226,6 +236,8 @@
     panel.close();
     mode=null;
     stop();
+    // Leaving a work chair's conversation stands the player up again.
+    if (state.player?.working) Object.assign(state.player,{seat:null,working:false});
     (opener || $('world')).focus({preventScroll:true});
     updateHud();
   }
@@ -348,14 +360,15 @@
       updateHud();
       return say(id,info.answer+' Please tell '+people[job.owner][0]+'.');
     }
-    if (!job && id===floor && info.task && !state.briefed.has(id)) return department(id,()=>smallJob(id));
+    const k1Active=state.story?.unit.floor===1 && !state.story.node.ending;
+    if (!job && id===floor && info.task && !state.briefed.has(id) && !k1Active) return department(id,()=>smallJob(id));
     const [name,,line]=people[id];
     const hello=id===18?'I’m Tess. I help new people find their way.':
       id===19?'I’m Arda. I record sounds for the game.':
       id===state.role?.[1]?'I’m '+name+'. Welcome to '+floors[id]+'! You’re our new '+state.role[0]+', right?':
       'Good to see you! Have a minute?';
     const coffee=state.player.coffee?'You found the good coffee!':'Looking for a break?';
-    const canAsk=state.role && !job && !state.jobs.has(id) && (id===info.helper || id===floor && info.task);
+    const canAsk=state.role && !job && !state.jobs.has(id) && (id===info.helper || id===floor && info.task && !k1Active);
     const greeting=state.day.friends[id]?.gift?'Thanks again for the cookie, '+state.name+'! ': 'Hi, '+state.name+'! ';
     talk(id,greeting+hello,[
       ['How’s your day going?',()=>{
@@ -383,6 +396,7 @@
       if (node.floor===story.node.floor && node.at===story.node.at) showStep();
       else close();
     },index+1]);
+    // The junior's own actions take place at a station, so its short name heads the panel.
     const station=story.unit.stations?.find(s=>s.id===node.at);
     const place=station?station.label.split(' · ')[0]:state.name;
     show('mission',node.speaker,node.speaker===9?place+' / '+story.unit.title:job+' / '+story.unit.title,
@@ -542,7 +556,14 @@
     chime(523);
     const node=state.story?.node;
     if (node?.ending && currentJob()?.back && target.id===currentJob().owner) return smallJob(target.id);
-    if (node && node.floor===state.scene.floor && node.at===target.id) return showStep();
+    if (node && node.floor===state.scene.floor && node.at===target.id) {
+      const chair=chairOf(target);
+      if (chair) {
+        stop();
+        Object.assign(state.player,{seat:chair,working:true});
+      }
+      return showStep();
+    }
     switch (target.type) {
       case 'cafe':
       case 'restroom':
@@ -794,7 +815,7 @@
       const dx=Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft'));
       const dy=Number(held.has('ArrowDown'))-Number(held.has('ArrowUp'));
       const p=state.player, x=p.x, y=p.y;
-      const floor=p.seat?null:move(state.scene,p,dx,dy,dt,held.has('Run'));
+      const floor=p.seat?null:move(state.scene,p,dx,dy,dt,held.has('Run')?1.6:1);
       stepDistance+=Math.hypot(p.x-x,p.y-y);
       if (stepDistance>=12) { footstep(); stepDistance%=12; }
       if (dx||dy) $('hint').classList.add('gone');

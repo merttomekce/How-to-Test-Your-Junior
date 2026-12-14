@@ -32,6 +32,7 @@ for (const [badge] of studio.roles) {
     assert(studio.people[node.speaker],'Unknown speaker '+node.speaker);
     assert((node.floor===1?room:studio.map(node.floor)).targets.some(t=>t.id===node.at),'No target '+node.at+' on floor '+node.floor);
     if (['draft','rule'].includes(node.id)) assert(rows.some(([label])=>label.startsWith('E2 ·')),'E2 not in notebook when shown at '+node.id);
+    if (node.id==='offer') assert.equal(node.text.includes('If you accept, you will spend today on Leo’s case, not your own department’s case.'),badge!=='Junior Game Designer','Visitor warning at offer for '+badge);
     assert(!JSON.stringify(rows).includes('undefined'));
     assert(rows.every(r=>r.length===2 && typeof r[0]==='string' && typeof r[1]==='string'));
     if (!node.ending) {

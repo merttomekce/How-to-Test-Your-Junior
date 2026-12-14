@@ -22,6 +22,7 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
 
   assert.equal(await value('#heading'),'Leo');
   assert.match(await value('#message'),/refund requests/);
+  assert.doesNotMatch(await value('#message'),/If you accept, you will spend today on Leo’s case/);
   await shot('K1-Leo');
   await choose('Leo',1);
   await hidden();

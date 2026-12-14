@@ -96,7 +96,7 @@
     const local=data.badge===designer;
     const [brief,accept]=assignments[data.badge];
     switch (id) {
-      case 'offer': return lead('Welcome to Game Design'+(data.name?', '+data.name:'')+'! Sam sent this to every mission team:\n'+evidence.E1+'\nHe wants one checkpoint rule all teams can use. You’re our '+data.badge+'. '+brief,[
+      case 'offer': return lead('Welcome to Game Design'+(data.name?', '+data.name:'')+'! Sam sent this to every mission team:\n'+evidence.E1+'\nHe wants one checkpoint rule all teams can use. You’re our '+data.badge+'. '+brief+(local?'':' If you accept, you will spend today on Leo’s case, not your own department’s case.'),[
         option(accept,'goal',{accepted:true}),
         option('I’ll ask Pia what we already have.','draft',{accepted:true,...see(data,'E2')}),
         option('I can’t take this on. I’ll speak to Sam.','decline',{accepted:false})

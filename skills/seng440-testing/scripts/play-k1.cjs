@@ -28,6 +28,18 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   assert.match(await value('#goal'),/design desk/);
 
   // Leo stands in the way, so step left before walking up to the drafting table.
+  // While K1 is active Leo must not offer the city-model tour over it.
+  await walk('s',ms(25));
+  await walk('w',ms(25));
+  assert.match(await value('#prompt'),/Leo/);
+  await press('e');
+  assert.equal(await value('#heading'),'Leo');
+  assert.doesNotMatch(await value('#contents'),/Do you have a job for me/);
+  assert.doesNotMatch(await value('#message'),/second way to the port/);
+  await shot('K1-Leo-During');
+  await press('Escape');
+  await hidden();
+
   await walk('a',ms(70));
   await walk('w',ms(38));
   await walk('a',ms(65));

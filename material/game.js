@@ -276,14 +276,15 @@
       updateHud();
       return say(id,info.answer+' Please tell '+people[job.owner][0]+'.');
     }
-    if (!job && id===floor && info.task && !state.briefed.has(id)) return department(id,()=>smallJob(id));
+    const k1Active=state.story?.unit.floor===1 && !state.story.node.ending;
+    if (!job && id===floor && info.task && !state.briefed.has(id) && !k1Active) return department(id,()=>smallJob(id));
     const [name,,line]=people[id];
     const hello=id===18?'I’m Tess. I help new people find their way.':
       id===19?'I’m Arda. I record sounds for the game.':
       id===state.role?.[1]?'I’m '+name+'. Welcome to '+floors[id]+'! You’re our new '+state.role[0]+', right?':
       'Good to see you! Have a minute?';
     const coffee=state.player.coffee?'You found the good coffee!':'Looking for a break?';
-    const canAsk=state.role && !job && !state.jobs.has(id) && (id===info.helper || id===floor && info.task);
+    const canAsk=state.role && !job && !state.jobs.has(id) && (id===info.helper || id===floor && info.task && !k1Active);
     talk(id,'Hi, '+state.name+'! '+hello,[
       ['How’s your day going?',()=>talk(id,line,[['Good to know. Thanks!'],['Where can I take a break?',()=>say(id,coffee+' The café is on the left in the lobby on G. The WC is on the right on every floor.')]])],
       ['I’m a little lost. What should I do next?',()=>say(id,directions())],

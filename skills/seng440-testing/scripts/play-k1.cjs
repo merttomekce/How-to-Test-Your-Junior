@@ -51,6 +51,10 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   const pending=await value('#message');
   assert.match(pending,/Three checks/);
   // Leaving and returning keeps the same question open.
+  await page.setViewportSize({width:800,height:450});
+  await shot('K1-Wiki');
+  assert(await page.locator('#panel').evaluate(p=>p.scrollWidth<=p.clientWidth && p.scrollHeight<=p.clientHeight),'Panel overflows at 800 × 450');
+  await page.setViewportSize({width:1280,height:720});
   await press('Escape');
   await hidden();
   await press('e');

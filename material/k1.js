@@ -98,7 +98,7 @@
     switch (id) {
       case 'offer': return lead('Welcome to Game Design'+(data.name?', '+data.name:'')+'! Sam sent this to every mission team:\n'+evidence.E1+'\nHe wants one checkpoint rule all teams can use. You’re our '+data.badge+'. '+brief,[
         option(accept,'goal',{accepted:true}),
-        option('I’ll ask Pia what we already have.','draft',{accepted:true}),
+        option('I’ll ask Pia what we already have.','draft',{accepted:true,...see(data,'E2')}),
         option('I can’t take this on. I’ll speak to Sam.','decline',{accepted:false})
       ]);
       case 'draft': return pia('I’m Pia. This is all we have on the design wiki:\n'+evidence.E2+'\nWhere do we start?',[
@@ -111,7 +111,7 @@
         option('Leave it off the schedule. I’m going home.','end',{result:'absent'})
       ]);
       case 'goal': return desk((local?'':'I’ll write it here. ')+'Sam’s email is pinned above the desk. What is our test goal?',
-        Object.entries(goals).filter(([key])=>key!=='none').map(([key,label])=>option(label,'rule',{goal:key},'Goal · '+label)),local);
+        Object.entries(goals).filter(([key])=>key!=='none').map(([key,label])=>option(label,'rule',{...see(data,'E2'),goal:key},'Goal · '+label)),local);
       case 'rule': return desk(goalReaction[data.goal]+' The old wiki page says:\n'+evidence.E2+'\nWhich rule goes on the page?',
         Object.entries(rules).map(([key,label])=>option(label,'habit',{...see(data,'E2'),rule:key},'Rule · '+label)),local);
       case 'habit': return pia(ruleReaction[data.rule]+' How do we make every team use it?',

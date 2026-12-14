@@ -77,7 +77,20 @@ for (const [badge] of studio.roles) {
     if (data.owner!=='clear') assert(!logs.some(l=>l.build==='RC-43'),'RC-43 exists without an owner');
     if (data.result==='blocked') assert(data.blocked && !logs.length);
     if (data.result==='unowned') assert.notEqual(data.owner,'clear');
-    if (data.result==='verified') assert(['both','garage'].includes(data.retest));
+    const tickets=[rows['SUP-208'],rows['SUP-211']];
+    if (!data.template) assert.match(rows['K4-02'],/^Skipped/);
+    else assert.match(rows['Training review'],data.template==='full'?/can repeat/:/cannot repeat/);
+    if (['verified','mentor'].includes(data.result)) {
+      assert.equal(data.retest,'both');
+      assert.deepEqual(logs.filter(l=>l.build==='RC-43' && l.verdict==='Pass' && /deliver/.test(l.steps)).map(l=>l.save),
+        ['Dock 17','Garage 18']);
+      for (const row of tickets) assert.match(row,data.closeRule==='merged'?/Closed at merge/:/Closed after retest/);
+    }
+    if (data.result==='reopened' && data.retest==='both') {
+      for (const row of tickets) assert.match(row,/Reopened · Other missions unchecked/);
+      assert.match(node.text,/Both port saves still pass/);
+    }
+    if (data.result==='pending' && data.link==='closed') assert.match(tickets[0],/Reopened · Dock 17 unchecked/);
     if (data.result==='mentor') {
       assert.deepEqual([data.link,data.template,data.retestBy,data.closeRule,data.trainingRecord,data.retest],
         ['split','full','support','retest',true,'both']);
@@ -104,6 +117,16 @@ let story=play(support,[/open the tickets/,/build, mission, save/,/Merge SUP-211
 assert.equal(story.data.result,'shipped');
 story=play(support,[/open the tickets/,/build, mission, save/,/keep both symptoms/,/Iris fixes/,...training,/Dock 17 and Garage 18/,/tell Kit and Ozan/]);
 assert.equal(story.data.result,'mentor');
+const full=[/open the tickets/,/build, mission, save/,/keep both symptoms/,/Iris fixes/];
+story=play(support,[...full,...training,/Dock 17 and Garage 18/,/every mission/]);
+assert.equal(story.data.result,'reopened');
+story=play(support,[...full,...training.slice(0,3),/merges the fix/,/Yes\. Log/,/Dock 17 and Garage 18/,/tell Kit/]);
+assert.equal(story.data.result,'verified');
+assert.match(Object.fromEntries(unit.records(story.data))['SUP-208'],/Closed at merge/);
+story=play(support,[/open the tickets/,/build, mission, save/,/Close SUP-208/,/Iris fixes/,...training,/Run Garage 18/,/Reopen Kit/]);
+assert.equal(story.data.result,'pending');
+story=play(support,[...full,/straight to Sam/,/Keep them open/]);
+assert.match(Object.fromEntries(unit.records(story.data))['K4-02'],/^Skipped/);
 story=play(support,[/open the tickets/,/short video/,/keep both symptoms/,/Iris fixes/,/ask Kit and Ozan/,/Send the details/]);
 assert.equal(story.node.id,'repro');
 assert.equal(story.data.late,true);

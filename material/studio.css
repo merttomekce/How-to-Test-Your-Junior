@@ -1,4 +1,39 @@
 @font-face{font-family:Popstar;src:url(art/popstar.ttf)}
+/* The menu uses the same paper, navy and gold as the badge desk. */
+#panel[data-mode=menu]{padding:0;background:#fff2ce;border-radius:12px;width:min(480px,92vw)}
+[data-mode=menu] :is(#close,.portrait){display:none}
+#game:has(#panel[open]:is([data-mode=menu],[data-mode=welcome],[data-mode=credits],[data-mode=replace],[data-mode=settings])) > :is(.hud,.quest,#hint,#touch,#learn){visibility:hidden}
+#panel[data-mode=menu] header{padding:1.45em 1.6em;background:repeating-linear-gradient(120deg,transparent 0 12px,#ffffff08 12px 16px),#302b51;color:#fff5d9;border-bottom:5px solid #f2aa4c}
+[data-mode=menu] #caption{color:var(--gold);letter-spacing:.14em;text-transform:uppercase}
+[data-mode=menu] #heading{font-size:1.96em;max-width:15ch;line-height:1.16;text-wrap:balance}
+[data-mode=menu] #message{margin:1em 1.5em;font-weight:bold}
+[data-mode=menu] #contents{margin:0 1.5em;gap:9px}
+[data-mode=menu] #contents button{font:1.06em var(--pixel);box-shadow:0 2px #bc8453}
+[data-mode=menu] #contents b{font:16px monospace;text-align:center}
+[data-mode=menu] #help{margin:1.4em 1em;text-align:center}
+#game.large #panel{font-size:clamp(18px,1.6vw,25px)}
+#game.still #hint{transition:none}
+@media (max-height:560px){
+  #panel[data-mode=menu] header{padding:.7em 1.2em}
+  [data-mode=menu] #heading{max-width:none;font-size:1.25em}
+  [data-mode=menu] #message,[data-mode=menu] #help{margin:.65em 1.5em}
+  [data-mode=menu] #contents button{padding:.32em .65em}
+}
+#passage{position:absolute;inset:0;z-index:10;pointer-events:none;overflow:hidden;display:grid;place-items:center}
+#passage canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#passage.fade{background:var(--ink);animation:arrive .26s ease-out forwards}
+#passage.fade canvas{animation:arrive .16s ease-out forwards}
+#passage.ride{animation:lift-ride .76s both;isolation:isolate}
+#passage.ride canvas{animation:depart .18s steps(1) both}
+@keyframes depart{from{visibility:visible}to{visibility:hidden}}
+#passage.ride::before,#passage.ride::after{content:"";position:absolute;inset:0 50% 0 0;background:repeating-linear-gradient(115deg,#494568 0 8cqw,#524e73 8cqw 10cqw);border-right:.65cqw solid #251e3c;box-shadow:inset -1cqw 0 #71688d;animation:lift-door .76s both}
+#passage.ride::after{inset:0 0 0 50%;scale:-1 1;--away:100%}
+#passage.ride span{position:relative;z-index:1;display:grid;place-items:center;background:#211e36;border:.48cqw solid #9785a1;padding:1cqw;min-width:13cqw;box-shadow:0 .5cqw #312944;color:#ffda68;font:3cqw var(--pixel)}
+#passage b{grid-area:1/1;background:#211e36;width:100%;text-align:center;animation:floor-number .01s steps(1) both}
+@keyframes floor-number{from{visibility:hidden}to{visibility:visible}}
+@keyframes arrive{from{opacity:.88}to{opacity:0;visibility:hidden}}
+@keyframes lift-door{0%,100%{translate:var(--away,-100%) 0}24%,68%{translate:0 0}}
+@keyframes lift-ride{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
 *{box-sizing:border-box}
 :root{--ink:#231d3a;--night:#302b51;--gold:#ffcf55;--paper:#fff0c7;--teal:#106362;--pixel:Popstar,monospace}
 body{margin:0;display:grid;place-items:center;height:100dvh;background:#171525;color:var(--ink);overflow:hidden;font-family:"Trebuchet MS",Arial,sans-serif}
@@ -28,7 +63,19 @@ button:active{translate:0 2px}
 #floor:not(:empty){border-left:.13cqw solid #8a7ca2;padding-left:.62cqw;color:#a0f0de}
 .tools button{display:grid;place-items:center;position:relative;width:4.25cqw;aspect-ratio:1;padding:0}
 svg{width:65%;fill:#ffefc9;shape-rendering:crispEdges}
-#book kbd{position:absolute;bottom:-.88cqw;font-size:1cqw}
+#book kbd,#bag kbd{position:absolute;bottom:-.88cqw;font-size:1cqw}
+#vitals{position:absolute;top:8.8cqw;left:1.8cqw;padding:.53cqw .84cqw;font-size:1.21cqw;display:flex;gap:1cqw;pointer-events:none}
+#energy{color:#93f6ce}
+#energy.low-energy{color:#ffc286}
+#money{color:var(--gold)}
+#game:has(#panel[open]) #vitals{visibility:hidden}
+#game.low.left #vitals{top:auto;bottom:2cqw}
+#panel[data-mode=desk] #detail{width:100%;height:auto;max-height:none}
+@media (min-width:600px) and (max-height:640px){
+  #panel[data-mode=desk] #detail{width:290px;margin-top:.4em}
+  #panel[data-mode=desk] #contents{grid-template-columns:1fr 1fr}
+  #panel[data-mode=desk] #message{margin:.45em 0}
+}
 #sound[aria-pressed=true] #mute,#sound[aria-pressed=false] #waves{display:none}
 .tools button:hover,#prompt:hover{background:#49416d;--edge:var(--gold)}
 .quest{position:absolute;bottom:2cqw;left:1.8cqw;gap:.95cqw;padding:1cqw 1.55cqw 1cqw 1.05cqw;pointer-events:none}

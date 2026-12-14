@@ -159,8 +159,8 @@ const Cast = (() => {
     }
   }
 
-  function sprite(id,dir,step,blink,badge) {
-    const key = [id,dir,step,blink,badge].join('/');
+  function sprite(id,dir,step,blink,badge,running=false,pose='') {
+    const key = [id,dir,step,blink,badge,running,pose].join('/');
     if (cache.has(key)) return cache.get(key);
     const cell = document.createElement('canvas');
     cell.width = 26;
@@ -187,11 +187,11 @@ const Cast = (() => {
       ctx.scale(-1,1);
     }
     const stride = step===1 ? 1 : step===3 ? -1 : 0;
-    const bob = stride ? -1 : 0;
+    const bob = stride ? (running?-2:-1) : 0;
     for (const sign of [-1,1]) {
       const phase = sign*stride;
-      const x = 10+(profile ? phase*4 : sign*3);
-      const y = 30+(phase===-1 ? -2 : 0);
+      const x = 10+(profile ? phase*(running?6:4) : sign*3);
+      const y = 30+(phase===-1 ? (running?-4:-2) : 0);
       rect('#',x,y-2,6,10);
       rect('p',x+1,y,4,6);
       rect('P',x+1,y,2,4);
@@ -317,6 +317,39 @@ const Cast = (() => {
       stamp(['TWWWWWWT','TTWWWWTT','TTTTTWWT','TTTTWYYW','TTTTTWWT','TTTTTTTT','TTTTTTTT'],9,21);
     }
     if (!junior) details(id,stamp,rect);
+    // Hands and props use the same palette and foot anchor as the walking frames.
+    if (pose==='phone'||pose==='call') {
+      const call=pose==='call', x=call?19:14,y=call?12:21;
+      rect('#',x-1,y+5,7,call?11:5);
+      rect('c',x,y+6,5,call?9:3);
+      rect('#',x,y,5,9);
+      rect(call?'p':'#7af4eb',x+1,y+1,3,5);
+      rect('W',x+2,y+7);
+      rect('f',x-1,y+4,2,3);
+    } else if (pose==='watch') {
+      rect('#',6,23,13,6);
+      rect('L',7,24,8,3);
+      rect('f',14,24,4,3);
+      rect('#',10,23,4,5);
+      rect('W',11,24,2,2);
+    } else if (pose==='stretch') {
+      for (const x of [0,22]) {
+        rect('#',x,10,4,16);
+        rect('f',x+1,11,2,4);
+        rect('L',x+1,16,2,9);
+        rect('c',x===0?3:20,22,3,4);
+      }
+    } else if (pose==='type'||pose==='tap') {
+      rect('#',4,25,18,7);
+      rect('P',5,26,16,5);
+      for (let x=6;x<21;x+=3) rect('W',x,28,2,1);
+      const tap=pose==='tap'?1:0;
+      rect('f',6,24+tap,4,3);
+      rect('f',16,25-tap,4,3);
+      rect('#',4,29,18,4);
+      rect('p',5,30,16,2);
+      rect('Y',12,30,2,2);
+    }
     cache.set(key,cell);
     return cell;
   }

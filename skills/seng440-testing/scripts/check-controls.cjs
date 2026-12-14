@@ -1,0 +1,103 @@
+const assert=require('node:assert/strict');
+
+module.exports=async function controls({page,press,walk,value}) {
+  const button=text=>page.locator('#contents button').filter({hasText:text}).click({timeout:2500});
+  const reload=async()=>{
+    await page.reload();
+    await page.evaluate(()=>View.ready);
+    await page.clock.runFor(100);
+  };
+  // Render short samples without relying on the host's volume or speakers.
+  const peaks=await page.evaluate(async()=>{
+    const result=[];
+    for (const mode of ['music','ambience','mute']) {
+      const audio=new OfflineAudioContext(1,44100,44100);
+      const state={scene:Studio.map(4),player:{x:365,y:140}};
+      const settings={music:mode==='music',ambience:mode==='ambience',sound:mode!=='mute',volume:75};
+      Soundscape.tick(audio,state,settings);
+      const paused=audio.suspend(.4);
+      const rendering=audio.startRendering();
+      await paused;
+      Soundscape.tick(audio,state,settings);
+      await audio.resume();
+      const buffer=await rendering;
+      result.push(buffer.getChannelData(0).reduce((peak,n)=>Math.max(peak,Math.abs(n)),0));
+      Soundscape.stop();
+    }
+    return result;
+  });
+  assert(peaks[0]>0 && peaks[1]>0 && peaks[2]===0,'Unexpected soundtrack levels '+peaks);
+  await page.setViewportSize({width:800,height:450});
+  if (await page.evaluate(()=>document.fullscreenEnabled)) {
+    await press('f');
+    await page.waitForFunction(()=>!!document.fullscreenElement,null,{polling:50,timeout:2000});
+    await press('f');
+    await page.waitForFunction(()=>!document.fullscreenElement,null,{polling:50,timeout:2000});
+  }
+  await button('Credits');
+  assert.match(await value('#message'),/SENG 440/);
+  await press('Escape');
+  await button('Settings');
+  for (const row of ['Volume','Movement','Interact','Run','Panel text','Reduced motion','Music','Ambient sounds']) await button(row);
+  assert.match(await value('#contents'),/100%.*IJKL.*Q.*Space.*On.*Large/s);
+  await press('Escape');
+  await reload();
+  await button('Settings');
+  assert.match(await value('#contents'),/IJKL.*Q.*Space.*On.*Large/s);
+  assert.match(await value('#contents'),/Music.*Off.*Ambient sounds.*Off/s);
+  await press('Escape');
+  await button('New game');
+  await page.locator('#first-name').fill('Frank');
+  await press('Enter');
+  assert.equal(await value('#time'),'09:00');
+  await press('m');
+  assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false');
+  await press('m');
+  await page.keyboard.down('Space');
+  await walk('l',900);
+  await page.keyboard.up('Space');
+  await walk('i',255);
+  assert.match(await value('#prompt'),/Enter studio/);
+  await press('q');
+  assert.equal(await value('#location'),'Reception');
+  assert(await page.locator('#passage').isHidden());
+  await walk('i',1150);
+  await press('q');
+  assert.equal(await value('#heading'),'Mina');
+  const time=await value('#time');
+  assert.equal(time,'09:01');
+  await page.clock.runFor(2400);
+  assert.equal(await value('#time'),time);
+  await press('Escape');
+  await reload();
+  await button('Continue');
+  assert.equal(await value('#time'),time);
+  assert.equal(await value('#location'),'Reception');
+  await press('Escape');
+  await button('Main menu');
+  await button('New game');
+  assert.match(await value('#message'),/Frank/);
+  await press('Escape');
+  await button('Continue');
+  assert.equal(await value('#location'),'Reception');
+  await press('Tab');
+  assert.match(await value('#contents'),/Frank/);
+  await press('Escape');
+  await page.evaluate(()=>localStorage.setItem('popstar.day.v1','{'));
+  await press('Escape');
+  await button('Main menu');
+  await reload();
+  assert.doesNotMatch(await value('#contents'),/Continue/);
+  await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}}));
+  await reload();
+  assert.match(await value('#help'),/Storage unavailable/);
+  await button('New game');
+  await page.locator('#first-name').fill('Offline');
+  await press('Enter');
+  await press('Escape');
+  await button('Main menu');
+  await button('Continue');
+  await press('Tab');
+  assert.match(await value('#contents'),/Offline/);
+  console.log('Menu, settings, music, ambience, clock, running, remapped controls, save protection and storage fallback passed.');
+};

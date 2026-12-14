@@ -9,9 +9,10 @@ const Learning = {
   3:['TMMi 2.4 / 2.5','Test a saved game',[
     ['2.4 · Test Design and Execution','Write what you think will happen. Try the same steps as the player. What did you see? Can you test a save without loading it?'],
     ['2.5 · Test Environment','Check the PC, game version and save file. Does the file work with this version? If you cannot start, write down why.']]],
-  4:['TMMi Level 3','Find the right person',[
-    ['Organization and training','Who reads new bug reports? Show a teammate how to make the bug happen again.'],
-    ['Lifecycle and integration','Write the game version in the report. Who will test the fix?']]],
+  4:['TMMi Level 3','Assign owners and check the fix',[
+    ['Test Organization','Who owns the ticket, the fix and the retest? Who can resolve a delay?'],
+    ['Test Training Program','Read Ken’s first report. Could a colleague repeat the problem from those details?'],
+    ['Test Process and Integration','Which steps in the handoff checklist could another team reuse on a different mission?']]],
   5:['TMMi Level 3','Check a change',[
     ['3.5 · Peer Reviews','Which rule should the change meet? Compare them. Write each finding with an owner and keep it open until a retest passes.'],
     ['3.4 · Non-functional Testing','Write your target before you measure. Try normal and busy traffic. Smooth frames do not show that the job works.']]],

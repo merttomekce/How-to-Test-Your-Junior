@@ -28,7 +28,6 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   await hidden();
   assert.match(await value('#goal'),/design desk/);
 
-  // Leo stands in the way, so step left before walking up to the drafting table.
   // While K1 is active Leo must not offer the city-model tour over it.
   await walk('s',ms(25));
   await walk('w',ms(25));
@@ -41,6 +40,7 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   await press('Escape');
   await hidden();
 
+  // Leo stands in the way, so step left before walking up to the drafting table.
   await walk('a',ms(70));
   await walk('w',ms(38));
   await walk('a',ms(65));
@@ -51,6 +51,10 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   await choose(junior,2);
   assert.match(await value('#message'),/answers Sam’s email.*old wiki page/s);
   await shot('K1-Desk');
+  await page.setViewportSize({width:800,height:450});
+  await shot('K1-Wiki');
+  assert(await page.locator('#panel').evaluate(p=>p.scrollWidth<=p.clientWidth && p.scrollHeight<=p.clientHeight),'Panel overflows at 800 × 450');
+  await page.setViewportSize({width:1280,height:720});
   await choose(junior,3);
   await hidden();
 
@@ -64,10 +68,6 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   const pending=await value('#message');
   assert.match(pending,/Three checks/);
   // Leaving and returning keeps the same question open.
-  await page.setViewportSize({width:800,height:450});
-  await shot('K1-Wiki');
-  assert(await page.locator('#panel').evaluate(p=>p.scrollWidth<=p.clientWidth && p.scrollHeight<=p.clientHeight),'Panel overflows at 800 × 450');
-  await page.setViewportSize({width:1280,height:720});
   await press('Escape');
   await hidden();
   await press('e');
@@ -103,7 +103,8 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   assert.equal(await value('#heading'),'A rule that sticks');
   await shot('K1-Ending');
   await choose('A rule that sticks',1);
+  await shot('K1-Notebook');
   const log=await value('#contents');
-  for (const word of ['Expert path','2.1 P1.1','2.6 P2.4','E4 · Taxi test notes']) assert(log.includes(word),'Notebook lacks '+word);
+  for (const word of ['Expert path','2.1 P1.1','2.6 P2.4 Monitor implementation · subpractices 1–3','E4 · Taxi test notes']) assert(log.includes(word),'Notebook lacks '+word);
   console.log('K1 browser route passed through the desk, Pia, Jay’s notes, Esc resume and a rule that sticks.');
 };

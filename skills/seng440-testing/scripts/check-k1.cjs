@@ -12,7 +12,7 @@ room.targets.push(desk);
 assert.equal(desk.id,'desk');
 assert.equal(studio.nearest(room,{x:55,y:152}),desk);
 const expected=['absent','fired','handoff','habit','paper','reminder','vague'];
-const references=['2.1 P1.1','2.1 P1.2','2.6 P2.1','2.6 P2.4'];
+const references=['2.1 P1.1','2.1 P1.2','2.6 P2.1','2.6 P2.4 Monitor implementation · subpractices 1–3'];
 const briefs=new Set();
 let total=0;
 for (const [badge] of studio.roles) {

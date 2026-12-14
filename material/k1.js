@@ -160,9 +160,9 @@
       ['Expert path · Rule','You chose · '+(rules[data.rule]||'No rule')+'\nExpert · '+rules.three+
         '\nWhy · Each check passes or fails on its own, so a missing map pin cannot hide behind a finished delivery.\n2.1 P1.2 Define test policy · p. 29'],
       ['Expert path · Habit','You chose · '+(habits[data.habit]||'No plan')+'\nExpert · '+habits.checklist+
-        '\nWhy · A rule becomes a habit when it is part of the process, has an owner and someone checks its use.\n2.6 P2.1 Develop and maintain test processes · pp. 68–69 · 2.6 P1.3 Assign authority · p. 68'],
+        '\nWhy · A rule becomes a habit when it is part of the process, has an owner and someone checks its use.\n2.6 P2.1 Develop and maintain test processes · pp. 68–69 · 2.6 P1.3 Assign authority for test process improvement · p. 68'],
       ['Expert path · Proof of use','You chose · '+taxi(data)+'\nExpert · Read the taxi team’s notes, log the gap and give it to the owner.'+
-        '\nWhy · A rule on the wiki is not proof that teams use it. Only their records are.\n2.6 P2.4 Monitor implementation · pp. 69–70']
+        '\nWhy · A rule on the wiki is not proof that teams use it. Only their records are.\n2.6 P2.4 Monitor implementation · subpractices 1–3 · pp. 69–70']
     );
     rows.push(['Field notes','2.1 · Does the goal answer Sam’s need?  2.6 · Who owns the rule, and where is the proof teams use it?']);
     return rows;

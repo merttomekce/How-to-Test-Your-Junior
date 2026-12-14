@@ -18,7 +18,7 @@ The course brief allows AI-drafted content only under this arrangement, which th
 | Topic | Decision |
 | --- | --- |
 | Misconception | Written policy = practice |
-| Goals in depth | 2.1 G1 Establish a Test Policy (P1.1, P1.2) · 2.6 G2 Implement Infrastructure (P2.1, P2.4), plus P1.3 for ownership |
+| Goals in depth | 2.1 G1 Establish a Test Policy (P1.1, P1.2) · 2.6 G2 Implement infrastructure (P2.1, P2.4), plus P1.3 for ownership |
 | Length | Medium: 5–6 decisions on the main path, about 8 minutes |
 | Ending tone | Same as K3: most endings are realistic business results; a false report leads to a dramatic ending (job lost) |
 | Evidence set | E1 Sam's directive · E2 the Design wiki draft · E4 the taxi team's test notes |

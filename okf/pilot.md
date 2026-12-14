@@ -29,6 +29,16 @@ For MR8, prepare at least eight questions, map them to the [learning outcomes](d
 | Q5-3 | Pre-test | LO5-3 | When should a team set the response-time target for a load test? a) Before the test, as an exit criterion · b) After seeing the results · c) Only if the test fails · d) A target is not needed if the average is good | **a** · 1 point. Non-functional exit criteria are defined before execution (NFT G2 P2.3). |
 | Q5-3 | Post-test | LO5-3 | A frame-time target for a game is agreed. In which traffic do you measure? a) Normal and the busiest realistic case · b) Normal only · c) The empty test map · d) Any, then average them | **a** · 1 point. Tests run where the risk is and are compared with the agreed criterion (NFT G2 P2.3, G5 P5.1). |
 
+### K6 parallel items for owner review
+
+Use one version per sitting. Award one point per item when both criteria are present. Keep the three-point K6 subtotal separate from the in-game score.
+
+| Pair | Pre-test prompt | Post-test prompt | Scoring criteria |
+| --- | --- | --- | --- |
+| Q6-1 · LO6-1 | A release note promises recovery in every mission. A runner reloads a delivery save and the depot rejects the box. What did the runner establish and what remains open? | A wiki says every mission supports recovery. A runner reloads a passenger save and the fare is paid. What did the runner establish and what remains open? | Identifies the observed run and its result. Limits the finding to the sampled mission. |
+| Q6-2 · LO6-2 | Only execution and implementation were sampled. A manager claims Level 2 based on two strong practices. Give a decision and reason. | Only planning and environment were sampled. A manager says Level 2 failed because other areas have no data. Give a decision and reason. | Gives NR and explains that unassessed areas prevent a level decision. TAMAR §§3.4.2.6–3.4.3. |
+| Q6-3 · LO6-3 | Propose a next-release measure for missing reload logs. Who checks what, when, and against which target? | Propose a next-release measure for tickets closed without retesting. Who checks what, when, and against which target? | Identifies an owner, source and review point. Specifies a target with an eligible population and the subset meeting the criterion. |
+
 # Pilot plan
 
 Run the pilot with the other team in the co-group before Week 12. Include at least three participants. Recruit additional participants if needed. Record results and observations anonymously.[^course-brief]
@@ -49,7 +59,7 @@ Use the same [K6 worksheet](k6.md) and K5 case version for all participants. Acr
 | Q6-2 · LO6-2 | Review a proposed rating against a coverage summary. | Review a different summary with the same number of gaps. | Explains the practice judgment and its effect on the level decision. |
 | Q6-3 · LO6-3 | Specify a check for a process gap. | Specify a check for a comparable gap in a new release. | Names an owner, data source, measurable target and review point. |
 
-Before administering the test, the owner supplies equivalent prompts, accepted answers and scoring rules for both forms. Keep the three pairs separate from the scored question bank until reviewed.
+Review the [parallel items](#k6-parallel-items-for-owner-review) against the course copies and confirm acceptable answers before administering the test.
 
 1. Record anonymous ID, entry point and case version. Administer the pre-test before showing Zoe’s claim.
 2. Observe unaided use. Record time spent on scope, sorting and reporting against the proposed 2/4/3 minutes. Note help requests and any record the learner cannot locate.

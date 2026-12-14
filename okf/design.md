@@ -58,6 +58,12 @@ Use the copies of TMMi v2.0 and TAMAR shared in class. Cover at least two goals 
 | K5-02 | K5 | 3.4 Non-functional Testing | G2 Establish a Non-functional Test Approach | P2.3 Define non-functional exit criteria | TMMi Framework Model v2.0, pp. 97–98 |
 | K5-02 | K5 | 3.4 Non-functional Testing | G5 Perform Non-functional Test Execution | P5.1 Execute non-functional tests · P5.3 Establish test log | TMMi Framework Model v2.0, pp. 101–102 |
 | E5-3 (context) | K5 | 3.5 Peer Reviews | G1 Establish a Peer Review Approach | P1.1 Develop peer review procedures | TMMi Framework Model v2.0, p. 104 |
+| K6-01 A · scope | K6 | Planning | Define sample | §3.2 | TAMAR 2.0, pp. 11–14 |
+| K6-01 B–C · E6-1 to E6-8 | K6 | Data management | Trace sources and check coverage | §§3.3.1–3.3.2 | TAMAR 2.0, pp. 14–15 |
+| K6-02 A · E6-2, E6-3, E6-6, E6-8 | K6 | 2.4 Test Design and Execution | G3 Perform Test Execution | P3.2 Execute test cases, P3.4 Establish test log | TMMi v2.0, pp. 53, 57–58 |
+| K6-02 A · E6-1, E6-2, E6-7 | K6 | 2.6 Implementation and Habit | G2 Implement Infrastructure | P2.1 Develop and maintain test processes, P2.4 Monitor implementation | TMMi v2.0, pp. 67–70 |
+| K6-02 A–B | K6 | Process component rating | Explain a decision and its limits | §§3.4.1–3.4.3, Table 3.1 | TAMAR 2.0, pp. 15–19 |
+| K6-02 C | K6 | Reporting and improvement | Record a gap and action | §§3.5.1, 3.5.3 and the course improvement task | TAMAR 2.0, pp. 19, 21–22 and brief p. 4 |
 
 ## Case, evidence, and task flow
 
@@ -74,9 +80,12 @@ Write the company profile, triggering incident, and role of the learner as a tea
 | E5-4 | Metric | Profiler capture, normal traffic: 14 ms a frame, pin after 0.3 s. | K5-02 |
 | E5-5 | Metric | Profiler capture, harbor at rush hour: 22 ms a frame, pin after 2.4 s. | K5-02 |
 | E5-6 | Criterion | Technical art budget note signed by Kai: 16.7 ms a frame (60 FPS) and the pin within 1 second of loading. | K5-02 |
+| [E6-1 to E6-8](k6.md#source-register) | Studio case packet | Seven initial records plus the requested Taxi 04 run. Keep the K5 Garage 18 outcome and compare builds separately. | K6-01, K6-02 |
 
 | Task ID | Learner's decision or action | Evidence ID | Expert answer, rationale, and TMMi basis | Next step in the flow |
 | --- | --- | --- | --- | --- |
+| K6-01 | Select builds, classify records and request a log or document the gap. | E6-1 to E6-8 | Trace each reload to its build and mission. See the [draft rubric](k6.md#guided-answers-and-learning-score) and TAMAR §3.3. | Review notes |
+| K6-02 | Cite sources, rate practices, check coverage and propose one action. | K6-01 notes | Unrated areas leave the level NR. Review practice justifications separately. TAMAR §§3.4–3.5. | Preview, submit and review with Sam |
 | K1-01 · `draft` | Decide where to start with the old wiki page. | E2 | Set the goal first. Publishing the page as it is skips the goal and keeps the vague rule. TPS G1 P1.1 | `goal`, or `habit` after publishing |
 | K1-01 · `goal` | Choose the test goal from Sam’s email. | E1 | No player gets stuck after loading a checkpoint. The goal answers Sam’s business need and a test can show it. TPS G1 P1.1 | `rule` |
 | K1-01 · `rule` | Choose the rule for the page. | E2 | Three checks: steps kept, objective on the map, the mission moves on. Each check passes or fails on its own, so a missing map pin cannot hide behind a finished delivery. TPS G1 P1.2 | `habit` |
@@ -97,6 +106,9 @@ Write the company profile, triggering incident, and role of the learner as a tea
 
 | Misconception | Task where it appears | Explanation shown to the learner and TMMi basis |
 | --- | --- | --- |
+| A failed delivery means no test took place. | K6-01 · E6-6 · Contradicts | Emre asks whether a failed run still occurred. Revisit the reload and depot observation, then revise the label. 2.4 G3 P3.2 and P3.4. |
+| A change note verifies the fix. | K6-01 · E6-5 · Supports | Emre asks for a record of execution. Compare Iris’s change note with E6-6. TAMAR §3.3.2. |
+| A few strong practices establish Level 2. | K6-02 · Level 2 achieved | Emre points to the four areas outside scope. Inspect the coverage grid and revise the decision. TAMAR §§3.4.2.6 and 3.4.3. |
 | “Written policy = practice.” | K1-02 · `claim`, `jay`, `notes`, endings **A rule on paper** and **Job lost** | Pia assumes the rule is followed because it is written down. E4 even cites the wiki, but no step carries out the checks. A claim, or a link to the wiki, is not proof of use: only the team’s records are. IH G2 P2.4 |
 | “The frames are smooth, so the fix works.” | K5-02 · `perf`, ending **stuck** | The rig measures frame time, not the delivery. Garage 18 still fails at the depot on RC-43. Performance and functional results answer different questions. NFT G5, PR G2 P2.1 |
 | “The pin came back, so the bug is fixed.” | K5-01 · `change`, `diff`, ending **stuck** | The checkpoint rule asks for the box, the pin and the depot. Iris’s note covers only the pin. A review compares the change with the whole rule. PR G2 P2.1 |

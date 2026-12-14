@@ -1,8 +1,8 @@
 // Course titles follow okf/registration.md. Use short questions for the floor guide.
 const Learning = {
-  1:['TMMi 2.1 / 2.6','Make a test rule',[
-    ['2.1 · Test Policy and Strategy','What should happen after you load a save? Check the box, the map pin and the next step in the job.'],
-    ['2.6 · Implementation and Habit','Who will check this rule? Try it in another job. Can you find a note that shows the team used it again?']]],
+  1:['TMMi 2.1 / 2.6','Make a rule teams keep using',[
+    ['2.1 · Test Policy and Strategy','Players got stuck after loading a save. What goal answers Sam’s need, and what check can pass or fail?'],
+    ['2.6 · Implementation and Habit','A written page is not proof. Who owns the rule, where does it live in daily testing, and what records show use?']]],
   2:['TMMi 2.2 / 2.3','Plan your test time',[
     ['2.2 · Test Planning','What could go wrong? Choose what to test first, who will do it and how much time they need.'],
     ['2.3 · Test Monitoring and Control','Are you on time? If a file is missing, can you get it back or start another test?']]],

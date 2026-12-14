@@ -6,7 +6,7 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-> **Project status** — The studio includes the playable [K1 case](#play-k1) on floor 1, [K3 case](#play-k3) on floor 3, [K4 case](#play-k4) on floor 4 and [K5 case](#play-k5) on floor 5, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
+> **Project status** — The studio includes the playable [K1 case](#play-k1) on floor 1, [K2 case](#play-k2) on floor 2, [K3 case](#play-k3) on floor 3, [K4 case](#play-k4) on floor 4 and [K5 case](#play-k5) on floor 5, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
 
 ## Building and controls
 
@@ -264,6 +264,14 @@ Pick **Junior Game Designer**, ride to **1 · Game Design** and talk to Leo belo
 
 The [K1 module](material/k1.js) has seven endings, from **A rule that sticks** to **A rule on paper**. After Sam's decision, **Tab** shows the expert path for each choice with its TMMi v2.0 reference. The [K1 worksheet](okf/k1.md) holds the mapping. The first department lead you take a job from sets the day's case, so a visitor who accepts Leo's job plays K1 instead of their home floor.
 
+### Play K2
+
+Choose **Junior Producer**, take the elevator to **2 · Production** and speak to Ada. At the rightmost chair under the sprint board, press **E** to book Rig 3 and set the launch rule. The other six badges ask Ada to edit the board. Ben on the left can secure the missing file before the 40-minute test window. Only test orders and late recovery spend those minutes. Walking and reading take no test time.
+
+Get Owen’s report on 3 and Kai’s on 5. Return to the board on 2 to revise the order. Visit June on 4 if you need the save and Owen on 3 for any retests. Give Sam your recommendation on 7. **H** opens the floor guide and **Tab** shows the original order, coverage, remaining risks and, after the meeting, the reasoning behind the decisions.
+
+The [Production module](material/k2-production.js) has ten endings. The [K2 worksheet](okf/k2.md) maps both decisions to the evidence and practice references. The other departments supply reports within this case. Start a new day to play their own assignments.
+
 ### Play K3
 
 In VS Code choose **Play Popstar Games (Chrome)** and press **F5**, or open the offline HTML file. Pick **Junior Build & Release Engineer** for hands-on access to Rig 3. The other six badges bring a department perspective and ask Owen to operate the rig. Ride to **3 · Build & Release**. Walk over to Owen in the blue cap and press **E**. You can accept, ask Noor for a save or decline and arrange a handoff with Sam.
@@ -340,7 +348,7 @@ Choose **Use computer** at your home desk. Popstar OS includes a notepad, studio
 
 Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
 
-Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1, K3 and K4 records. On team floors without a case, leads offer short tours of a landmark. Leo keeps his city-model tour back while K1 is in progress.
+Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1–K5 records. On team floors without a case, leads offer short tours of a landmark. Leo keeps his city-model tour back while K1 is in progress.
 
 | Floor | Lead | Side job | Other staff | Tools in the story |
 | --- | --- | --- | --- | --- |
@@ -357,16 +365,20 @@ The **CAFE** is on the left of the ground floor (G). Press **E** to enter, get l
 
 Follow the gold marker. Noor stands near the elevator, Owen stands by the middle desk and Rig 3 is the lower-left workstation. Press **E** to resume after leaving a conversation. Use **H** outside dialogue for the 2.4 and 2.5 guide. **Tab** shows the records and decision history. Travel to **7** and speak to Sam to review the release. Returning early keeps the case open.
 
-The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. Use **Continue** to resume a saved day. Floors 1, 3, 4 and 5 have playable cases. The other departments are available to visit, and their full tasks and cross-department handoffs are still planned.
+The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. Use **Continue** to resume a saved day. Floors 1–5 have playable cases. The assessment case on 6 and a combined release meeting remain planned.
 
 Run these checks from the repository root. The first four use Node alone. The browser tests require Playwright and Chrome.
 
 ```sh
 node skills/seng440-testing/scripts/check-k1.cjs
+node skills/seng440-testing/scripts/check-k2.cjs
 node skills/seng440-testing/scripts/check-k3.cjs
 node skills/seng440-testing/scripts/check-k4.cjs
 node skills/seng440-testing/scripts/check-k5.cjs
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k1
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k2
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k2 --visitor
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k2 --garage
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k5
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k5 --artist
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --controls
@@ -405,6 +417,7 @@ The [older ticketing preview](material/preview.html) is separate from the tour. 
 | [`material/soundscape.js`](material/soundscape.js) | Floor music and environmental audio. |
 | [`material/session.js`](material/session.js) | Local settings, autosave, map reconstruction and case replay. |
 | [`material/missions.js`](material/missions.js) | Department registry, choices, history and run state. |
+| [`material/k2-production.js`](material/k2-production.js) | Production board, test orders, release decisions and [K2 worksheet](okf/k2.md). |
 | [`material/learning.js`](material/learning.js) | Independent department objectives and help. |
 | [`material/office.js`](material/office.js) | Team tools, short jobs and staff handoffs. |
 | [Portrait sheet](material/art/portraits.png) | Sixteen faces in people ID order, four per row. See [art notes](material/art/portraits.md). |
@@ -412,13 +425,13 @@ The [older ticketing preview](material/preview.html) is separate from the tour. 
 | [`material/art/`](material/art/) | [Playable pixel backgrounds and prompts](material/art/pixel/), earlier reference art and the Popstar typeface with its source. |
 | [`material/preview.html`](material/preview.html) | Standalone legacy preview. |
 | [`material/scenario.js`](material/scenario.js) | Unit definitions and shared scene registry. |
-| [`material/k2.js`](material/k2.js) | Ticketing preview tasks from the [K2 worksheet](okf/k2.md). |
+| [`material/k2.js`](material/k2.js) | Legacy ticketing preview tasks. |
 | [`material/simulation.js`](material/simulation.js) | Evidence, choices, feedback and navigation. |
 | [`material/styles.css`](material/styles.css) | Current layout and visual styles. |
 
 ### Implementation order and acceptance checks
 
 1. **Build the walk to work.** Test the street, lobby, badge desk and all eight elevator stops. Check that walls block movement, doorways stay passable and closing a panel restores movement.
-2. **Connect the first investigation.** Use K1’s checkpoint rules, adapt K2 to the studio and build K3’s three tasks. Verify an older-build pass, a baseline-only pass, a blocked reload and both pass and fail outcomes on the RC.
+2. **Connect the first investigation.** Check K1’s checkpoint rules against K2’s test order and K3’s run records. Verify an older-build pass, a baseline-only pass, a blocked reload and both pass and fail outcomes on the RC.
 3. **Complete K4–K6.** Carry the ticket through Support, both K5 workstations and the assessment room. Verify that a changed build triggers a new test request and that missing evidence stays visible.
 4. **Test every badge and ending.** Start once with each of the seven roles. Check that all six departments contribute, early visits to the Project Manager give directions, and no route requires a passing test to finish. Confirm a fresh run clears the previous case.

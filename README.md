@@ -47,6 +47,7 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | Input | In the office or on the street | In a panel |
 | --- | --- | --- |
 | **W / A / S / D** | Walk up, left, down or right. | W/S moves through choices or floors. |
+| **Shift** | Hold while walking to run. | — |
 | **E** | Talk, inspect, use the elevator, get coffee, sit down or stand up. | Confirm a selection or advance dialogue. |
 | **C** | Sip a coffee you picked up. | — |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |

@@ -304,6 +304,57 @@ const View = (() => {
       c.restore();
     });
   }
+  function fixture(t,state,time) {
+    const {x,y,device}=t;
+    if (t.type==='find') {
+      const near=Math.hypot(state.player.x-x,state.player.y-y)<94;
+      const kind=state.scene.floor%3;
+      if (kind===1) {
+        rect(x-4,y-6,9,7,ink);rect(x-3,y-5,7,5,'#72f2db');
+        rect(x-3,y-8,2,4,'#72f2db');rect(x+2,y-8,2,4,'#72f2db');
+        rect(x-2,y-4,1,2,ink);rect(x+2,y-4,1,2,ink);
+      } else if (kind===2) {
+        rect(x-3,y-8,7,9,ink);rect(x-2,y-7,5,7,'#cf9cff');
+        rect(x-1,y-6,3,2,'#fff5b9');rect(x-1,y-3,3,1,ink);
+      } else {
+        rect(x-4,y-5,9,6,ink);rect(x-3,y-6,7,8,ink);
+        rect(x-3,y-4,7,4,'#ff9763');rect(x-2,y-5,5,6,'#ff9763');
+        rect(x-1,y-4,3,2,'#fff5b9');
+      }
+      if (near && !reduced) sparkle(x+4,y-7,time*4);
+      return;
+    }
+    rect(x-15,y-2,30,5,'#29193665');
+    rect(x-12,y-13,24,14,ink);
+    rect(x-10,y-11,20,10,'#b46748');
+    rect(x-10,y-11,20,2,'#fbb67b');
+    rect(x-2,y-7,4,2,'#ffda76');
+    if (device==='water') {
+      rect(x-8,y-25,16,26,ink);rect(x-6,y-23,12,22,'#fff4d1');
+      rect(x-6,y-36,12,14,ink);rect(x-5,y-35,10,12,'#5bbce2');
+      rect(x-4,y-34,2,8,'#c5fbfa');rect(x-4,y-18,8,9,'#4c5475');
+      rect(x-3,y-19,2,3,'#337fcd');rect(x+1,y-19,2,3,'#e77955');
+    } else if (device==='tv') {
+      rect(x-16,y-34,32,22,ink);rect(x-14,y-32,25,18,'#67ccdc');
+      rect(x-14,y-19,25,5,'#468660');rect(x+4,y-30,4,4,'#ffe57c');
+      rect(x-10,y-24,8,5,'#fff6d8');rect(x-7,y-27,3,8,'#bd645e');
+      rect(x+12,y-29,2,3,gold);rect(x+12,y-24,2,3,'#e2827c');
+    } else if (device==='printer') {
+      rect(x-8,y-32,16,14,ink);rect(x-7,y-31,14,10,'#fff8da');
+      rect(x-13,y-25,26,14,ink);rect(x-11,y-23,22,10,'#ada8b6');
+      rect(x-9,y-18,18,4,ink);rect(x+7,y-22,3,2,'#46ffd6');
+      if (state.explore.printout) rect(x-7,y-16,14,9,'#fff7cb');
+    } else if (device==='radio') {
+      rect(x-15,y-28,30,17,ink);rect(x-14,y-26,28,13,'#dd8358');
+      for (const dx of [-12,4]) {
+        rect(x+dx,y-24,8,9,ink);rect(x+dx+2,y-22,4,5,'#68648a');
+      }
+      rect(x-3,y-24,6,4,'#61ede2');rect(x-2,y-18,4,2,ink);
+    } else {
+      rect(x-2,y-32,4,20,ink);rect(x-9,y-34,18,11,ink);
+      rect(x-8,y-33,16,9,state.explore.lights.includes(state.scene.floor)?'#8e819e':gold);
+    }
+  }
   function focusCorners(target,seated) {
     if (!target || target.type==='stand') return;
     const person=target.type==='person';
@@ -312,6 +363,7 @@ const View = (() => {
     let y=sitting?seated.edge-13:person?target.y-20:target.sy??target.y;
     let w=person?15:13,h=sitting?16:person?23:10;
     if (target.type==='lift') [x,y,w,h]=[521,160,25,35];
+    if (target.type==='device') {y-=17;w=17;h=21}
     if (target.type==='inspect' && target.crop) {
       const [left,top,width,height]=target.crop;
       w=Math.round(width/2); h=Math.round(height/2);
@@ -380,11 +432,15 @@ const View = (() => {
       drawPerson({x:seated.x,y:seated.edge+14,id:seated.id},time,false,false);
       ctx.restore();
     }
-    const actors=[player,...scene.actors];
+    const actors=[player,...scene.actors,...scene.targets.filter(t=>t.type==='device'||t.type==='find')];
     actors.sort((a,b)=>(a.seat?.sy??a.y)-(b.seat?.sy??b.y));
-    for (const actor of actors) drawPerson(actor,time,actor===player,!!role,
-      !reduced && scene.routine?.actor===actor && scene.routine.onBreak);
+    for (const actor of actors) {
+      if (actor.type) fixture(actor,state,time);
+      else drawPerson(actor,time,actor===player,!!role,
+        !reduced && scene.routine?.actor===actor && scene.routine.onBreak);
+    }
     daylight(scene,state.elapsed);
+    if (!scene.breakRoom && state.explore.lights.includes(floor)) rect(0,0,560,315,'#17173b60');
     particles(scene,state.elapsed);
     chatter(state,x);
     focusCorners(state.focusTarget,seated);

@@ -17,8 +17,8 @@ const Session=(()=>{
   for (const [key,choices] of Object.entries({layout:['WASD','IJKL'],interact:['E','Q'],run:['Shift','Space'],volume:[0,25,50,75,100]})) {
     if (choices.includes(stored?.[key])) settings[key]=stored[key];
   }
-  function floorMap(floor,age=0) {
-    const scene=Studio.map(floor);
+  function floorMap(floor,age=0,found=[]) {
+    const scene=Studio.map(floor,found);
     Life.prepare(scene,age);
     for (const station of Missions.units.get(floor)?.stations||[]) scene.targets.push({...station,type:'station'});
     return scene;
@@ -28,7 +28,7 @@ const Session=(()=>{
     const {name,player,role,scene,story,visited,met,briefed,recycled,jobs,meal,can}=state;
     const {id,x,y,dir,coffee,seat}=player;
     const json=JSON.stringify({name,id,x,y,dir,coffee,seat:scene.targets.indexOf(seat),
-      elapsed:Math.floor(state.elapsed),age:(scene.office||scene).routine?.age,day:state.day,
+      elapsed:Math.floor(state.elapsed),age:(scene.office||scene).routine?.age,day:state.day,explore:state.explore,
       floor:scene.floor,room:scene.breakRoom,origin:scene.origin,washNeeded:scene.washNeeded,
       badge:Studio.roles.indexOf(role),visited:[...visited],met:[...met],briefed:[...briefed],
       recycled:[...recycled],jobs:[...jobs],meal,can,unit:story?.unit.floor,
@@ -46,11 +46,15 @@ const Session=(()=>{
       const role=Studio.roles[badge]||null;
       if (badge!==-1 && !role) return null;
       const elapsed=Number.isFinite(record.elapsed)?Math.max(0,record.elapsed):0;
-      const office=floorMap(floor,Number.isFinite(record.age)?record.age:0);
+      const explore=Explore.create(record.explore);
+      const office=floorMap(floor,Number.isFinite(record.age)?record.age:0,explore.found);
       if (room && (!origin || !Studio.clear(office,origin.x,origin.y))) return null;
       const scene=room?{...Studio.breakRoom(floor,room),office,origin,washNeeded}:office;
-      if (!Studio.clear(scene,x,y)) return null;
-      const player={id,x,y,dir,coffee:coffee===true?'filter':['filter','latte','espresso'].includes(coffee)?coffee:false,stride:0};
+      // An older save may be standing exactly where the new cabinet was added.
+      const device=scene.targets.find(t=>t.type==='device');
+      const py=!record.explore && device && Math.abs(device.x-x)<17 && Math.abs(device.y-y)<6?273:y;
+      if (!Studio.clear(scene,x,py)) return null;
+      const player={id,x,y:py,dir,coffee:coffee===true?'filter':['filter','latte','espresso'].includes(coffee)?coffee:false,stride:0};
       if (scene.targets[seat]?.type==='seat') player.seat=scene.targets[seat];
       const story=unit==null?null:Missions.begin(unit,role[0],name);
       if (unit!=null && !story) return null;
@@ -59,7 +63,7 @@ const Session=(()=>{
       }
       const jobs=new Map(record.jobs);
       for (const job of jobs.values()) if (!Studio.people[job.owner] || !Office[job.floor]) return null;
-      return {name,player,scene,role,story,meal,can,jobs,elapsed,day:Daily.create(record.day),visited:new Set(record.visited),
+      return {name,player,scene,role,story,meal,can,jobs,elapsed,explore,day:Daily.create(record.day),visited:new Set(record.visited),
         met:new Set(record.met),briefed:new Set(record.briefed),recycled:new Set(record.recycled)};
     } catch { return null; } // A stale choice or map must not prevent starting a new day.
   }

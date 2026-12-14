@@ -57,7 +57,7 @@ const Soundscape=(()=>{
       scene.beat??=0;
     }
     if (prefs.music && (scene.floor>=0 || player.seat) && scene.breakRoom!=='restroom' && now>=nextNote-.08) {
-      const [root,bpm,pattern]=tracks[player.seat||scene.breakRoom?8:scene.floor];
+      const [root,bpm,pattern]=tracks[state.explore?.track??(player.seat||scene.breakRoom?8:scene.floor)];
       const t=Math.max(now,nextNote), step=30/bpm;
       const bar=Math.floor(scene.beat/8)%4, i=scene.beat%8;
       const bass=root+[0,-5,-7,0][bar];

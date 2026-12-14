@@ -7,6 +7,12 @@
   const held = new Set();
   const settings=Session.settings;
   const state = {};
+  const arcade=Arcade.connect({state,show,close,chime});
+  const extras=Explore.connect({state,show,close,chime,refresh:()=>{
+    updateHud();
+    View.render(state,clock);
+    Session.save(state);
+  }});
   let mode, target, audio, clock=0, last=0, opener, stepDistance=0, saveTime=0;
 
   function chime(...notes) {
@@ -116,7 +122,7 @@
     state.player.stride=0;
   }
   function start(name,id) {
-    Object.assign(state,{name,elapsed:0,day:Daily.create(),scene:map(-1),player:{id,x:158,y:224,dir:'down',stride:0},
+    Object.assign(state,{name,elapsed:0,day:Daily.create(),explore:Explore.create(),scene:map(-1),player:{id,x:158,y:224,dir:'down',stride:0},
       story:null,role:null,visited:new Set(),met:new Set(),jobs:new Map(),briefed:new Set(),
       recycled:new Set(),meal:null,can:false});
     Cast.portrait($('hero'),id);
@@ -152,7 +158,7 @@
     if (floor===from) return;
     stop();
     passage(from,floor);
-    state.scene=Session.floorMap(floor);
+    state.scene=Session.floorMap(floor,0,state.explore.found);
     Object.assign(state.player,arrival(floor,from));
     if (floor>=0) state.visited.add(floor);
     $('hint').classList.add('gone');
@@ -212,6 +218,8 @@
 
   function close() {
     if (mode==='menu') return;
+    if (mode==='arcade') arcade.leave();
+    if (['app','editor','atlas','photo'].includes(mode) && extras.back()) return;
     if (mode==='people') return bag();
     if (mode==='settings') return state.name?pause():mainMenu();
     if (['welcome','credits','replace'].includes(mode)) return mainMenu();
@@ -434,7 +442,7 @@
   }
   function pause() {
     show('pause',9,'How to Test Your Junior?','Paused',
-      settings.layout+' or arrows to walk · '+settings.run+' to run · '+settings.interact+' to interact · B for bag · C to sip · Tab for notes · H for help · M for sound · F for fullscreen.',
+      settings.layout+' or arrows to walk · '+settings.run+' to run · '+settings.interact+' to interact · B for bag · P for phone · N for mini map · C to sip · Tab for notes · H for help · M for sound · F for fullscreen.',
       [['Resume',close],['Start over',()=>show('reset',9,'Day 01','Start over?',
         'Starting a new day replaces this save.',[['Keep playing',close],['Restart day',welcome]])],
         ['Settings',options],['Main menu',mainMenu]]);
@@ -467,6 +475,7 @@
       'Sit to recharge. Buy cookies at the café coffee bar and share one near a colleague you’ve met. '+tips,choices,[
         ['Pocket',day.cookies+' apple cookie'+(day.cookies===1?'':'s')+' · '+(player.coffee?Daily.items[player.coffee].name:'No drink')+(state.can?' · Empty can':'')],
         ['Postcards',day.cards.length?day.cards.map(f=>floors[f]).join(', '):'Inspect a landmark to collect a card.'],
+        ...(state.explore.printout?[['Printout',state.explore.printout]]:[]),
         ['Pay','24 cr starting budget · '+(day.paid?'12 cr noon pay received':'12 cr due at noon')]
       ]);
   }
@@ -484,6 +493,7 @@
         desk(seat);
       },null,key==='frame'&&!day.cards.length?'Find a postcard':'',key==='frame'&&!day.cards.length]);
     if (slot==null) {
+      choices.push(['Use computer',extras.desktop]);
       if (!player.seat) choices.push(['Sit and recharge',()=>{player.seat=seat;close()}]);
       choices.push(['Back to office',close]);
     } else {
@@ -518,6 +528,7 @@
     const player=state.player;
     if (!player.coffee) return counter();
     Daily.gain(state.day,Daily.items[player.coffee].energy);
+    state.explore.coffee=true;
     player.coffee=false;
     player.sip=clock+.85;
     chime(440,330);
@@ -568,8 +579,9 @@
         return show('inspect',9,floors[state.scene.floor],target.label,
           target.description+(found?'\nPostcard added to your bag. Display it at your desk!':''),[['Back to the tour',close]]);
       }
-      case 'arcade': return show('arcade',9,'Break room','Star Hopper',
-        'Today’s high score is 42,800. Someone taped a note over the coin slot. “Free play on Fridays!”',[['Step away',close]]);
+      case 'arcade': return arcade.open();
+      case 'find': return extras.collect(target);
+      case 'device': return extras.device(target);
       case 'person': {
         const id=target.id;
         if (id===44) return lunch();
@@ -596,6 +608,8 @@
   $('pause').onclick=pause;
   $('book').onclick=notebook;
   $('bag').onclick=bag;
+  $('phone').onclick=extras.phone;
+  $('mini').onclick=extras.atlas;
   $('learn').onclick=guide;
   function syncSettings() {
     Soundscape.stop();
@@ -678,6 +692,10 @@
   }
   window.addEventListener('keydown',e=>{
     if (!state.player) return;
+    if (e.target.tagName==='TEXTAREA') {
+      if (e.key==='Escape') {e.preventDefault();close()}
+      return;
+    }
     if (e.ctrlKey||e.metaKey||e.altKey) return;
     if (mode==='welcome') {
       if (e.key==='Escape') { e.preventDefault(); mainMenu(); }
@@ -688,6 +706,11 @@
       return;
     }
     const key=keyName(e);
+    if (mode==='arcade' && (e.key===' ' || key==='ArrowLeft' || key==='ArrowRight')) {
+      e.preventDefault();
+      if (!e.repeat) arcade.key(e.key===' '?' ':key);
+      return;
+    }
     const confirm=key==='Enter'||key.toUpperCase()===settings.interact;
     if (key==='Run' && !panel.open) {
       e.preventDefault();
@@ -701,12 +724,18 @@
       return;
     }
     if (panel.open) {
+      if (key.toLowerCase()==='p' && mode==='phone' && !e.repeat) return close();
       if (key.toLowerCase()==='b' && ['bag','people'].includes(mode) && !e.repeat) return close();
       if ((mode==='mission'||mode==='talk') && /^[1-3]$/.test(key)) {
         if (!e.repeat) $('contents').querySelectorAll('button')[Number(key)-1]?.click();
         return;
       }
       if (key==='Tab' && mode!=='book') return;
+      if (mode==='app' && arrow && $('contents').querySelectorAll('button').length===1) {
+        e.preventDefault();
+        panel.scrollBy(0,key==='ArrowDown'||key==='ArrowRight'?48:-48);
+        return;
+      }
       if (!confirm && !arrow && !['Tab','Escape'].includes(key)) return;
       e.preventDefault();
       if (e.repeat) return;
@@ -721,9 +750,14 @@
       return;
     }
     if (key.toLowerCase()==='m' && !e.repeat) return $('sound').click();
+    if (key.toLowerCase()==='p' && !e.repeat) return extras.phone();
+    if (key.toLowerCase()==='n' && !e.repeat) {
+      state.explore.mini=!state.explore.mini;
+      return extras.update();
+    }
     if (key.toLowerCase()==='b' && !e.repeat) return bag();
     if (key.toLowerCase()==='c' && state.player.coffee && !e.repeat) return coffee();
-    if (key==='Enter' && e.target.closest?.('.tools button')) return;
+    if (key==='Enter' && e.target.closest?.('.tools button,#mini')) return;
     if (!confirm && !arrow && !['Tab','Escape'].includes(key)) return;
     e.preventDefault();
     if (e.repeat) return;
@@ -737,7 +771,7 @@
     }
   });
   window.addEventListener('keyup',e=>held.delete(keyName(e)));
-  window.addEventListener('blur',stop);
+  window.addEventListener('blur',()=>{stop();arcade.blur()});
   document.addEventListener('visibilitychange',()=>{stop();Soundscape.stop()});
   window.addEventListener('pagehide',()=>Session.save(state));
   document.addEventListener('visibilitychange',()=>{if (document.hidden) Session.save(state)});
@@ -754,6 +788,7 @@
   function tick(now) {
     const dt=Math.min((now-last)/1000,.08);
     last=now;
+    if (mode==='arcade' && !document.hidden) arcade.tick(dt);
     if (!panel.open && !document.hidden) {
       clock+=dt;
       const dx=Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft'));
@@ -771,6 +806,7 @@
       if (minute!==Life.minutes(state.elapsed)) $('time').textContent=Life.timeLabel(state.elapsed);
       Soundscape.tick(audio,state,settings);
       updatePrompt();
+      extras.update();
       View.render(state,clock);
     }
     if (now-saveTime>750) { Session.save(state); saveTime=now; }

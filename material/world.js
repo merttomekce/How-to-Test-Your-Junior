@@ -84,7 +84,18 @@ const Studio = (() => {
         : [[0,0,265,188],[265,0,295,182]]};
   }
 
-  function map(floor) {
+  // One small keepsake per floor. Keep the main aisle free for through traffic.
+  const finds=[
+    [331,160,'Sun sticker'],[215,157,'Taxi figurine'],[175,175,'Calendar card'],
+    [440,148,'Floppy disk sticker'],[260,155,'Headset figurine'],[184,169,'Palette card'],
+    [200,158,'Checkmark sticker'],[436,162,'Harbor figurine']
+  ];
+  const devices=[
+    [215,'water','Water cooler'],[283,'tv','Studio TV'],[320,'printer','Print station'],
+    [250,'light','Desk lights'],[319,'water','Water cooler'],[288,'radio','Music system'],
+    [283,'printer','Print station'],[260,'tv','Studio TV']
+  ];
+  function map(floor,found=[]) {
     const room=rooms[floor];
     if (!room) {
       const actor={x:455,y:212,id:8};
@@ -124,6 +135,11 @@ const Studio = (() => {
     }
     const [x,y,label,crop,description]=room.exhibit;
     targets.push({x,y,label,crop,description,range:25,type:'inspect'});
+    const [px,device,title]=devices[floor];
+    solids.push([px-12,282,24,6]);
+    targets.push({x:px,y:285,type:'device',device,label:title,range:23});
+    const [fx,fy,name]=finds[floor];
+    if (!found.includes(floor)) targets.push({x:fx,y:fy,type:'find',label:'Pick up '+name,range:16});
     return {floor,actors,solids,targets,room};
   }
 
@@ -188,6 +204,6 @@ const Studio = (() => {
     if (from === street) return {x:280,y:265,dir:'up',stride:0};
     return {x:498,y:212,dir:'left',stride:0};
   }
-  return {floors,roles,people,street,map,breakRoom,clear,nearest,move,arrival};
+  return {floors,roles,people,street,map,breakRoom,clear,nearest,move,arrival,finds};
 })();
 if (typeof module !== 'undefined') module.exports = Studio;

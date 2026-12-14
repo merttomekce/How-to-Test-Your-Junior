@@ -53,6 +53,8 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | **E** | Talk, inspect, use the elevator, get coffee, sit down or stand up. | Confirm a selection or advance dialogue. |
 | **C** | Sip a coffee you picked up. | — |
 | **B** | Open your bag, contacts and wallet. | Close the bag. |
+| **P** | Open Pocket Star, your studio phone. | Close the phone home screen. |
+| **N** | Show or hide the mini map. | — |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
 | **1 / 2 / 3** | — | Select a numbered mission response directly. |
 | **Tab** | Open the badge, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
@@ -301,6 +303,23 @@ Carry one coffee at a time and press **C** to drink it. Lunch includes a cold dr
 
 Look for a mint nameplate on your badge floor. Approach the chair and press **E** to arrange a fern, lamp or stack of books. Inspect a landmark to unlock the postcard frame. Placing a decoration you already use swaps the two spots. Select **Sit and recharge**, then press **E** to stand. Your bag, credits, energy, contacts and desk layout are saved with your day.
 
+### Explore the studio
+
+Press **P** for messages, contacts, a floor map, your postcard gallery, keepsakes and awards. Reply to Tess for the first clue. Look for one small collectible on each floor from G through 7 and press **E** to pick it up. A red square on the map marks your position. Mint dots mark people. The map leaves hidden objects for you to discover.
+
+Choose **Use computer** at your home desk. Popstar OS includes a notepad, studio inbox, photo viewer and music player. Save a note of up to 180 characters, then print it into your bag. Messages and notes stay in the local game. Each new day starts a fresh collection, score and set of eight awards.
+
+| Floor | What to try |
+| --- | --- |
+| G and 4 | Use each water cooler once for 10 energy. |
+| 1 and 7 | Select a channel on the studio TV to see a landmark close-up. |
+| 2 and 6 | Print the saved desk note. A new print replaces the previous copy. |
+| 3 | Toggle the office lighting. |
+| 5 | Select a soundtrack or return to automatic floor music. |
+| 1 and 5 | Play Star Hopper. Both cabinets share your best completed score for the day. |
+
+**Star Hopper** — Move left or right with the arrow keys, your movement keys or the on-screen buttons. Catch gold stars and dodge purple rocks for 12 waves. Three hits end the run. Press **Space** to pause and **Esc** to leave. The office clock and case stay paused during play.
+
 ### Meet the studio
 
 Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
@@ -331,6 +350,7 @@ node skills/seng440-testing/scripts/check-k3.cjs
 node skills/seng440-testing/scripts/check-k4.cjs
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --controls
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --daily
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --explore
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --social
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --office
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3
@@ -359,6 +379,8 @@ The [older ticketing preview](material/preview.html) is separate from the tour. 
 | [`material/game.js`](material/game.js) | Travel, active case, input, panels and sound effects. |
 | [`material/life.js`](material/life.js) | Studio clock, staff movement, breaks and conversations. |
 | [`material/daily.js`](material/daily.js) | Energy, budget, purchases, social activity and personal desks. |
+| [`material/explore.js`](material/explore.js) | Phone, floor map, computer apps, interactive devices, collections and awards. |
+| [`material/arcade.js`](material/arcade.js) | Star Hopper controls, rendering and scores. |
 | [`material/soundscape.js`](material/soundscape.js) | Floor music and environmental audio. |
 | [`material/session.js`](material/session.js) | Local settings, autosave, map reconstruction and case replay. |
 | [`material/missions.js`](material/missions.js) | Department registry, choices, history and run state. |

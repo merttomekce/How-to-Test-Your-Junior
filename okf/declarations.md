@@ -17,6 +17,7 @@ The course brief allows AI for language editing, image generation, and coding. T
 | OpenAI Codex | Studio gameplay | Implemented running, camera easing, interaction markers, transitions, footsteps, menus, settings, local saves and browser regression checks. |
 | OpenAI Codex | Studio atmosphere | Implemented daily routines, ambient exchanges, idle poses, lighting, particles, clock, synthesized audio and tests. |
 | OpenAI Codex | Office simulation | Added energy, café purchases, a saved bag and wallet, desk decoration, friendship levels, rest and automated checks. |
+| OpenAI Codex | Studio exploration | Implemented the phone, mini map, desktop apps, office devices, hidden objects, awards, Star Hopper and browser tests. |
 | OpenAI Codex | K4 Player Support | Reviewed and updated ticket status, retest scope, training feedback, guide text, automated tests and documentation. Checked the existing mapping against the supplied framework and compiled draft assessment prompts and scoring notes from the case for team review. |
 | OpenAI Codex and Imagegen | Café | Created Rosie’s portrait, counter sprite and lunch dialogue. |
 | OpenAI Codex and Imagegen | Studio expansion on K3 | Added staff, side jobs, a ground-floor café, separate restrooms, recycling, simpler English dialogue and checks for the new interactions. |

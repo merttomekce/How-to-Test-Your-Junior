@@ -45,6 +45,11 @@ async function tour(page) {
 
   await page.clock.runFor(100);
   assert.equal(await value('#heading'),'How to Test Your Junior?');
+  if (process.argv.includes('--explore')) {
+    await require('./check-explore.cjs')({page,press,walk,value});
+    assert.deepEqual(errors,[]);
+    return;
+  }
   if (process.argv.includes('--controls')) {
     await require('./check-controls.cjs')({page,press,walk,value});
     assert.deepEqual(errors,[]);

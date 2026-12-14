@@ -28,7 +28,7 @@
     'Junior QA Tester':['check old review notes','Last month a change was approved in chat. Nobody wrote the finding down.']
   };
   const note='Iris’s note · RC-43: “The map refreshes after the save loads. The pin comes back.”';
-  const rule='Checkpoint rule · After a load, the box stays in the car, the pin is on the map and the depot takes the box.';
+  const rule='Checkpoint rule · Steps kept, objective on the map, the mission moves on. For Garage 18: the box stays in the car, the pin is on the map and the depot takes the box.';
 
   const option=(label,to,set,log)=>({label,to,set,log});
   const finish=(label,result)=>option(label,'end',{result});

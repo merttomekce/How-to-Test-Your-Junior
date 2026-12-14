@@ -64,7 +64,7 @@ Write the company profile, triggering incident, and role of the learner as a tea
 | K1 · E2 | Wiki draft | “Missions should work after loading a save. Test it if you have time.” Author: Leo · Last edit: 8 months ago · Owner: none · Reviewed by: none · Views in 3 months: 2 | K1-01, K1-02 |
 | K1 · E4 | Test notes | Hotel Run · RC-42 · own template: pick up passenger Pass, drive to the hotel Pass, fare paid Pass, then “Checkpoints: see Design wiki.” No step loads a save or checks the map pin. | K1-02 |
 | E5-1 | Change note | Iris’s RC-43 note: “The map refreshes after the save loads. The pin comes back.” It does not mention the delivery. | K5-01 |
-| E5-2 | Rule | K1 checkpoint rule: after a load, the box stays in the car, the pin is on the map and the depot takes the box. | K5-01 |
+| E5-2 | Rule | K1 checkpoint rule: steps kept, objective on the map, the mission moves on. For Garage 18: the box stays in the car, the pin is on the map and the depot takes the box. | K5-01 |
 | E5-3 | Procedure | Studio review checklist: compare the change with its rule, write each finding with an owner and a status, keep it open until a retest passes. | K5-01 |
 | E5-4 | Metric | Profiler capture, normal traffic: 14 ms a frame, pin after 0.3 s. | K5-02 |
 | E5-5 | Metric | Profiler capture, harbor at rush hour: 22 ms a frame, pin after 2.4 s. | K5-02 |

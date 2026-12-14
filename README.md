@@ -6,7 +6,7 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-> **Project status** — The studio includes the playable [K3 case](#play-k3) on floor 3, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
+> **Project status** — The studio includes the playable [K3 case](#play-k3) on floor 3 and [K4 case](#play-k4) on floor 4, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
 
 ## Building and controls
 
@@ -262,11 +262,21 @@ In VS Code choose **Play Popstar Games (Chrome)** and press **F5**, or open the 
 
 Talk to Tess in the lobby or Arda near the server racks for a chat or directions. Look for a coffee prompt at the street vending machine, reception counter or break areas on 2, 3 and 4. Carry your cup between floors and sit at a nearby seat. Press **E** to stand up on the same walkable spot.
 
+### Play K4
+
+Pick **Junior Player Support Specialist** and ride to **4 · Player Support**. Talk to June near the desks on the left and press **E**. Read the two playtester tickets at the support desk in the lower right. Gather the missing details, decide how to file the two symptoms and name an owner for each step. Take the steps to Owen on 3, teach Ken the handoff with Dev on 4, ask Owen for the RC-43 retest and report to Sam on 7. The other six badges ask June to work the desk.
+
+The [K4 module](material/k4.js) keeps the same builds and saves as K3. The [K4 worksheet](okf/k4.md) lists the decisions, records and ten endings. Each run plays one case, so start K3 or K4 on a new day.
+
+```sh
+node skills/seng440-testing/scripts/check-k4.cjs
+```
+
 ### Meet the studio
 
 Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
 
-Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1 and K3 records. On floors without a case, leads offer short tours of a landmark.
+Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1, K3 and K4 records. On team floors without a case, leads offer short tours of a landmark. Leo keeps his city-model tour back while K1 is in progress.
 
 | Floor | Lead | Side job | Other staff | Tools in the story |
 | --- | --- | --- | --- | --- |
@@ -283,13 +293,14 @@ The **CAFE** is on the left of the ground floor (G). Press **E** to enter, get l
 
 Follow the gold marker. Noor stands near the elevator, Owen stands by the middle desk and Rig 3 is the lower-left workstation. Press **E** to resume after leaving a conversation. Use **H** outside dialogue for the 2.4 and 2.5 guide. **Tab** shows the records and decision history. Travel to **7** and speak to Sam to review the release. Returning early keeps the case open.
 
-The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Other departments are available to visit. Their full tasks and cross-department handoffs are still planned.
+The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Floors 1, 3 and 4 have playable cases. The other departments are available to visit, and their full tasks and cross-department handoffs are still planned.
 
-Run these checks from the repository root. The first two use Node alone. The browser tests require Playwright and Chrome.
+Run these checks from the repository root. The first three use Node alone. The browser tests require Playwright and Chrome.
 
 ```sh
 node skills/seng440-testing/scripts/check-k1.cjs
 node skills/seng440-testing/scripts/check-k3.cjs
+node skills/seng440-testing/scripts/check-k4.cjs
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k1
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --social
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --office

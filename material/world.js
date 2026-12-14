@@ -105,10 +105,11 @@ const Studio = (() => {
     const team=room.colleague ? [[floor,...room.colleague],room.partner] : [];
     team.push(...room.staff);
     for (const [id,x,y] of team) {
-      const actor={x,y,id};
+      const body=[x-6,y-4,12,8];
+      const actor={x,y,id,body};
       actors.push(actor);
-      solids.push([x-6,y-4,12,8]);
-      targets.push({...actor,type:'person',range:27,label:'Talk to '+people[id][0]});
+      solids.push(body);
+      targets.push({x,y,id,type:'person',range:27,label:'Talk to '+people[id][0]});
     }
     for (const [x,y,sx,sy,kind] of room.seats) {
       targets.push({x,y,sx,sy,type:'seat',range:23,label:'Sit on the '+kind});
@@ -157,9 +158,9 @@ const Studio = (() => {
     return selected;
   }
 
-  function move(scene, p, dx, dy, seconds) {
+  function move(scene, p, dx, dy, seconds, running=false) {
     const length = Math.hypot(dx,dy);
-    const distance = length ? Math.min(seconds,0.08)*85 : 0;
+    const distance = length ? Math.min(seconds,0.08)*(running?136:85) : 0;
     const steps = Math.ceil(distance/2);
     let traveled = 0;
     if (length) {
@@ -176,6 +177,7 @@ const Studio = (() => {
       if (clear(scene,p.x,nextY)) p.y = nextY;
       traveled += Math.hypot(p.x-x,p.y-y);
     }
+    p.running=running && traveled>0;
     p.stride = traveled ? (p.stride+traveled)%24 : 0;
     if (scene.floor === street && Math.abs(p.x-280)<=27 && p.y<=180) return 0;
     if (!scene.breakRoom && scene.floor === 0 && Math.abs(p.x-280)<=54 && p.y>=304) return street;

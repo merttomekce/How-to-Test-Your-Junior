@@ -14,6 +14,10 @@ The course brief allows AI for language editing, image generation, and coding. T
 
 | Tool | Where | Purpose |
 | --- | --- | --- |
+| OpenAI Codex | Studio gameplay | Implemented running, camera easing, interaction markers, transitions, footsteps, menus, settings, local saves and browser regression checks. |
+| OpenAI Codex | Studio atmosphere | Implemented daily routines, ambient exchanges, idle poses, lighting, particles, clock, synthesized audio and tests. |
+| OpenAI Codex | Office simulation | Added energy, café purchases, a saved bag and wallet, desk decoration, friendship levels, rest and automated checks. |
+| OpenAI Codex | K4 Player Support | Reviewed and updated ticket status, retest scope, training feedback, guide text, automated tests and documentation. Checked the existing mapping against the supplied framework and compiled draft assessment prompts and scoring notes from the case for team review. |
 | OpenAI Codex and Imagegen | Café | Created Rosie’s portrait, counter sprite and lunch dialogue. |
 | OpenAI Codex and Imagegen | Studio expansion on K3 | Added staff, side jobs, a ground-floor café, separate restrooms, recycling, simpler English dialogue and checks for the new interactions. |
 | OpenAI Codex and Imagegen | K3 studio interactions | Added character selection, two player portraits, Tess and Arda, everyday dialogue, seating and coffee interactions, and browser checks. |
@@ -33,6 +37,7 @@ Record the roles from the [registration page](registration.md) and the two or mo
 
 | Member | Role | Task IDs owned | Other contributions |
 | --- | --- | --- | --- |
+| Ahmet (ahmetkrkyn0) | Player Support developer | K4-01, K4-02 | K4 case, route checks and worksheet |
 | | | | |
 
 # Permission for reuse

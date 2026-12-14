@@ -12,7 +12,7 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 ### The walk to work
 
-Choose a portrait, enter a name and select **Start my day**. A bus stop, trees and a lit studio sign frame a short walk to the front doors. A small WASD hint fades after the first movement. Crossing the threshold brings the player into the lobby, facing the receptionist.
+Select **New game**, choose a portrait, enter a name and select **Start my day**. A bus stop, trees and a lit studio sign frame a short walk to the front doors. A small WASD hint fades after the first movement. Crossing the threshold brings the player into the lobby, facing the receptionist.
 
 Introduce yourself to Mina, choose one of seven jobs, collect your badge and thank her or ask for directions. Ride to your department, approach the lead and press **E** to hear the assignment. The elevator leaves you free to explore. Picking a reply moves straight to the next line or back to the map. Your own portrait appears during personal actions such as eating lunch or washing your hands. The Project Manager’s question reaches the team through the lead.
 
@@ -47,13 +47,19 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | Input | In the office or on the street | In a panel |
 | --- | --- | --- |
 | **W / A / S / D** | Walk up, left, down or right. | W/S moves through choices or floors. |
+| **Shift** | Hold while moving to run at 1.6× walking speed. | — |
+| **F** | Toggle fullscreen. | Also works in menus outside character creation. |
+| **M** | Toggle sound, including footsteps. | — |
 | **E** | Talk, inspect, use the elevator, get coffee, sit down or stand up. | Confirm a selection or advance dialogue. |
 | **C** | Sip a coffee you picked up. | — |
+| **B** | Open your bag, contacts and wallet. | Close the bag. |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
 | **1 / 2 / 3** | — | Select a numbered mission response directly. |
 | **Tab** | Open the badge, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
 | **H / ?** | Read the current department guide on floors 1–6. | Close the guide. Dialogue stays independent. |
 | **Esc** | Pause the game. | Go back or leave without confirming a choice. |
+
+Gold corners mark the nearby interaction. **Settings** in the main menu or pause screen lets you switch to IJKL, Q for interaction and Space to run. Adjust volume, enlarge panel text or reduce motion to disable camera easing and animated transitions.
 
 Walk to the elevator and press **E**. Its panel shows G through 7, the current floor, the next objective and a short label for each department. Select a destination and confirm. The character steps out just to the left of the elevator. Closing the panel keeps the player on the current floor. Freeze walking while a panel is open.
 
@@ -121,7 +127,7 @@ The Project Manager asks whether the issue also affects the release candidate (R
 
 ### K4 · Junior Player Support Specialist
 
-**Organization and test process infrastructure** · Level 3 · Test Organization · Test Training Program · Test Lifecycle and Integration
+**Organization and test process infrastructure** · Level 3 · Test Organization · Test Training Program · Test Process and Integration
 
 Two playtesters report a missing destination after loading a checkpoint. One remembered the address and completed the delivery. The other drove to the same address, but the game never registered the delivery.
 
@@ -262,9 +268,38 @@ Pick **Junior Player Support Specialist** and ride to **4 · Player Support**. T
 
 The [K4 module](material/k4.js) keeps the same builds and saves as K3. The [K4 worksheet](okf/k4.md) lists the decisions, records and ten endings. Each run plays one case, so start K3 or K4 on a new day.
 
+Press **H** on floor 4 for the guide. Use **Tab** outside dialogue to review the ticket history. A verified closure requires a full delivery from both Dock 17 and Garage 18 on RC-43. The browser checks below use Playwright and Chrome.
+
 ```sh
 node skills/seng440-testing/scripts/check-k4.cjs
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k4
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k4 --visitor
 ```
+
+### A day in the studio
+
+The clock starts at **09:00**. Two seconds of active play advance it by one minute. Menus, dialogue and hidden tabs pause the clock. At **19:00** the light stays at evening settings and play continues without a deadline. Continue restores the clock and current floor routine.
+
+Watch for short coffee breaks and conversations on every office floor. Colleagues wait when you stand in their path. Department leads and task contacts keep their usual positions. Stand still to see the junior check a watch, read a phone or stretch.
+
+In **Settings**, switch **Music** and **Ambient sounds** independently. **M** mutes all audio. **Reduced motion** freezes staff walks and suppresses idle gestures, floating conversation bubbles and particles. The game synthesizes the soundtrack and room sounds locally.
+
+### Breaks, friends and your desk
+
+You start with **24 credits** and **80 energy**. Noon adds 12 credits once. Walking uses energy and running uses more. Rest on a seat for three energy per second and a change of music. You can still walk, run and complete cases at zero energy or zero credits.
+
+| Item | Credits | Energy | Where |
+| --- | ---: | ---: | --- |
+| Filter coffee | Free | 8 | Any coffee bar |
+| Espresso | 3 | 16 | Any coffee bar |
+| Latte | 5 | 24 | Any coffee bar |
+| Apple cookie | 2 | 10 | Café coffee bar on G |
+| Salad | 6 | 30 | Rosie on G |
+| Cheese sandwich | 7 | 35 | Rosie on G |
+
+Carry one coffee at a time and press **C** to drink it. Lunch includes a cold drink and is available once per day. Press **B** to eat a cookie or share one when standing near someone you have met. Ask about their day and share a cookie to progress from **Met** to **Friendly** to **Close friend**. Each action counts once per person. Check **People I know** in your bag.
+
+Look for a mint nameplate on your badge floor. Approach the chair and press **E** to arrange a fern, lamp or stack of books. Inspect a landmark to unlock the postcard frame. Placing a decoration you already use swaps the two spots. Select **Sit and recharge**, then press **E** to stand. Your bag, credits, energy, contacts and desk layout are saved with your day.
 
 ### Meet the studio
 
@@ -287,13 +322,15 @@ The **CAFE** is on the left of the ground floor (G). Press **E** to enter, get l
 
 Follow the gold marker. Noor stands near the elevator, Owen stands by the middle desk and Rig 3 is the lower-left workstation. Press **E** to resume after leaving a conversation. Use **H** outside dialogue for the 2.4 and 2.5 guide. **Tab** shows the records and decision history. Travel to **7** and speak to Sam to review the release. Returning early keeps the case open.
 
-The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. This prototype keeps progress in memory and resets on reload. Floors 3 and 4 have playable cases. The other departments are available to visit, and their full tasks and cross-department handoffs are still planned.
+The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. Use **Continue** to resume a saved day. Floors 3 and 4 have playable cases. The other departments are available to visit, and their full tasks and cross-department handoffs are still planned.
 
 Run these checks from the repository root. The first two use Node alone. The browser tests require Playwright and Chrome.
 
 ```sh
 node skills/seng440-testing/scripts/check-k3.cjs
 node skills/seng440-testing/scripts/check-k4.cjs
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --controls
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --daily
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --social
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --office
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3
@@ -304,7 +341,9 @@ node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3 -
 
 Clone the repository or extract the ZIP. Keep the contents of `material/` together and open [`material/index.html`](material/index.html) directly in a desktop browser. No server or installation is required.
 
-Walk right from the bus stop and up to the glass doors. Approach Mina at the reception desk and press **E** to choose a badge. Walk to the elevator on the right and select your home floor. Introduce yourself to your colleague, then explore freely. Each department has its own layout, from the city model in Design to the server racks in Build & Release. The Project Manager's office on 7 has a private desk and a meeting area. The notebook tracks your badge, visits and introductions for this session. **Esc → Start over** or reloading the page resets the tour.
+Walk right from the bus stop and up to the glass doors. Approach Mina at the reception desk and press **E** to choose a badge. Walk to the elevator on the right and select your home floor. Introduce yourself to your colleague, then explore freely. Each department has its own layout, from the city model in Design to the server racks in Build & Release. The Project Manager's office on 7 has a private desk and a meeting area. The notebook tracks your badge, visits and introductions.
+
+**Saving and resuming** — One day is saved locally in the current browser. Reopen the same file in the same browser profile and select **Continue**. The map position, badge, notebook, side jobs and pending case are restored. Press the interaction key at the marked target to reopen a conversation. Starting a new day replaces the previous save when you submit the character form. Moving the game folder, clearing browser data or changing case content can make a save unavailable. If the browser blocks storage, progress lasts only until you reload.
 
 Press **E** near a landmark to see a close-up. Look for the directory in reception, the city model, the sprint board, the server racks, the recording booth, the concept painting, the evidence wall and the glass meeting room. **Esc** returns you to the same spot. These stops are optional and do not change the release case.
 
@@ -318,6 +357,10 @@ The [older ticketing preview](material/preview.html) is separate from the tour. 
 | [`material/render.js`](material/render.js) | Camera, scenery, depth order and animation. |
 | [`material/interiors.js`](material/interiors.js) | Room geometry, seated characters, landmarks and detail views. |
 | [`material/game.js`](material/game.js) | Travel, active case, input, panels and sound effects. |
+| [`material/life.js`](material/life.js) | Studio clock, staff movement, breaks and conversations. |
+| [`material/daily.js`](material/daily.js) | Energy, budget, purchases, social activity and personal desks. |
+| [`material/soundscape.js`](material/soundscape.js) | Floor music and environmental audio. |
+| [`material/session.js`](material/session.js) | Local settings, autosave, map reconstruction and case replay. |
 | [`material/missions.js`](material/missions.js) | Department registry, choices, history and run state. |
 | [`material/learning.js`](material/learning.js) | Independent department objectives and help. |
 | [`material/office.js`](material/office.js) | Team tools, short jobs and staff handoffs. |

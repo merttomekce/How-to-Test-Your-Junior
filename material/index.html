@@ -8,6 +8,9 @@
   <script defer src="interiors.js"></script>
   <script defer src="world.js"></script>
   <script defer src="office.js"></script>
+  <script defer src="life.js"></script>
+  <script defer src="daily.js"></script>
+  <script defer src="soundscape.js"></script>
   <script defer src="actors.js"></script>
   <script defer src="render.js"></script>
   <script defer src="learning.js"></script>
@@ -15,6 +18,7 @@
   <!-- Register department scripts here, before game.js. -->
   <script defer src="k3.js"></script>
   <script defer src="k4.js"></script>
+  <script defer src="session.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -23,11 +27,15 @@
     <div class="hud">
       <div class="status box">
         <div class="portrait"><canvas id="hero"></canvas></div>
-        <div><div class="day"><span class="sun"></span> Day 01 <span id="floor"></span></div>
+        <div><div class="day"><span class="sun"></span><time id="time">09:00</time><span id="floor"></span></div>
           <div id="location"></div>
         </div>
       </div>
       <div class="tools">
+        <button class="box" id="bag" title="My bag (B)" aria-label="My bag (B)">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#ffe2a1" d="M6 1h8v5h-2V3H8v3H6z"/><path fill="#df784c" d="M3 5h14v3h2v10H1V8h2z"/><path fill="#ffbf62" d="M4 4h12v5H4zm1 7h10v6H5z"/><path fill="#774355" d="M4 9h12v2H4zm3 4h6v1H7z"/><path fill="#fff8c4" d="M9 8h2v4H9z"/></svg>
+          <kbd>B</kbd>
+        </button>
         <button class="box" id="book" title="Notebook (Tab)" aria-label="Notebook (Tab)">
           <svg viewBox="0 0 20 20"><path fill="#fff1bc" d="M4 2h12v16H4z"/><path fill="#46d5cb" d="M3 2h13v12H3z"/><path fill="#2587a0" d="M3 2h3v12H3zm0 12h1v4h13v-1H5v-2h12V3h-1v11z"/><path fill="#fff4c5" d="M8 5h6v2H8z"/><path fill="#f96858" d="M10 14h4v5l-2-2-2 2z"/></svg>
           <kbd>Tab</kbd>
@@ -40,6 +48,7 @@
         </button>
       </div>
     </div>
+    <div id="vitals" class="box"><span id="energy"></span><span id="money"></span></div>
     <button id="learn" class="box" hidden title="Floor guide (H or ?)"><b>?</b><span></span><small></small></button>
     <div class="quest paper" role="status">
       <svg viewBox="0 0 17 17" aria-hidden="true">
@@ -57,6 +66,7 @@
       <button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button>
       <button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button>
     </div>
+    <div id="passage" aria-hidden="true" hidden><span></span><canvas width="1536" height="864"></canvas></div>
     <dialog id="panel" aria-labelledby="heading" aria-describedby="message" class="paper">
       <button id="close" aria-label="Close">×</button>
       <header>

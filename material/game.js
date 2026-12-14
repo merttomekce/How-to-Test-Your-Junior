@@ -310,6 +310,13 @@
     if (node.speaker!==9) state.met.add(node.speaker);
     updateHud();
     View.render(state,clock);
+    if (node.worksheet) {
+      show('worksheet',node.speaker,story.unit.title,node.goal,node.text);
+      EvidenceDesk.open(panel,story,report=>{
+        if (story.choose(node,0,report)) close();
+      });
+      return;
+    }
     if (node.ending) {
       return show('ending',node.speaker,name+' / '+job,node.ending,node.text,[
         ['Review my notebook',notebook],['Play another day',welcome],['Stay in the studio',close]
@@ -479,7 +486,7 @@
   };
   const keyName=e=>arrows[e.key.toLowerCase()]||e.key;
   window.addEventListener('keydown',e=>{
-    if (!state.player || mode==='welcome') return;
+    if (!state.player || mode==='welcome' || mode==='worksheet') return;
     if (e.ctrlKey||e.metaKey||e.altKey) return;
     const key=keyName(e);
     const confirm=key==='Enter'||key.toLowerCase()==='e';

@@ -39,6 +39,11 @@ Add one row per outcome. Connect the TMMi basis, task, feedback, and assessment 
 | LO5-1 · Evaluate · Review a code change against its acceptance rule and justify whether to request a revision or accept it with evidence. | 3.5 Peer Reviews · G2 · P2.1, P2.3 · pp. 105–106 | K5-01 | Approving because the pin is back ends in **stuck**. Misconception: “The pin came back, so the bug is fixed.” | Q5-1 (pre and post) |
 | LO5-2 · Analyze · Distinguish functional verification from performance measurement and explain why a smoother frame rate does not confirm a fix. | 3.4 Non-functional Testing · G5 · P5.1 · p. 101 | K5-02 | Choosing “the frames look smooth, so the fix works” skips the depot check. Misconception: “The frames are smooth, so the fix works.” | Q5-2 (pre and post) |
 | LO5-3 · Apply · Measure under normal and heavy load and compare the results with a non-functional exit criterion defined in advance. | 3.4 Non-functional Testing · G2 · P2.3 · pp. 97–98; G5 · P5.1, P5.3 · pp. 101–102 | K5-02 | Without a target the rig cannot rate the run. Normal traffic only ends in **lag** or **pending**. Misconception: “It passed in normal traffic, so it is fine.” | Q5-3 (pre and post) |
+| LO6-1 · Analyze · Establish which checkpoint tests the records document across delivery and passenger pickup. | 2.4 G3 · P3.2, P3.4 · TAMAR §§3.2–3.3 | K6-01 A–C | Reopen the cited row and identify the mission, build or observation still missing from the justification. | Q6-1 (pre and post) |
+| LO6-2 · Evaluate · Justify a practice rating and the limits of a Level 2 conclusion. | 2.6 G2 · P2.1, P2.4 · TAMAR §3.4 | K6-02 A–B | Trace the conclusion back to the monitored practice and show which coverage gaps affect the decision. | Q6-2 (pre and post) |
+| LO6-3 · Create · Turn a documented gap into a follow-up that another person can verify. | 2.6 G2 · P2.4 · TAMAR §3.5.3 and course improvement task | K6-02 C | Preview the next review and identify any missing owner, data source, measurement rule or review date. | Q6-3 (pre and post) |
+
+The [K6 worksheet](k6.md) uses one offline evidence-sorting activity, accessible directly or through floor 6. Both use K5’s RC-43 timeline. The K6 rows use published v2.0 references pending comparison with the course copies. See the [reading guide](k6.md#reference-guide-for-the-author) for page numbers.
 
 ## TMMi mapping
 

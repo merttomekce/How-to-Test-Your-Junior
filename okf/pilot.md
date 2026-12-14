@@ -39,6 +39,23 @@ Run the pilot with the other team in the co-group before Week 12. Include at lea
 | Participating team and total headcount | |
 | Material version and test procedure | |
 
+## K6 pilot protocol
+
+Use the same [K6 worksheet](k6.md) and K5 case version for all participants. Across the group, test both direct entry and entry through floor 6. Assign one entry per learner to avoid giving someone a practice run before measurement.
+
+| Pair | Pre-test task specification | Post-test task specification | Observable criterion |
+| --- | --- | --- | --- |
+| Q6-1 · LO6-1 | Identify the scope supported by two records. | Repeat with different missions and builds at the same difficulty. | Cites a matching record and identifies an uncovered part of the claim. |
+| Q6-2 · LO6-2 | Review a proposed rating against a coverage summary. | Review a different summary with the same number of gaps. | Explains the practice judgment and its effect on the level decision. |
+| Q6-3 · LO6-3 | Specify a check for a process gap. | Specify a check for a comparable gap in a new release. | Names an owner, data source, measurable target and review point. |
+
+Before administering the test, the owner supplies equivalent prompts, accepted answers and scoring rules for both forms. Keep the three pairs separate from the scored question bank until reviewed.
+
+1. Record anonymous ID, entry point and case version. Administer the pre-test before showing Zoe’s claim.
+2. Observe unaided use. Record time spent on scope, sorting and reporting against the proposed 2/4/3 minutes. Note help requests and any record the learner cannot locate.
+3. Capture the first judgment and any revision after feedback. Administer the parallel post-test without the worksheet. Log both scores and the reason for any change to the activity.
+4. If a participant cannot explain a rating, check whether they could find the evidence, interpret it and connect it to the rule. Record which step failed and retest that step after revision.
+
 # Pilot results and revisions
 
 | Anonymous participant code | Pre-test score | Post-test score | Duration (min) | Observation or task the participant struggled with |

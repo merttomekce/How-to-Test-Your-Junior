@@ -16,6 +16,7 @@ description: Course requirements and team worksheets for the TMMi learning mater
 * [K2 · Planning and monitoring](k2.md) - Worksheet for the K2 goals, first decision node, and learning alignment.
 * [K4 · Player Support](k4.md) - Specification for the playable K4 case, its decisions, records, endings and TMMi alignment.
 * [K5 · Engineering & Art](k5.md) - Specification for the playable K5 case, its decisions, evidence, misconceptions, endings and TMMi alignment.
+* [K6 · Quality Assessment](k6.md) - Evidence sorting, assessment report, implementation milestones and acceptance checks.
 * [Assessment and pilot](pilot.md) - Pre-test, post-test, anonymous observations, and revisions.
 * [Submission and demo](submission.md) - Checklist for the five deliverables and the class demo.
 * [Declarations](declarations.md) - AI use, team contributions, and optional permission for reuse.

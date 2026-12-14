@@ -14,6 +14,8 @@ The course brief allows AI for language editing, image generation, and coding. T
 
 | Tool | Where | Purpose |
 | --- | --- | --- |
+| OpenAI Codex | K6-02 rating and improvement screen | Implemented evidence citations, rating controls, scope checks, draft coaching prompts, the action plan and report. Added editable short answers, plan templates and a provisional learning score. Tested the standalone and studio flows. Coaching text, score rules and academic judgments await owner review. |
+| OpenAI Codex | K6 planning, design, pilot worksheets and evidence desk | Reviewed cases and course instructions, located references and drafted the structure, alignment and pilot protocol. Condensed eight existing team records, implemented the offline and in-game evidence desk and tested the flow. Oğuzhan Tarhan selected dual access, execution and monitoring goals, and the K5 timeline. Source excerpts, course edition, final mapping and teaching content await owner review. |
 | Claude (Claude Code) | K1 branch | Drafted the K1 case content and wrote the code and tests. The instructor approved this arrangement. The K1 owner chose every content decision through multiple-choice questions: the goals covered, evidence, misconception, options, expert answers, endings and wording. Claude also extracted the K1 course rules and the TMMi v2.0 references into the K1 worksheet. Team review of the teaching content is pending. |
 | OpenAI Codex and Imagegen | Café | Created Rosie’s portrait, counter sprite and lunch dialogue. |
 | OpenAI Codex and Imagegen | Studio expansion on K3 | Added staff, side jobs, a ground-floor café, separate restrooms, recycling, simpler English dialogue and checks for the new interactions. |

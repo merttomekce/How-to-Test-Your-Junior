@@ -16,6 +16,7 @@ async function tour(page) {
   const value = selector => page.locator(selector).innerText();
   const visitor=process.argv.includes('--visitor');
   const social=process.argv.includes('--social');
+  const k1=process.argv.includes('--k1');
   const name=visitor?'Mert':'Esin Şen';
   async function shot(label) {
     if (process.env.K3_SHOTS && !visitor) await page.screenshot({path:path.join(process.env.K3_SHOTS,label+'.png')});
@@ -109,12 +110,15 @@ async function tour(page) {
   await shot('Mina');
   await press('1');
   assert.equal(await value('#heading'),'Choose your badge');
-  await press('s');
-  await press('s');
+  // The Game Designer is the first badge; K3 routes pick Build & Release or Support.
+  if (!k1) {
+    await press('s');
+    await press('s');
+  }
   if (visitor) await press('s');
   await press('Enter');
   assert.equal(await value('#heading'),'Mina');
-  assert.match(await value('#message'),visitor?/floor 4/:/floor 3/);
+  assert.match(await value('#message'),visitor?/floor 4/:k1?/floor 1/:/floor 3/);
   assert.match(await value('#contents'),/Thank you/);
   await press('1');
   assert(await page.locator('#panel').isHidden());
@@ -168,6 +172,19 @@ async function tour(page) {
   } else await walk('d',2760);
   await press('e');
   assert.equal(await value('#heading'),'Elevator');
+  if (k1) {
+    await page.locator('#contents button').nth(1).click({timeout:2000});
+    await page.clock.runFor(50);
+    assert.equal(await value('#location'),'Game Design');
+    await walk('a',3620);
+    await walk('w',260);
+    await press('e');
+    assert.equal(await value('#heading'),'Leo');
+    await press('1');
+    await require('./play-k1.cjs')({page,walk,value,press,name});
+    assert.deepEqual(errors,[]);
+    return;
+  }
   await press('Escape');
   await press('Enter');
   await press('s');

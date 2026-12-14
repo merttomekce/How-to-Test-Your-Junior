@@ -157,9 +157,10 @@ const Studio = (() => {
     return selected;
   }
 
-  function move(scene, p, dx, dy, seconds) {
+  // speed scales the walking pace, e.g. 1.75 while Shift is held.
+  function move(scene, p, dx, dy, seconds, speed = 1) {
     const length = Math.hypot(dx,dy);
-    const distance = length ? Math.min(seconds,0.08)*85 : 0;
+    const distance = length ? Math.min(seconds,0.08)*85*speed : 0;
     const steps = Math.ceil(distance/2);
     let traveled = 0;
     if (length) {

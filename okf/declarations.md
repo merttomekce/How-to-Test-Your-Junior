@@ -14,6 +14,7 @@ The course brief allows AI for language editing, image generation, and coding. T
 
 | Tool | Where | Purpose |
 | --- | --- | --- |
+| Claude (Claude Code) | K1 branch | Drafted the K1 case content and wrote the code and tests. The instructor approved this arrangement. The K1 owner chose every content decision through multiple-choice questions: the goals covered, evidence, misconception, options, expert answers, endings and wording. Claude also extracted the K1 course rules and the TMMi v2.0 references into the K1 worksheet. Team review of the teaching content is pending. |
 | OpenAI Codex and Imagegen | Café | Created Rosie’s portrait, counter sprite and lunch dialogue. |
 | OpenAI Codex and Imagegen | Studio expansion on K3 | Added staff, side jobs, a ground-floor café, separate restrooms, recycling, simpler English dialogue and checks for the new interactions. |
 | OpenAI Codex and Imagegen | K3 studio interactions | Added character selection, two player portraits, Tess and Arda, everyday dialogue, seating and coffee interactions, and browser checks. |

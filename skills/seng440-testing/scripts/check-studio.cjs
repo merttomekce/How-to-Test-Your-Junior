@@ -73,6 +73,10 @@ for (let i=0;i<10;i++) {
   move(street,diagonal,1,1,.02);
 }
 assert(Math.abs(Math.hypot(diagonal.x-158,diagonal.y-224)-(straight.x-158))<1e-8);
+// Holding Shift runs 1.75 times as far in the same time.
+const running = {x:158,y:224,stride:0};
+move(street,running,1,0,.02,1.75);
+assert(Math.abs((running.x-158)-1.75*(straight.x-158)/10)<1e-8);
 const visitor = {x:280,y:181,stride:0};
 assert.equal(move(street,visitor,0,-1,.08),0);
 const lobby = map(0);

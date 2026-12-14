@@ -1,6 +1,6 @@
 # K1 · Policy and institutionalization — playable case design
 
-**Status:** awaiting owner approval · **Branch:** `k1` · **Owner:** K1 unit owner (berkekus)
+**Status:** owner-approved, implemented on `k1` · **Branch:** `k1` · **Owner:** K1 unit owner (berkekus)
 
 ## Intent
 
@@ -151,8 +151,8 @@ Each ending text starts with a one-line scope summary, as in K3, e.g. *"The rule
 | Junior QA Tester | How should we review this rule? | I'll help you review it. |
 
 `hint(node)` gives directions:
-- Pia: "near the drafting table".
-- Jay: "by the bookshelves on the right".
+- Pia: "by the bookshelves near the elevator".
+- Jay: "right of the city model".
 - Desk: "top-left drafting table".
 - Sam: "middle desk on 7".
 

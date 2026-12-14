@@ -16,6 +16,8 @@ const Learning = {
     ['3.5 · Peer Reviews','Which rule should the change meet? Compare them. Write each finding with an owner and keep it open until a retest passes.'],
     ['3.4 · Non-functional Testing','Write your target before you measure. Try normal and busy traffic. Smooth frames do not show that the job works.']]],
   6:['TAMAR','Check the team’s work',[
-    ['Assessment scope','Which notes will you read? Ask the team to show how they work.'],
-    ['Evidence and improvement','Look at two different jobs. Did the team use the same steps? What can they do better next time?']]]
+    ['TAMAR · Plan and sample','Choose builds and compare delivery with passenger pickup. What evidence is missing?'],
+    ['2.4 G3 · Test execution','Which log records the reload, the expected result and the actual outcome?'],
+    ['2.6 G2 · Implementation','Who checks that teams use the process? What records show follow-up?'],
+    ['Rating and improvement','How far does your sample reach? Name an owner and a measure for the next release.']]]
 };

@@ -22,7 +22,21 @@ const EvidenceDesk = (() => {
     root.innerHTML = `
       <div class="desk-bar">
         <div>Evidence desk</div>
+        <button class="brief-toggle" aria-expanded="false" aria-controls="briefing">How to assess</button>
         <span>Quality Assessment · K6</span>
+      </div>
+      <div id="briefing" hidden>
+        <b>Assessment plan · TAMAR §3.2</b>
+        Sam needs one process improvement before release. As junior QA, choose which builds to sample.
+        Compare delivery and passenger pickup. Ask Emre for a missing record or report the gap.
+        A checkpoint is a saved point that a player can reload. RC identifies a release candidate.
+        <b>Execution · 2.4 G3</b>
+        Check what ran and what the log records. Supports means a documented check for the sampled mission.
+        Contradicts needs evidence of a skipped check. Use Inconclusive when the record cannot settle the question.
+        <b>Implementation · 2.6 G2</b>
+        Compare the written process with evidence that teams use it and follow up.
+        Propose ratings, explain coverage limits and give Sam a measurable action.
+        Allow about nine minutes. This practice exercise uses a fixed sample and gives feedback as you work.
       </div>
       <div class="desk-brief">
         <div class="zoe"></div>
@@ -58,6 +72,12 @@ const EvidenceDesk = (() => {
         <button class="advance"></button>
       </div>`;
     const get = selector=>root.querySelector(selector);
+    const toggle = get('.brief-toggle');
+    toggle.onclick = ()=>{
+      const brief = get('#briefing');
+      brief.hidden = !brief.hidden;
+      toggle.setAttribute('aria-expanded',String(!brief.hidden));
+    };
     const scope = get('.scope');
     const reason = get('.reason');
     const finding = get('.finding');

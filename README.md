@@ -283,6 +283,12 @@ The [K5 module](material/k5.js) keeps the same builds and saves as K3 and K4 and
 node skills/seng440-testing/scripts/check-k5.cjs
 ```
 
+### Play K6
+
+Open the [evidence desk](material/k6.html) offline or collect a badge, meet Zoe on 6 and talk to Emre. **How to assess** explains the sample. Classify the records, review the two missions, cite a source for each practice and decide what the Level 2 coverage permits. Preview an improvement plan and submit it. In the studio, visit Sam on 7 and open the notebook with Tab for the breakdown. The [K6 worksheet](okf/k6.md) describes the sample and provisional rubric.
+
+Run `node skills/seng440-testing/scripts/check-k6.cjs` to exercise both packet sizes, report validation, handoff and scoring for all seven badges.
+
 ### Meet the studio
 
 Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.

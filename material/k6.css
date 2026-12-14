@@ -54,6 +54,11 @@
   box-shadow:inset 0 -3px #19162c;
 }
 .desk-bar span {font-size:14px;color:#b3f2df;margin-left:auto}
+.desk-bar .brief-toggle {background:#fff0c7;color:var(--ink);font:bold 14px "Trebuchet MS",sans-serif;padding:3px 7px}
+.evidence-desk #briefing {padding:12px 22px 18px;line-height:1.5}
+#briefing b {display:block;color:var(--teal);margin-top:6px}
+.desk-bar:has(.brief-toggle) {padding-block:7px}
+@media(max-height:520px){.desk-bar:has(.brief-toggle){padding-block:3px}}
 .desk-brief {padding:16px 24px;background:#ffdf92;margin:0 4px;border-bottom:2px solid #ce8a48}
 .desk-brief .zoe {
   width:68px;

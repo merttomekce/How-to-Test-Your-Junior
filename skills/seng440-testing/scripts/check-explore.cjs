@@ -34,7 +34,7 @@ module.exports=async function explore({page,press,value}) {
   assert.match(await value('#contents'),/June/);
   await press('Escape');
   await pick('Gallery');
-  await pick('Player Support');
+  await page.locator('.gallery-card').filter({hasText:'Player Support'}).click({timeout:2500});
   assert.equal(await value('#heading'),'Recording booth');
   await press('Escape');
   await press('Escape');
@@ -69,7 +69,7 @@ module.exports=async function explore({page,press,value}) {
   assert.match(await value('#contents'),/Headset figurine/);
   await press('Escape');
   await pick('Awards');
-  assert.match(await value('#contents'),/First draft.*Earned/s);
+  assert.match(await value('#contents'),/★\s*First draft/);
   await press('Escape');
   await press('Escape');
   await enter(4,319,273);

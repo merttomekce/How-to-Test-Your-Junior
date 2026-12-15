@@ -360,7 +360,7 @@ const DesktopPC = (() => {
     function renderComputer(body) {
       const hero = el('div', 'pc-sys-hero');
       const pic = el('canvas', 'pc-sys-avatar');
-      Cast.portrait(pic, state.player.id, true);
+      Cast.portrait(pic, state.player.id, true, Wardrobe.look(state.day.wardrobe));
       const info = el('div', 'pc-sys-info');
       info.append(
         el('b', '', 'Popstar OS 98 \u00b7 Workstation #' + ((state.role?.[1] || 0) + 104)),

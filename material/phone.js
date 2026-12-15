@@ -592,7 +592,7 @@ const Phone = (() => {
       const body = el('div', 'phone-body');
       const badgeCard = el('div', 'id-card');
       const portrait = el('canvas', 'id-portrait');
-      Cast.portrait(portrait, state.player.id, true);
+      Cast.portrait(portrait, state.player.id, true, Wardrobe.look(state.day.wardrobe));
       const meta = el('div', 'id-meta');
       meta.append(
         el('small', '', 'POPSTAR GAMES \u00b7 DAY 01'),

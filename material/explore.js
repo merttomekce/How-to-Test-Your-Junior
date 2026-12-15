@@ -24,7 +24,7 @@ const Explore=(()=>{
   function map(canvas,state) {
     const {scene,player}=state, c=canvas.getContext('2d');
     const width=canvas.width, height=canvas.height, street=!!scene.width;
-    const mini=canvas.parentElement.id==='mini';
+    const mini=canvas.parentElement?.id==='mini';
     const worldWidth=scene.width||560, top=street?38:74;
     const sx=width/worldWidth, sy=height/(315-top);
     const px=x=>Math.max(15,Math.min(width-15,x*sx));

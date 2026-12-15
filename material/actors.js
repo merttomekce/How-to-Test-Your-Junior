@@ -159,18 +159,31 @@ const Cast = (() => {
     }
   }
 
-  function sprite(id,dir,step,blink,badge,running=false,pose='') {
-    const key = [id,dir,step,blink,badge,running,pose].join('/');
+  function sprite(id,dir,step,blink,badge,running=false,pose='',look) {
+    const key = [id,dir,step,blink,badge,running,pose,look?.key].join('/');
     if (cache.has(key)) return cache.get(key);
     const cell = document.createElement('canvas');
     cell.width = 26;
     cell.height = 40;
     const ctx = cell.getContext('2d');
-    const [h,H,c,L,d,kind] = styles[id];
-    const [f,s,r] = faces[id>=20?staffLooks[id-20][3]:[2,0,1,2,0,2,1,0,1,0,0,1,2,1,0,2,2,0,1,2][id]];
+    const [h,H]=look?.hair || styles[id];
+    const [c,L,d]=look?.coat || styles[id].slice(2);
+    const kind=look?.extra || styles[id][5];
+    const cut=look?.cut || styles[id][5];
+    const [f,s,r] = look?.skin || faces[id>=20?staffLooks[id-20][3]:[2,0,1,2,0,2,1,0,1,0,0,1,2,1,0,2,2,0,1,2][id]];
     const junior=id===9 || id===16 || id===17;
     const colors = {'#':ink,h,H,c,L,d,f,F:f,s,r,W:'#fff7db',Y:'#ffdc51',O:'#f59534',o:'#ad4c35',
       p:'#384469',P:'#58699a',R:'#dc4543',C:'#7af4eb'};
+    const pants=look?.bottom?.[2], shoe=look?.shoe?.[2];
+    if (pants) [colors.p,colors.P]=look.bottom;
+    if (shoe) [colors.b,colors.B]=look.shoe;
+    function backpack(x) {
+      if (look?.pack==='off') return;
+      if (!look?.pack) return stamp(bag,x,21);
+      [colors.g,colors.G]=look.pack;
+      stamp(['..######..','.#GGGGGG#.','#GggggggG#','#gggWWggg#','#GGGGGGGG#',
+        '#gggggggg#','#gGGGGGGg#','#gGggggGg#','.########.'],x,21);
+    }
     function rect(color,x,y,w=1,t=1) {
       ctx.fillStyle = colors[color];
       ctx.fillRect(x,y,w,t);
@@ -195,25 +208,49 @@ const Cast = (() => {
       rect('#',x,y-2,6,10);
       rect('p',x+1,y,4,6);
       rect('P',x+1,y,2,4);
+      if (pants==='cargo') stamp(['PPPP','p##p','pppp'],x+1,y+1);
+      if (pants==='short' || pants==='skirt') rect('f',x+1,y+3,4,3);
+      if (pants==='stripe') rect('P',x+3,y,1,6);
+      if (pants==='rip') stamp(['WWp.','.ppW','pWW.'],x+1,y+1);
+      if (pants==='cuff') rect('P',x+1,y+4,4);
+      if (pants==='flare') stamp(['#Pppp#','#PPpp#','PPpppp'],x,y+3);
       rect('#',x-(profile?0:1),y+5,7,5);
+      if (shoe) {
+        const rise=shoe==='boot'?3:shoe==='high'?2:0;
+        rect('b',x+1,y+6-rise,4,2+rise);
+        if (rise) rect('B',x+1,y+6-rise,4);
+        if (shoe==='open') rect('f',x+1,y+6,4);
+        if (shoe==='sport') rect('B',x+1,y+6,3);
+        if (shoe==='low') rect('B',x+2,y+6,2);
+        rect('B',x,y+8,profile?6:5);
+        if (shoe!=='low') rect('W',x+4,y+7);
+        continue;
+      }
       rect(junior?'R':'h',x+1,y+6,4,2);
       rect('W',x,y+8,profile?6:5);
       rect('W',x+3,y+6,2);
     }
     ctx.translate(0,bob);
+    if (pants==='skirt') {
+      rect('#',5,29,16,6);
+      rect('p',6,29,14,5);
+      for (let x=7;x<20;x+=3) rect('P',x,30,1,4);
+      rect('P',6,33,14);
+    }
     if (profile) {
       rect('#',7,17,12,15);
       rect('c',8,18,10,12);
       rect('L',17,21,1,8);
-      if (junior) stamp(bag,3,20);
+      if (junior) backpack(3);
       const arm = 11-3*stride;
       rect('#',arm,21,6,10);
       rect('L',arm+1,22,4,3);
-      rect('c',arm+1,24,4,3);
-      rect('d',arm+1,27,4);
+      rect(look?.shortSleeves?'f':'c',arm+1,24,4,3);
+      rect(look?.shortSleeves?'s':'d',arm+1,27,4);
       rect('f',arm+1,28,4,2);
     } else {
       stamp(torso,4,18);
+      if (!back && look?.patch) stamp(look.patch,9,22);
       // Opposite arms swing past the jacket hem on a planted step.
       if (stride) {
         for (const sign of [-1,1]) {
@@ -227,18 +264,34 @@ const Cast = (() => {
           if (swing<0) ctx.clearRect(x,30,4,2);
         }
       }
-      if (junior && back) stamp(bag,8,21);
+      if (look?.shortSleeves) for (const x of [6,18]) {
+        rect('f',x,25,2,3);
+      }
+      if (junior && back) backpack(8);
       if (!back && (badge || !junior)) {
         rect('#',14,24,4,5);
         rect('W',14,25,4,3);
         rect('Y',15,24,2,2);
       }
     }
-    if (kind==='bun') {
+    const neck=look?.neck;
+    if (neck==='scarf'||neck==='wrap') {
+      const color=neck==='wrap'?'C':'R';
+      rect(color,6,19,14,3);
+      rect(color,profile?8:9,22,3,6);
+      rect('W',profile?8:9,25,3);
+    }
+    if (!back) {
+      const x=profile?16:10;
+      if (neck==='tie') stamp(['CCC','.C.','.C.','CCC','.C.'],x+1,21);
+      if (neck==='bow') stamp(['RR..RR','RRYYRR','RR..RR'],x,21);
+      if (neck==='charm') stamp(['Y...Y','.Y.Y.','..Y..','.YYY.','..Y..'],x,21);
+    }
+    if (cut==='bun') {
       stamp(['..#####..','.#HHHHH#.','#HHHHHhh#','#HHHhhhh#','.#hhhhh#.'],3,0);
     }
     stamp(profile?side:front,2,2);
-    if (kind==='bob') {
+    if (cut==='bob') {
       for (const x of [3,19]) stamp(['#Hh#','#Hh#','#Hh#','#Hh#','#hh#','###.'],x,14);
       if (id===12) {
         ctx.fillStyle='#44c7bb';
@@ -269,22 +322,49 @@ const Cast = (() => {
     } else {
       for (const x of profile?[18]:[8,16]) rect('W',x,13);
     }
-    if (kind==='hood') {
+    if (cut==='hood') {
       rect('O',7,6,4); rect('O',6,7,2); rect('O',13,6,2);
       if (!profile && !back) {
         rect('Y',6,10,2); rect('Y',7,9,2);
       }
     }
-    if (kind==='cap') {
+    const sides=profile?[3]:[3,19];
+    if (cut==='braid'||cut==='mane') for (const x of sides) {
+      if (cut==='braid') stamp(['#HH#','#hh#','.HH#','#hh.','.HH#','#hh.','.YY.','.hh.'],x,15);
+      else stamp(['#Hhh#','#Hhh#','#hhh#','#hHh#','#hHh#','#hhh#','#hHh#','.#hh#','..##.'],x-1,13);
+    }
+    if (cut==='mane' && back) rect('h',6,16,14,6);
+    if (cut==='crest') stamp(['.#..##..#.', '#H##HH##H#','#HHHHHHHH#','.#HhhhhH#.','.#hhhhhh#.'],8,0);
+    if (cut==='puffs'||cut==='curl'||cut==='tail') {
+      const locks=cut==='puffs'?[1,17]:cut==='tail'?[2]:[2,7,12,17];
+      for (const x of locks) stamp(['..####..','.#HHHH#.','#HHhHhh#','#HhhhhH#','#hhHHhh#','.#hhhh#.','..####..'],x,cut==='curl'?3+x%2:0);
+      if (cut==='tail') stamp(['#Hhh#','#Hhh#','#hhh#','#Hhh#','#Hhh#','#hhh#','#hHh#','#hhh#','.#hh#','.#hh#','..##.'],0,6);
+    }
+    if (cut==='wave') stamp(['....HHHHHHHH','..HHHHHHHHhh','.HHHHHhhhhh.','HHHHhhhh....','Hhhhh.......','hhh.........'],6,6);
+    if (cut==='fringe' && !back) {
+      rect('h',6,7,14,5);
+      for (let x=7;x<20;x+=3) rect('H',x,8,1,3);
+    }
+    const hat=look?.hat;
+    if (hat && hat!=='cap') {
+      const tint=({wool:'C',brim:'Y',beret:'R',bucket:'O'})[hat];
+      rect('#',5,2,16,6);rect(tint,6,3,14,5);
+      rect('#',3,6,20,4);rect(tint,4,7,18,2);
+      if (hat==='wool') stamp(['.WW.','WWWW','.WW.'],11,0);
+      if (hat==='beret') {rect('R',3,3,8,4);rect('#',10,1,2,2)}
+      if (hat==='brim') {rect('o',5,5,16,2);rect('Y',0,7,26,2)}
+      if (hat==='bucket') {rect('O',2,8,22,3);rect('W',5,6,16)}
+    }
+    if (kind==='cap'||hat==='cap') {
       stamp(['....##########....','..##LLLLLLLccc##..','.#LLLccYYYccccc#..',
         '.#LLcccYYYccccc#..','.#cccccccccccccc#.','##################','.dddddddddddddddd.'],profile?6:4,3);
     }
-    if (kind==='glasses') {
-      for (const x of [6,14]) {
+    if (kind==='glasses' && (!junior || !back)) {
+      for (const x of junior && profile?[16]:[6,14]) {
         rect('#',x,12,6); rect('#',x,16,6); rect('#',x,12,1,4); rect('#',x+5,12,1,4);
         rect('W',x+1,15);
       }
-      rect('#',12,13,2);
+      rect('#',12,13,junior && profile?4:2);
     }
     if (kind==='phones') {
       rect('#',6,4,13); rect('L',8,3,9);
@@ -293,12 +373,27 @@ const Cast = (() => {
       }
       rect('#',17,17,4); rect('#',16,16,2);
     }
-    if (id===16) {
+    if (cut==='clips') {
       for (const x of profile?[3]:[2,19]) stamp(['#HHhh','#Hhh#','#hhH#','#hHHh','#hhH#','.hh##','..##.'],x,13);
       if (!back && dir!=='right') stamp(['YY..','.YY.','YY..','.YY.'],5,7);
       if (back) rect('h',6,17,14,3);
     }
-    if (id===17 && !back) stamp(['...Y','..YY','.YY.','YY..'],10,4);
+    if (id===17 && !look?.cut && !back) stamp(['...Y','..YY','.YY.','YY..'],10,4);
+    if (kind==='band') rect('R',4,9,18,2);
+    if (kind==='star') stamp(['..Y..','YYYYY','.YYY.','Y...Y'],4,9);
+    if (kind==='rose') stamp(['.RRR.','RRWRR','.RRR.','C.C..'],4,10);
+    if (kind==='hoop'||kind==='stud') for (const x of profile?[9]:[4,19]) {
+      stamp(kind==='hoop'?['YYY','Y.Y','YYY']:['.W.','.C.','CCC','.C.'],x,16);
+    }
+    if (!back) {
+      if (kind==='mask') stamp(['##########','#CCCCCCCC#','#CWWWWWWC#','.########.'],profile?12:8,16);
+      if (kind==='patch') stamp(['######','#hhhh#','#hhhH#','.####.'],profile?16:6,12);
+      if (kind==='visor') {rect('#',5,12,17,4);rect('C',6,13,15,2);rect('W',17,13,2)}
+      if (kind==='shade') {
+        rect('#',5,12,17,2);
+        for (const x of profile?[16]:[6,14]) stamp(['######','#Pppp#','.####.'],x,13);
+      }
+    }
     if (id===18) {
       stamp(['.....########.....','...##YYYYYOOO##...','..#YOOOOOOOOOo#...','.#YOOOOOOOOOOoo#..','.#OOOOOOOOOOOOo#..','##################','#YOYOYOYOYOYOYOoO#','#OOOOOOOOOOOOOOoo#','##################'],4,1);
       for (const x of [3,19]) stamp(['#Hh#','#hh#','.#hh#','#hh#','.##.'],x,15);
@@ -350,6 +445,7 @@ const Cast = (() => {
       rect('p',5,30,16,2);
       rect('Y',12,30,2,2);
     }
+    if (cache.size>=1200) cache.clear();
     cache.set(key,cell);
     return cell;
   }
@@ -362,8 +458,8 @@ const Cast = (() => {
   const cook=new Image();
   cook.src='art/rosie.png';
   const ready=Promise.all([atlas.decode(),newTeam.decode(),staff.decode(),cook.decode()]);
-  function portrait(canvas,id,large=false) {
-    if (large && atlas.naturalWidth) {
+  function portrait(canvas,id,large=false,look) {
+    if (!look && large && atlas.naturalWidth) {
       const [sheet,cols,rows,slot]=id===44?[cook,1,1,0]:id>=20?[staff,6,4,id-20]:id>=16?[newTeam,2,2,id-16]:[atlas,4,4,id];
       const w=sheet.naturalWidth/cols, h=sheet.naturalHeight/rows;
       canvas.width=canvas.height=300;
@@ -372,7 +468,7 @@ const Cast = (() => {
     }
     canvas.width=24;
     canvas.height=24;
-    canvas.getContext('2d').drawImage(sprite(id,'down',0,false,false),-1,0);
+    canvas.getContext('2d').drawImage(sprite(id,'down',0,false,false,false,'',look),-1,0);
   }
   return {sprite,portrait,ready};
 })();

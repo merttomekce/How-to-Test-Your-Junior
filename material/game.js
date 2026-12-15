@@ -49,6 +49,7 @@
   }
   function objective() {
     const {role,scene,met}=state;
+    if (scene.breakRoom==='shop') return 'Shop at the counter · Exit south';
     if (scene.floor===-1) return role?'Return to the studio':'Enter Popstar Games';
     if (scene.breakRoom==='cafe') return 'Go right to return to the lobby';
     if (scene.breakRoom==='restroom') return scene.washNeeded?'Wash your hands at the sink':'Go left to return to the office';
@@ -77,13 +78,13 @@
     const {scene,role,met} = state;
     const floor=scene.floor;
     $('floor').textContent=floor===-1?'':'Floor '+(floor||'G');
-    $('location').textContent=scene.breakRoom==='cafe'?'Café':scene.breakRoom?'WC':floors[floor]||'Studio Street';
+    $('location').textContent=scene.breakRoom==='shop'?'Hem Club':scene.breakRoom==='cafe'?'Café':scene.breakRoom?'WC':floors[floor]||'Studio Street';
     const story=state.story, node=story?.node;
     const job=currentJob();
     const helper=Office[floor]?.helper;
     state.helper=role && !scene.breakRoom && !job && !state.jobs.has(helper) && node?.at!==helper
       ?scene.actors.find(actor=>actor.id===helper):null;
-    $('goal-title').textContent=scene.breakRoom?'Break time':job?people[job.owner][0]+' / '+(job.side?'Side job':'Team job'):
+    $('goal-title').textContent=scene.breakRoom==='shop'?'Hem Club':scene.breakRoom?'Break time':job?people[job.owner][0]+' / '+(job.side?'Side job':'Team job'):
       node?(node.ending?'Outcome':story.unit.title):role && met.has(role[1])?'Free roam':'First day';
     state.marker=node && floor===node.floor
       ?scene.targets.find(t=>t.id===node.at)
@@ -185,7 +186,7 @@
       Object.assign(player,scene.origin);
     } else {
       const room=Studio.breakRoom(scene.floor,kind);
-      state.scene={...room,office:scene,origin:{x:player.x,y:player.y,dir:kind==='cafe'?'right':'left'}};
+      state.scene={...room,office:scene,origin:{x:player.x,y:player.y,dir:kind==='shop'?'down':kind==='cafe'?'right':'left'}};
       Object.assign(player,room.entry);
     }
     updateHud();
@@ -258,7 +259,7 @@
     $('heading').textContent=title;
     $('message').textContent=message;
     $('detail').hidden=kind!=='inspect';
-    Cast.portrait($('speaker'),portrait===9?state.player.id:portrait,true);
+    Cast.portrait($('speaker'),portrait===9?state.player.id:portrait,true,portrait===9?Wardrobe.look(state.day.wardrobe):null);
     const contents=$('contents');
     contents.replaceChildren();
     function tag(parent,element,value) {
@@ -448,7 +449,8 @@
   function notebook() {
     const {role,visited,met,story}=state;
     const contacts=[...met].map(n=>people[n][0]).join(', ');
-    show('book',9,'Day 01 / Popstar Games','Notebook',objective()+'.',[],[
+    show('book',9,'Day 01 / Popstar Games','Map & notebook',objective()+'.',[],[
+      ['Street','West to east · Bus stop → Popstar Games → Coffee → Hem Club'],
       ['Name',state.name],
       ['Badge',role?role[0]:'Visitor'],['Team',role?floors[role[1]]+' / Floor '+role[1]:'Check in at reception'],
       ['Floors',visited.size+' / 8 visited'],['Met',contacts||'No introductions yet'],
@@ -461,10 +463,12 @@
         ...story.history.map((event,i)=>['Choice '+(i+1),event.log])
       ]:[['Evidence','No records yet']])
     ]);
+    District.map($('detail'),state);
+    $('message').textContent='You are here · '+$('location').textContent+'   /   '+objective()+'.';
   }
   function pause() {
     show('pause',9,'How to Test Your Junior?','Paused',
-      settings.layout+' or arrows to walk · '+settings.run+' to run · '+settings.interact+' to interact · B for bag · P for phone · N for mini map · C to sip · Tab for notes · H for help · M for sound · F for fullscreen.',
+      settings.layout+' or arrows to walk · '+settings.run+' to run · '+settings.interact+' to interact · B for bag · P for phone · N for mini map · C to sip · Tab for map and notes · H for help · M for sound · F for fullscreen.',
       [['Resume',close],['Start over',()=>show('reset',9,'Day 01','Start over?',
         'Starting a new day replaces this save.',[['Keep playing',close],['Restart day',welcome]])],
         ['Settings',options],['Main menu',mainMenu]]);
@@ -574,6 +578,7 @@
     }
     switch (target.type) {
       case 'cafe':
+      case 'shop':
       case 'restroom':
       case 'return': return changeRoom(target.type);
       case 'lunch': return lunch();
@@ -591,6 +596,7 @@
         state.player.seat=target===stand?null:target;
         vitals();
         return updatePrompt();
+      case 'style': return Wardrobe.open(state,show,close);
       case 'coffee': return state.scene.breakRoom==='cafe'?counter():coffee();
       case 'station': return show('talk',9,state.role[0],target.label,objective()+'.',[['Step away',close]]);
       case 'enter': return travel(0);
@@ -649,7 +655,7 @@
     $('game').classList.toggle('still',settings.reduced);
     $('prompt').querySelector('kbd').textContent=settings.interact;
     $('hint').querySelectorAll('kbd').forEach((key,i)=>key.textContent=settings.layout[i]||settings.interact);
-    $('world').setAttribute('aria-label',settings.layout+' or arrows to walk. '+settings.run+' to run. '+settings.interact+' or Enter to interact. Tab for notes. Escape to pause.');
+    $('world').setAttribute('aria-label',settings.layout+' or arrows to walk. '+settings.run+' to run. '+settings.interact+' or Enter to interact. Tab for map and notes. Escape to pause.');
   }
   $('sound').onclick=()=>{
     settings.sound=!settings.sound || !settings.volume;
@@ -698,7 +704,7 @@
     const saved=Session.load();
     const resume=()=>{
       Object.assign(state,saved);
-      Cast.portrait($('hero'),state.player.id);
+      Cast.portrait($('hero'),state.player.id,false,Wardrobe.look(state.day.wardrobe));
       $('hint').classList.add('gone');
       mode=null;
       close();
@@ -709,7 +715,7 @@
     const credits=()=>show('credits',9,'Popstar Games','Credits',
       'How to Test Your Junior?\nCreated by the SENG 440 project team.\n\nBuilt with JavaScript, HTML Canvas and original studio pixel art.',[['Back',mainMenu]]);
     show('menu',9,'Popstar Games','How to Test Your Junior?',
-      saved?saved.name+' · '+(saved.scene.breakRoom==='cafe'?'Café':saved.scene.breakRoom?'WC':floors[saved.scene.floor]||'Studio Street')+' · '+(saved.role?.[0]||'Visitor'):
+      saved?saved.name+' · '+(saved.scene.breakRoom==='shop'?'Hem Club':saved.scene.breakRoom==='cafe'?'Café':saved.scene.breakRoom?'WC':floors[saved.scene.floor]||'Studio Street')+' · '+(saved.role?.[0]||'Visitor'):
       'Your first day at Popstar Games starts here.',[
         ...(saved?[['Continue',resume,'▶']]:[]),['New game',newDay,'+'],['Settings',()=>options(),'≡'],['Credits',credits,'★']
       ]);
@@ -853,12 +859,12 @@
     View.render(state,0);
     show('welcome',9,'Popstar Games / New hire','Your first day',
       'Grand Test Auto launches soon. Meet Mina at reception to choose your job, then introduce yourself to your team.');
-    $('help').textContent=settings.layout+'  Walk · '+settings.run+'  Run · '+settings.interact+'  Interact · Tab  Notebook';
+    $('help').textContent=settings.layout+'  Walk · '+settings.run+'  Run · '+settings.interact+'  Interact · Tab  Map & notes';
     $('first-name').focus();
   }
   profile.onchange=()=>{
     state.player.id=Number(profile.elements.look.value);
-    Cast.portrait($('hero'),state.player.id);
+    Cast.portrait($('hero'),state.player.id,false,Wardrobe.look(state.day.wardrobe));
     View.render(state,0);
   };
   profile.onsubmit=e=>{

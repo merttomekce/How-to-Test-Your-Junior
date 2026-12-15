@@ -64,6 +64,12 @@ const Studio = (() => {
   const cabin = [477,90,82,105];
   // Each side room has its own map, but keeps the office floor and visit count.
   function breakRoom(floor,kind) {
+    if (floor===street && kind==='shop') return {
+      floor, breakRoom:kind, actors:[], entry:{x:280,y:255,dir:'up',stride:0},
+      solids:[[56,110,90,95],[414,110,90,95],[211,110,138,44]],
+      targets:[{type:'style',label:'Browse the collection',x:280,y:157,range:63},
+        {type:'return',label:'Exit to Studio Street',x:280,y:300,range:35}]
+    };
     const cafe=kind==='cafe';
     if (!rooms[floor] || (cafe ? floor!==0 : kind!=='restroom')) throw Error('No such room on this floor');
     const targets=cafe ? [
@@ -99,8 +105,9 @@ const Studio = (() => {
     const room=rooms[floor];
     if (!room) {
       const actor={x:455,y:212,id:8};
-      return {floor,actors:[actor],solids:[[449,208,12,8]],
+      return {floor,width:920,actors:[actor],solids:[[449,208,12,8]],
         targets:[door,{...actor,type:'person',range:27,label:'Talk to Remy'},
+          {x:740,y:189,type:'shop',range:39,label:'Enter Hem Club'},
           {x:464,y:189,type:'coffee',range:22,label:'Get coffee'},
           ...[68,165,388,496].map(x=>({x,y:189,sx:x,sy:186,type:'seat',range:22,label:'Sit on the bench'}))]};
     }
@@ -144,8 +151,9 @@ const Studio = (() => {
   }
 
   function clear(scene, x, y, marginX = 5, marginY = 3) {
-    if (x < 12 || x > 548) return false;
-    if (scene.floor === street) return y >= (Math.abs(x-280) <= 27 ? 177 : 189) && y <= 253;
+    if (scene.breakRoom==='shop' && (x<62 || x>498 || y<124 || y>296)) return false;
+    if (x < 12 || x > (scene.width||560)-12) return false;
+    if (!scene.breakRoom && scene.floor === street) return y >= (Math.abs(x-280) <= 27 ? 177 : 189) && y <= 253;
     if (y < 109 || y > 306) return false;
     return !scene.solids.some(([a,b,w,h]) =>
       x+marginX > a && x-marginX < a+w && y+marginY > b && y-marginY < b+h);
@@ -196,7 +204,7 @@ const Studio = (() => {
     }
     p.running=speed>1 && traveled>0;
     p.stride = traveled ? (p.stride+traveled)%24 : 0;
-    if (scene.floor === street && Math.abs(p.x-280)<=27 && p.y<=180) return 0;
+    if (!scene.breakRoom && scene.floor === street && Math.abs(p.x-280)<=27 && p.y<=180) return 0;
     if (!scene.breakRoom && scene.floor === 0 && Math.abs(p.x-280)<=54 && p.y>=304) return street;
     return null;
   }

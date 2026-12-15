@@ -57,7 +57,7 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | **N** | Show or hide the mini map. | — |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
 | **1 / 2 / 3** | — | Select a numbered mission response directly. |
-| **Tab** | Open the badge, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
+| **Tab** | Open the district map, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
 | **H / ?** | Read the current department guide on floors 1–6. | Close the guide. Dialogue stays independent. |
 | **Esc** | Pause the game. | Go back or leave without confirming a choice. |
 
@@ -406,6 +406,8 @@ node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3 -
 Clone the repository or extract the ZIP. Keep the contents of `material/` together and open [`material/index.html`](material/index.html) directly in a desktop browser. No server or installation is required.
 
 Walk right from the bus stop and up to the glass doors. Approach Mina at the reception desk and press **E** to choose a badge. Walk to the elevator on the right and select your home floor. Introduce yourself to your colleague, then explore freely. Each department has its own layout, from the city model in Design to the server racks in Build & Release. The Project Manager's office on 7 has a private desk and a meeting area. The notebook tracks your badge, visits and introductions.
+
+**Hem Club** — Walk east past the coffee machine to the striped shop. Press **E** at the door, then walk up to the counter and press **E** to browse. Select a tile to preview, then choose **Buy & wear** or **Wear**. Use **Done** and walk south to the exit. Preview each piece from three angles. Hair color and skin tone are free. Mix tops (2–5 cr), bottoms (2–3 cr), shoes (1–3 cr), bags, hats, neckwear and accessories (1–2 cr). Haircuts cost 2 cr. Return to the shop to wear purchases again for free. Continue keeps your wardrobe for the day.
 
 **Saving and resuming** — One day is saved locally in the current browser. Reopen the same file in the same browser profile and select **Continue**. The map position, badge, notebook, side jobs and pending case are restored. Press the interaction key at the marked target to reopen a conversation. Starting a new day replaces the previous save when you submit the character form. Moving the game folder, clearing browser data or changing case content can make a save unavailable. If the browser blocks storage, progress lasts only until you reload.
 

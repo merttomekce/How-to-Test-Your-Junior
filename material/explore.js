@@ -73,11 +73,11 @@ const Explore=(()=>{
       const entries=[...state.met].map(id=>[people[id][0],people[id][1]+' · '+Daily.rank(state.day,id)]);
       screen('app','Contacts',entries.length?'Your studio directory':'Introduce yourself to add a contact.',[],entries,phone);
     }
-    function atlas() {
+    function atlas(parent=phone) {
       const data=state.explore;
       screen('atlas',$('location').textContent,'Red square · You     Mint dots · Staff     L · Lift     D · Desk\n★ · Landmark     A · Arcade     S · Station     + · Device\nC · Café     W · Restroom     Arrows · Doors',[
         [data.mini?'Hide mini map':'Pin mini map',()=>{data.mini=!data.mini;back=null;close()}]
-      ],[],phone);
+      ],[],parent);
       const canvas=$('detail');
       canvas.width=560;canvas.height=228;canvas.hidden=false;
       map(canvas,state);
@@ -147,7 +147,8 @@ const Explore=(()=>{
     function collect(t) {
       const {scene,explore}=state;
       if (!explore.found.includes(scene.floor)) explore.found.push(scene.floor);
-      scene.targets.splice(scene.targets.indexOf(t),1);
+      const idx=scene.targets.indexOf(t);
+      if (idx>=0) scene.targets.splice(idx,1);
       chime(660,880,1100);
       refresh();
       screen('app',finds[scene.floor][2],'Added to your collection · '+explore.found.length+' / 8',[['Keep exploring',close]]);

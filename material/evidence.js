@@ -493,7 +493,13 @@ const EvidenceDesk = (() => {
     return (review,files)=>{
       const snapshot = JSON.stringify(review);
       if (previousPacket && previousPacket!==snapshot) {
-        for (const item of Object.values(draft.ratings)) item.grade = '';
+        for (const item of Object.values(draft.ratings)) {
+          item.grade = '';
+          const cited = files.find(f=>f.id===item.evidence);
+          if (item.evidence && (!cited || K6.outsideScope(cited, review.scope))) item.evidence = '';
+        }
+        draft.level = '';
+        draft.firstLevel = undefined;
         field('level').value = '';
       }
       previousPacket = snapshot;

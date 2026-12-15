@@ -4,7 +4,7 @@ const Office = [
   {
     tools:'We use a badge printer and a staff list. Your badge opens the elevator.',
     helper:18, contact:21, ask:'What is on the café menu today?',
-    answer:'Today we have salad and cheese sandwiches. Lunch is free!'
+    answer:'Today we have salad (6 cr) and cheese sandwiches (7 cr). Filter coffee is free!'
   },
   {
     tools:'We use Blender to make the city and Unreal Engine to put roads and cars in it.',

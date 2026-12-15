@@ -246,7 +246,7 @@
     Soundscape.stop();
     Session.save(state);
     $('passage').hidden=true;
-    if (!panel.open) opener=document.activeElement.closest('.tools button') || $('world');
+    if (!panel.open) opener=document.activeElement?.closest?.('.tools button') || $('world');
     mode=kind;
     panel.dataset.mode=kind;
     panel.classList.toggle('reply',portrait===9 && ['talk','mission'].includes(kind));
@@ -303,7 +303,7 @@
     if (job) return jobGoal(job)+'. Follow the gold sign.';
     if (!state.role) return 'Look for Mina under the studio sign in the lobby. She’ll get you a badge.';
     if (node) {
-      const hint=state.story.unit.hint?.(node);
+      const hint=state.story.unit.hint?.(node,settings.interact);
       return 'Floor '+node.floor+' · '+node.goal+'. '+(hint||'Your notebook has your most recent decisions.');
     }
     const floor=state.role[1];
@@ -360,15 +360,15 @@
       updateHud();
       return say(id,info.answer+' Please tell '+people[job.owner][0]+'.');
     }
-    const k1Active=state.story?.unit.floor===1 && !state.story.node.ending;
-    if (!job && id===floor && info.task && !state.briefed.has(id) && !k1Active) return department(id,()=>smallJob(id));
+    const storyActive=Boolean(state.story && !state.story.node.ending);
+    if (!job && id===floor && info.task && !state.briefed.has(id) && !storyActive) return department(id,()=>smallJob(id));
     const [name,,line]=people[id];
     const hello=id===18?'I’m Tess. I help new people find their way.':
       id===19?'I’m Arda. I record sounds for the game.':
       id===state.role?.[1]?'I’m '+name+'. Welcome to '+floors[id]+'! You’re our new '+state.role[0]+', right?':
       'Good to see you! Have a minute?';
     const coffee=state.player.coffee?'You found the good coffee!':'Looking for a break?';
-    const canAsk=state.role && !job && !state.jobs.has(id) && (id===info.helper || id===floor && info.task && !k1Active);
+    const canAsk=state.role && !job && !state.jobs.has(id) && (id===info.helper || id===floor && info.task && !storyActive);
     const greeting=state.day.friends[id]?.gift?'Thanks again for the cookie, '+state.name+'! ': 'Hi, '+state.name+'! ';
     talk(id,greeting+hello,[
       ['How’s your day going?',()=>{
@@ -562,7 +562,7 @@
     if (!target || panel.open) return;
     chime(523);
     const node=state.story?.node;
-    if (node?.ending && currentJob()?.back && target.id===currentJob().owner) return smallJob(target.id);
+    if (currentJob()?.back && target.id===currentJob().owner) return smallJob(target.id);
     if (node && node.floor===state.scene.floor && node.at===target.id) {
       const chair=chairOf(target);
       if (chair) {
@@ -637,7 +637,7 @@
   $('book').onclick=notebook;
   $('bag').onclick=bag;
   $('phone').onclick=extras.phone;
-  $('mini').onclick=extras.atlas;
+  $('mini').onclick=()=>extras.atlas(null);
   $('learn').onclick=guide;
   function syncSettings() {
     Soundscape.stop();
@@ -672,6 +672,7 @@
       if (key==='volume') settings.sound=true;
       syncSettings();
       Session.saveSettings();
+      if (settings.sound && settings.volume>0 && (!audio || key==='volume')) chime(640);
       options(rows.findIndex(row=>row[0]===label));
     },null,format(settings[key])];
     const rows=[
@@ -706,14 +707,15 @@
     const credits=()=>show('credits',9,'Popstar Games','Credits',
       'How to Test Your Junior?\nCreated by the SENG 440 project team.\n\nBuilt with JavaScript, HTML Canvas and original studio pixel art.',[['Back',mainMenu]]);
     show('menu',9,'Popstar Games','How to Test Your Junior?',
-      saved?saved.name+' · '+(saved.scene.breakRoom||floors[saved.scene.floor]||'Studio Street')+' · '+(saved.role?.[0]||'Visitor'):
+      saved?saved.name+' · '+(saved.scene.breakRoom==='cafe'?'Café':saved.scene.breakRoom?'WC':floors[saved.scene.floor]||'Studio Street')+' · '+(saved.role?.[0]||'Visitor'):
       'Your first day at Popstar Games starts here.',[
         ...(saved?[['Continue',resume,'▶']]:[]),['New game',newDay,'+'],['Settings',()=>options(),'≡'],['Credits',credits,'★']
       ]);
     $('help').textContent=Session.available?'↑ / ↓  Select   ·   Enter  Start   ·   F  Fullscreen':'Storage unavailable · progress lasts until you reload';
   }
   function keyName(e) {
-    const index=settings.layout.indexOf(e.key.toUpperCase());
+    const letter=/^Key([A-Z])$/.exec(e.code)?.[1] || e.key.toUpperCase();
+    const index=settings.layout.indexOf(letter);
     if (index>=0) return ['ArrowUp','ArrowLeft','ArrowDown','ArrowRight'][index];
     if (e.key===(settings.run==='Space'?' ':settings.run)) return 'Run';
     return e.key;
@@ -734,9 +736,12 @@
       return;
     }
     const key=keyName(e);
-    if (mode==='arcade' && (e.key===' ' || key==='ArrowLeft' || key==='ArrowRight')) {
-      e.preventDefault();
-      if (!e.repeat) arcade.key(e.key===' '?' ':key);
+    if (mode==='arcade') {
+      if (e.key==='Escape') { e.preventDefault(); close(); }
+      else if (e.key===' ' || key==='ArrowLeft' || key==='ArrowRight') {
+        e.preventDefault();
+        if (!e.repeat) arcade.key(e.key===' '?' ':key);
+      }
       return;
     }
     const confirm=key==='Enter'||key.toUpperCase()===settings.interact;
@@ -768,13 +773,13 @@
       e.preventDefault();
       if (e.repeat) return;
       if (key==='Escape'||key==='Tab') return close();
-      if (confirm) return document.activeElement.click();
+      if (confirm) return (document.activeElement?.closest?.('#panel button') || $('contents').querySelector('button:enabled') || $('close'))?.click();
       const choices=[...$('contents').querySelectorAll('button:enabled')];
       if (choices.length) {
         const step=key==='ArrowDown'||key==='ArrowRight'?1:-1;
         const next=(choices.indexOf(document.activeElement)+step+choices.length)%choices.length;
         choices[next].focus();
-      } else panel.scrollBy(0,key==='ArrowDown'?48:-48);
+      } else panel.scrollBy(0,key==='ArrowDown'||key==='ArrowRight'?48:-48);
       return;
     }
     if (key.toLowerCase()==='m' && !e.repeat) return $('sound').click();

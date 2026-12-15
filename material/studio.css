@@ -143,7 +143,7 @@ footer kbd:not(:first-child){margin-left:.6em}
   #contents button{padding:.36em .55em}
   .tools button{width:5.5cqw}
 }
-@media (pointer:coarse){#hint,#book kbd{display:none}.tools button{width:6.3cqw}#prompt{font-size:2cqw}}
+@media (pointer:coarse){#hint,#book kbd,#bag kbd{display:none}.tools button{width:6.3cqw}#prompt{font-size:2cqw}}
 @media (prefers-reduced-motion:reduce){#hint{transition:none}}
 
 /* A brass-edged radio card, anchored to the lower edge of the game. */
@@ -183,7 +183,8 @@ footer kbd:not(:first-child){margin-left:.6em}
 .quest{max-width:36cqw}
 .quest svg{flex-shrink:0}
 #game:has(#panel[open]:is([data-mode=talk],[data-mode=mission],[data-mode=ending])) :is(.quest,#learn){visibility:hidden}
-#game.station-left .quest{top:10cqw;bottom:auto}
+#game.station-left .quest{top:12.6cqw;bottom:auto}
+#game.station-left.low.left .quest{top:10cqw;bottom:auto}
 @media (max-height:560px){
   #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]){font-size:14px;width:96vw}
   #learn{top:9.5cqw}

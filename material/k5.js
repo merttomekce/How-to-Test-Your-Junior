@@ -231,11 +231,11 @@
       ['Field notes','Peer review · What rule did you compare the change with? Who owns the finding?  Non-functional · Was the target written before the run?']
     ];
   }
-  function hint(node) {
+  function hint(node,key='E') {
     if (node.at===5) return 'Kai stands in the middle of the floor, below the big painting.';
     if (node.at===14) return 'Iris stands just right of the coding desk in the upper left.';
-    if (node.at==='review') return 'The coding desk with three monitors is in the upper left. Walk up to the chair and press E to sit down.';
-    if (node.at==='rig') return 'The desk with the green graph is in the lower right. Walk up to the chair and press E to sit down.';
+    if (node.at==='review') return 'The coding desk with three monitors is in the upper left. Walk up to the chair and press '+key+' to sit down.';
+    if (node.at==='rig') return 'The desk with the green graph is in the lower right. Walk up to the chair and press '+key+' to sit down.';
     if (node.at===3) return 'Owen stands by the big screen in the middle of floor 3.';
     return 'Sam sits at the desk in the middle of floor 7. Bring your notebook, even if a check is still open.';
   }

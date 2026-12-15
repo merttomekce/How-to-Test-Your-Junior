@@ -457,9 +457,11 @@ const Cast = (() => {
   staff.src='art/staff.png';
   const cook=new Image();
   cook.src='art/rosie.png';
-  const ready=Promise.all([atlas.decode(),newTeam.decode(),staff.decode(),cook.decode()]);
+  const ready=Promise.all([Portrait.ready,atlas.decode(),newTeam.decode(),staff.decode(),cook.decode()]);
   function portrait(canvas,id,large=false,look) {
-    if (!look && large && atlas.naturalWidth) {
+    const custom=look && (look.cut||look.hair||look.skin||look.coat||look.hat||look.extra||look.neck);
+    if (custom && (id===16 || id===17)) return Portrait.draw(canvas,id,look);
+    if ((large || id===16 || id===17) && atlas.naturalWidth) {
       const [sheet,cols,rows,slot]=id===44?[cook,1,1,0]:id>=20?[staff,6,4,id-20]:id>=16?[newTeam,2,2,id-16]:[atlas,4,4,id];
       const w=sheet.naturalWidth/cols, h=sheet.naturalHeight/rows;
       canvas.width=canvas.height=300;

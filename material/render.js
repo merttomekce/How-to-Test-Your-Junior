@@ -6,7 +6,10 @@ const View = (() => {
     img.src = 'art/pixel/'+name+'.png';
     return img;
   });
-  const ready = Promise.all([...backgrounds.map(img=>img.decode()),Cast.ready,document.fonts.load('20px Popstar')]);
+  const shop=new Image(), decor=new Image();
+  shop.src='art/pixel/hem-club.png';
+  decor.src='art/desk-items.png';
+  const ready = Promise.all([shop.decode(),decor.decode(),...backgrounds.map(img=>img.decode()),Cast.ready,document.fonts.load('20px Popstar')]);
   // Keep scenery at canvas resolution while sprites stay on the world pixel grid.
   const scale=3;
   const mapCanvas = document.createElement('canvas');
@@ -253,56 +256,50 @@ const View = (() => {
     ctx.fillText(line,x+7,y+11);
     ctx.restore();
   }
-  function ornament(c,x,y,item) {
-    const palette={'#':ink,g:'#267563',G:'#7fcf76',o:'#c36a48',O:'#ffb371',w:'#fff3c5',
-      y:'#ffca5e',b:'#346488',B:'#68d3d0',r:'#e86661'};
-    const icons={
-      plant:['..##.....','.#GG#..#.','..#g#.#G#','.#.#g#G#.','#GG#g#...','..#gg###.','.#######.','.#OOOOO#.','..#Ooo#..','..#####..'],
-      lamp:['..#####..','..#yyy#..','.#yyyyy#.','.#wwwww#.','.#######.','....#....','....#....','....#....','..#BBB#..','.#######.'],
-      books:['..#####..','..#rww#..','..#####..','.#######.','.#wwwBy#.','.#######.','########.','#gGwwww#.','########.'],
-      frame:['#########','#wwwwwww#','#wBBByBw#','#wBgGGBw#','#wgggggw#','#wwwwwww#','#########','....#....','..#####..']
-    };
-    const rows=icons[item];
-    if (!rows) return;
-    c.fillStyle='#41253a55';
-    c.fillRect(x-5,y-1,11,2);
-    rows.forEach((row,j)=>[...row].forEach((pixel,i)=>{
-      if (palette[pixel]) {
-        c.fillStyle=palette[pixel];
-        c.fillRect(x-4+i,y-rows.length+j,1,1);
+  // Contact points on the painted desktops, independent of the chair anchors.
+  const surfaces=[
+    null, [[108,104],[128,105],[151,104]], [[224,126],[241,131],[258,131]],
+    [[252,100],[310,101],[350,100]], [[187,110],[214,113],[231,111]],
+    [[247,122],[296,121],[330,123]], [[101,105],[111,106],[121,105]]
+  ];
+  const objects={
+    plant:[24,84,514,526,16], lamp:[587,122,480,486,15],
+    books:[1098,172,504,422,14], frame:[1668,177,478,426,14]
+  };
+  function decorate(c,state,selected,preview=false) {
+    c.save();
+    c.imageSmoothingEnabled=true;
+    c.imageSmoothingQuality='high';
+    surfaces[state.scene.floor].forEach(([x,y],i)=>{
+      const obj=objects[state.day.desk[i]];
+      const space=state.scene.floor===6?9:14;
+      if (preview && i===selected) {
+        c.fillStyle=gold;
+        c.fillRect(x-space/2,y+1,space,1);
       }
-    }));
-  }
-  function deskPreview(canvas,day,selected) {
-    canvas.width=156; canvas.height=56;
-    const c=canvas.getContext('2d');
-    const block=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
-    block(0,0,156,56,'#685676');
-    for (let i=0;i<156;i+=13) block(i,0,1,28,'#534363');
-    block(0,25,156,31,'#935242');
-    for (let i=0;i<3;i++) {
-      block(0,26+i*8,156,7,'#e8a562');
-      block(0,26+i*8,156,1,'#ffcf89');
-      block(6+i*48,48,44,7,ink);
-      block(7+i*48,49,42,5,'#be714e');
-      block(22+i*48,49,12,2,'#ffcf89');
-    }
-    block(55,3,46,23,ink); block(57,5,42,19,'#207e91');
-    block(59,7,38,3,'#4bc1bc'); block(60,13,20,2,'#95f2d8'); block(60,17,11,2,'#ffe5a3');
-    block(75,26,6,3,ink); block(69,29,18,2,ink);
-    for (const x of [12,124]) {
-      block(x,6,16,12,ink); block(x+1,7,14,10,'#ffcf66');
-      block(x+3,10,9,1,'#b86b4a'); block(x+3,13,6,1,'#b86b4a');
-    }
-    day.desk.forEach((item,i)=>{
-      const x=28+i*50;
-      block(x-16,43,32,2,selected===i?gold:'#b97049');
-      c.save();
-      c.translate(x,41);
-      c.scale(2,2);
-      ornament(c,0,0,item);
-      c.restore();
+      if (!obj) return;
+      const [sx,sy,w,h,nominal]=obj;
+      const size=nominal*space/16;
+      c.fillStyle='#34192988';
+      c.beginPath();
+      c.ellipse(x+1,y-.4,size*.43,1.6,0,0,Math.PI*2);
+      c.fill();
+      const height=size*h/w;
+      c.drawImage(decor,sx,sy,w,h,x-size/2,y-height,size,height);
     });
+    c.restore();
+  }
+  function deskPreview(canvas,state,selected) {
+    const points=surfaces[state.scene.floor];
+    const width=Math.max(54,points[2][0]-points[0][0]+36);
+    const x=(points[0][0]+points[2][0]-width)/2, y=points[1][1]-width*.31;
+    canvas.width=width*6;
+    canvas.height=Math.round(width*2.5);
+    const c=canvas.getContext('2d');
+    c.scale(6,6);
+    c.translate(-x,-y);
+    c.drawImage(backgrounds[state.scene.floor+1],0,0,560,315);
+    decorate(c,state,selected,true);
   }
   function fixture(t,state,time) {
     const {x,y,device}=t;
@@ -399,7 +396,7 @@ const View = (() => {
     if (cachedFloor!==index) {
       if (mapCanvas.width!==width*scale) mapCanvas.width=width*scale;
       paint.imageSmoothingQuality='high';
-      if (scene.breakRoom==='shop') District.interior(paint,scale);
+      if (scene.breakRoom==='shop') paint.drawImage(shop,0,0,mapCanvas.width,mapCanvas.height);
       else if (scene.breakRoom) {
         const sheet=backgrounds.at(-1), half=sheet.naturalHeight/2;
         const top=scene.breakRoom==='cafe'?0:half;
@@ -409,7 +406,16 @@ const View = (() => {
     }
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(mapCanvas,0,0,width,315);
-    if (scene.breakRoom==='shop') indicator(280,107,time);
+    if (scene.breakRoom==='shop') {
+      indicator(280,107,time);
+      ctx.save();
+      ctx.textAlign='center';
+      ctx.font='8px Popstar';
+      rect(258,271,44,13,ink);
+      ctx.fillStyle='#ffdf90';
+      ctx.fillText('EXIT ↓',280,281);
+      ctx.restore();
+    }
     else if (scene.breakRoom) hallSign('OFFICE',scene.breakRoom==='cafe',x);
     else {
       ambience(floor,time);
@@ -422,10 +428,10 @@ const View = (() => {
     }
     const desk=Daily.seat(state);
     if (desk) {
-      const y=desk.sy-30;
-      state.day.desk.forEach((item,i)=>ornament(ctx,desk.sx+(i-1)*14,y,item));
-      rect(desk.sx-7,y+2,15,5,ink);
-      rect(desk.sx-6,y+3,13,3,'#69e4d3');
+      decorate(ctx,state);
+      const [x,y]=surfaces[floor][1];
+      rect(x-6,y+1,12,3,ink);
+      rect(x-5,y+1,10,2,'#69e4d3');
     }
     const seated=scene.room?.seated;
     if (seated) {
@@ -470,5 +476,5 @@ const View = (() => {
       else indicator(scene.actors[0].x,scene.actors[0].y-44,time);
     }
   }
-  return {ready,render,detail,deskPreview};
+  return {ready,render,detail,deskPreview,mapCanvas};
 })();

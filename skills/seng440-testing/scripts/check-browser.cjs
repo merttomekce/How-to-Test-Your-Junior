@@ -94,6 +94,11 @@ async function tour(page) {
     await walk('w',890);
     await press('e');
     await pick('Sunset Bypass');
+    assert.equal(await page.locator('#speaker').evaluate(c=>c.width),300);
+    await page.locator('#zoom-look').click();
+    assert.equal(await page.locator('#zoom-look').getAttribute('aria-expanded'),'true');
+    await press('Escape');
+    assert.equal(await page.locator('#zoom-look').getAttribute('aria-expanded'),'false');
     assert.match(await value('#caption'),/24 CR/i);
     await pick('Buy & wear');
     const outfit=[
@@ -109,6 +114,17 @@ async function tour(page) {
       await page.locator('#contents button').nth(-2).click();
     }
     assert.equal(total,96);
+    assert.equal(await page.locator('#hero').evaluate(c=>c.width),300);
+    const variants=await page.evaluate(()=>{
+      const canvas=document.createElement('canvas');
+      const portraits=new Set();
+      for (const id of [16,17]) for (const cut of ['bun','bob','tail','wave']) {
+        Cast.portrait(canvas,id,true,Wardrobe.look({worn:{cut,hair:'ice',skin:'tan',coat:'suit'}}));
+        portraits.add(canvas.toDataURL());
+      }
+      return portraits.size;
+    });
+    assert.equal(variants,8);
     const frames=await page.evaluate(()=>{
       const look=Wardrobe.look(Session.load().day.wardrobe);
       const images=new Set();

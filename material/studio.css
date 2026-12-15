@@ -262,3 +262,15 @@ footer kbd:not(:first-child){margin-left:.6em}
   #panel[data-mode=style] #contents button{padding:2px;margin:2px;font-size:.8em}
   #panel[data-mode=style] .piece canvas{height:26px}
 }
+#hero,#panel[data-mode=desk] #detail{image-rendering:auto}
+@media(min-width:681px) and (min-height:521px){
+  #panel[data-mode=style] header .portrait{width:clamp(90px,16vh,148px)}
+  #panel[data-mode=style] header{padding-right:49%}
+  #panel[data-mode=style] #detail{position:absolute;right:7%;top:4%;width:39%}
+}
+
+#panel[data-mode=style] header .portrait{position:relative}
+#zoom-look{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:zoom-in;text-align:right;display:flex;align-items:end;justify-content:end;font:bold 22px monospace;color:white;text-shadow:0 1px 3px #24152f}
+#zoom-look:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
+#panel[data-mode=style].zoomed header .portrait{position:fixed;inset:0;margin:auto;width:min(76vw,76dvh,400px);height:min(76vw,76dvh,400px);z-index:5;box-shadow:0 0 0 200vmax #17152ad9}
+.zoomed #zoom-look{cursor:zoom-out}

@@ -1,7 +1,10 @@
 #phone kbd{position:absolute;bottom:-.88cqw;font-size:1cqw}
 #mini,#award{position:absolute;z-index:2}
-#mini{bottom:2cqw;right:2cqw;padding:.2cqw;width:19cqw}
-#mini canvas{width:100%;height:auto}
+#mini{bottom:2cqw;right:2cqw;padding:.2cqw;width:21cqw}
+#mini canvas{width:100%;height:auto;image-rendering:auto;border-radius:.3cqw}
+#mini span{display:block;padding:.4cqw;color:#ffe2a1;text-align:center;font:1cqw var(--pixel)}
+#mini:hover{border-color:#ffcf69}
+#mini:focus-visible{outline:3px solid #74efda}
 #game.low:not(.left) #mini{bottom:auto;top:16cqw}
 #award{bottom:14cqw;right:2cqw;pointer-events:none;padding:.65em 1em;color:var(--gold)}
 #game:has(dialog[open]) :is(#mini,#award){visibility:hidden}

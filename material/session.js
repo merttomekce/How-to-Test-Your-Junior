@@ -52,7 +52,10 @@ const Session=(()=>{
       const scene=room?{...Studio.breakRoom(floor,room),office,origin,washNeeded}:office;
       // An older save may be standing exactly where the new cabinet was added.
       const device=scene.targets.find(t=>t.type==='device');
-      const py=!record.explore && device && Math.abs(device.x-x)<17 && Math.abs(device.y-y)<6?273:y;
+      let py=y;
+      if (!record.explore && device && Math.abs(device.x-x)<17 && Math.abs(device.y-y)<6) py=273;
+      // Keep pre-redesign saves clear of the wider counter.
+      if (room==='shop' && !Studio.clear(scene,x,y)) py=206;
       if (!Studio.clear(scene,x,py)) return null;
       const player={id,x,y:py,dir,coffee:coffee===true?'filter':['filter','latte','espresso'].includes(coffee)?coffee:false,stride:0};
       if (scene.targets[seat]?.type==='seat') player.seat=scene.targets[seat];

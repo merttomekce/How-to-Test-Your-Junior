@@ -42,6 +42,7 @@ module.exports=async function explore({page,press,value}) {
   await pick('Pin mini map');
   await wait(100);
   assert(await page.locator('#mini').isVisible());
+  assert.equal(await value('#mini span'),'Player Support');
   await press('n');
   assert(await page.locator('#mini').isHidden());
   await press('e');

@@ -124,7 +124,7 @@ const Wardrobe=(()=>{
       result[slot]=item[3];
       ids.push(item[0]);
     }
-    return Object.values(result).some(Boolean)?{...result,shortSleeves:['tee','polo','jersey'].includes(worn.coat),patch:patches[worn.coat],key:ids.join('-')}:null;
+    return Object.values(result).some(Boolean)?{...result,top:worn.coat,shortSleeves:['tee','polo','jersey'].includes(worn.coat),patch:patches[worn.coat],key:ids.join('-')}:null;
   }
   function open(state,show,close) {
     const {day,player}=state, {owned,worn}=day.wardrobe;
@@ -183,6 +183,7 @@ const Wardrobe=(()=>{
       });
       selected.focus({preventScroll:true});
       const preview=look({worn:{...worn,[slot]:id}});
+      Cast.portrait(document.getElementById('speaker'),player.id,true,preview);
       const canvas=document.getElementById('detail');
       canvas.hidden=false;
       canvas.width=144;

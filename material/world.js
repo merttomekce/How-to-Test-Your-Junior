@@ -66,8 +66,8 @@ const Studio = (() => {
   function breakRoom(floor,kind) {
     if (floor===street && kind==='shop') return {
       floor, breakRoom:kind, actors:[], entry:{x:280,y:255,dir:'up',stride:0},
-      solids:[[56,110,90,95],[414,110,90,95],[211,110,138,44]],
-      targets:[{type:'style',label:'Browse the collection',x:280,y:157,range:63},
+      solids:[[40,110,106,84],[414,110,106,84],[197,110,166,50]],
+      targets:[{type:'style',label:'Browse the collection',x:280,y:164,range:63},
         {type:'return',label:'Exit to Studio Street',x:280,y:300,range:35}]
     };
     const cafe=kind==='cafe';

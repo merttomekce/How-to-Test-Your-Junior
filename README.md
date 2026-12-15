@@ -54,7 +54,7 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 | **C** | Sip a coffee you picked up. | — |
 | **B** | Open your bag, contacts and wallet. | Close the bag. |
 | **P** | Open Pocket Star, your studio phone. | Close the phone home screen. |
-| **N** | Show or hide the mini map. | — |
+| **N** | Show or hide the illustrated mini map. The red arrow shows your position and facing direction. | — |
 | **Arrow keys / Enter** | Alternative movement and interaction controls. | Navigate and confirm. |
 | **1 / 2 / 3** | — | Select a numbered mission response directly. |
 | **Tab** | Open the district map, current objective and evidence notebook. | Close the notebook. Keep normal focus navigation inside other panels. |
@@ -407,7 +407,7 @@ Clone the repository or extract the ZIP. Keep the contents of `material/` togeth
 
 Walk right from the bus stop and up to the glass doors. Approach Mina at the reception desk and press **E** to choose a badge. Walk to the elevator on the right and select your home floor. Introduce yourself to your colleague, then explore freely. Each department has its own layout, from the city model in Design to the server racks in Build & Release. The Project Manager's office on 7 has a private desk and a meeting area. The notebook tracks your badge, visits and introductions.
 
-**Hem Club** — Walk east past the coffee machine to the striped shop. Press **E** at the door, then walk up to the counter and press **E** to browse. Select a tile to preview, then choose **Buy & wear** or **Wear**. Use **Done** and walk south to the exit. Preview each piece from three angles. Hair color and skin tone are free. Mix tops (2–5 cr), bottoms (2–3 cr), shoes (1–3 cr), bags, hats, neckwear and accessories (1–2 cr). Haircuts cost 2 cr. Return to the shop to wear purchases again for free. Continue keeps your wardrobe for the day.
+**Hem Club** — Walk east past the coffee machine to the striped shop. Press **E** at the door, then walk up to the counter and press **E** to browse. Select a tile to preview. Click the portrait to enlarge it and press **Esc** to return to the rack. To apply a change, choose **Buy & wear** or **Wear**. Use **Done** and walk south to the exit. Preview each piece from three angles. Hair color and skin tone are free. Mix tops (2–5 cr), bottoms (2–3 cr), shoes (1–3 cr), bags, hats, neckwear and accessories (1–2 cr). Haircuts cost 2 cr. Return to the shop to wear purchases again for free. Continue keeps your wardrobe for the day.
 
 **Saving and resuming** — One day is saved locally in the current browser. Reopen the same file in the same browser profile and select **Continue**. The map position, badge, notebook, side jobs and pending case are restored. Press the interaction key at the marked target to reopen a conversation. Starting a new day replaces the previous save when you submit the character form. Moving the game folder, clearing browser data or changing case content can make a save unavailable. If the browser blocks storage, progress lasts only until you reload.
 

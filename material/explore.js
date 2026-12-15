@@ -22,33 +22,55 @@ const Explore=(()=>{
       track:[0,1,2,3,4,5,6,7].includes(saved.track)?saved.track:null};
   }
   function map(canvas,state) {
-    const {scene,player}=state;
-    const c=canvas.getContext('2d');
-    const block=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
-    const scale=canvas.height/228;
-    c.setTransform(canvas.width/(scene.width||560),0,0,scale,0,-88*scale);
-    block(0,0,scene.width||560,316,'#27243f');
-    const street=!!scene.width;
-    block(8,street?184:104,(scene.width||560)-16,street?72:202,'#50496c');
-    for (const [x,y,w,h] of scene.solids) block(x,y,w,h,'#362e50');
+    const {scene,player}=state, c=canvas.getContext('2d');
+    const width=canvas.width, height=canvas.height, street=!!scene.width;
+    const mini=canvas.parentElement.id==='mini';
+    const worldWidth=scene.width||560, top=street?38:74;
+    const sx=width/worldWidth, sy=height/(315-top);
+    const px=x=>Math.max(15,Math.min(width-15,x*sx));
+    const py=y=>Math.max(15,Math.min(height-15,(y-top)*sy));
+    // Use the same static painted room as the world, without dialogue or sprites.
+    const bg=View.mapCanvas;
+    c.imageSmoothingEnabled=true;
+    const crop=Math.round(top*bg.height/315);
+    c.drawImage(bg,0,crop,bg.width,bg.height-crop,0,0,width,height);
+    c.fillStyle='#14143275';
+    c.fillRect(0,0,width,height);
+    function dot(x,y,r,fill,outline='#231b37') {
+      c.beginPath();
+      c.arc(x,y,r,0,Math.PI*2);
+      c.fillStyle=fill;c.fill();
+      c.strokeStyle=outline;c.lineWidth=2;c.stroke();
+    }
     const desk=Daily.seat(state);
+    c.textAlign='center';c.textBaseline='middle';
+    c.font='bold 16px monospace';
     for (const t of scene.targets) {
+      const x=px(t.x), y=py(t.y);
       if (t.type==='person') {
-        c.fillStyle='#68ebcb';
-        c.beginPath();c.arc(t.x,t.y,7,0,Math.PI*2);c.fill();
+        dot(x,y,6,'#68ebcb');
         continue;
       }
       if (t.type==='lift' && t.x<500) continue;
       const label=t===desk?'D':({lift:'L',arcade:'A',station:'S',device:'+',inspect:'★',return:'↩',
         shop:'H',style:'$',cafe:'C',restroom:'W',enter:'↑',exit:'↓',coffee:'☕',lunch:'C'})[t.type];
-      if (!label) continue;
-      const x=Math.min((scene.width||560)-16,t.x),y=Math.min(300,t.y);
-      block(x-11,y-11,22,22,t.type==='lift'?'#ffca61':'#d7dbfc');
-      c.fillStyle='#23203d';c.font='bold 18px monospace';c.textAlign='center';
-      c.fillText(label,x,y+6,20);
+      if (!label || (mini && ['device','coffee','lunch'].includes(t.type))) continue;
+      const yy=street?y-26:y;
+      dot(x,yy,12,t===desk?'#75ead2':t.type==='lift'||t.type==='shop'?'#ffca61':'#fff2d1');
+      c.fillStyle='#241c3c';c.fillText(label,x,yy+1);
     }
-    const x=player.x,y=player.y;
-    block(x-10,y-10,20,20,'#fff7e0');block(x-7,y-7,14,14,'#fa584d');
+    const x=px(player.seat?.sx??player.x),y=py(player.seat?.sy??player.y);
+    dot(x,y,15,'#ff745455','#ffffff77');
+    dot(x,y,9,'#ee473a','#fff8d9');
+    c.save();
+    c.translate(x,y);
+    c.rotate(['up','right','down','left'].indexOf(player.dir)*Math.PI/2);
+    c.fillStyle='#fffbe1';
+    c.beginPath();c.moveTo(0,-7);c.lineTo(5,4);c.lineTo(0,2);c.lineTo(-5,4);c.fill();
+    c.restore();
+    if (mini && canvas.nextElementSibling.textContent!==$('location').textContent) {
+      canvas.nextElementSibling.textContent=$('location').textContent;
+    }
   }
   function connect({state,show,close,chime,refresh}) {
     let back,notice,until=0,lastMap=-1,activeDevice=null;
@@ -81,7 +103,7 @@ const Explore=(()=>{
     }
     function atlas(parent=phone) {
       const data=state.explore;
-      screen('atlas',$('location').textContent,'Red square · You     Mint dots · Staff     L · Lift     D · Desk\n★ · Landmark     A · Arcade     S · Station     + · Device\nC · Café     W · Restroom     H · Hem Club     $ · Counter     Arrows · Doors',[
+      screen('atlas',$('location').textContent,'Red arrow · You     Mint dots · Staff     L · Lift     D · Desk\n★ · Landmark     A · Arcade     S · Station     + · Device\nC · Café     W · Restroom     H · Hem Club     $ · Counter     Arrows · Doors',[
         [data.mini?'Hide mini map':'Pin mini map',()=>{data.mini=!data.mini;back=null;close()}]
       ],[],parent);
       const canvas=$('detail');

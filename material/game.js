@@ -227,7 +227,16 @@
     show('talk',9,'Recycling',state.name,text,[...choices,['Go back',close]]);
   }
 
+  function zoomLook(expanded) {
+    const toggle=$('zoom-look');
+    panel.classList.toggle('zoomed',expanded);
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.setAttribute('aria-label',expanded?'Shrink portrait':'Enlarge portrait');
+    toggle.textContent=expanded?'−':'+';
+  }
+  $('zoom-look').onclick=()=>zoomLook(!panel.classList.contains('zoomed'));
   function close() {
+    if (panel.classList.contains('zoomed')) return zoomLook(false);
     if (mode==='menu') return;
     if (mode==='arcade') arcade.leave();
     if (['app','editor','atlas','photo','phone-shell','pc-shell'].includes(mode) && extras.back()) return;
@@ -251,6 +260,8 @@
     if (!panel.open) opener=document.activeElement?.closest?.('.tools button') || $('world');
     mode=kind;
     panel.dataset.mode=kind;
+    zoomLook(false);
+    $('zoom-look').hidden=kind!=='style';
     panel.classList.toggle('reply',portrait===9 && ['talk','mission'].includes(kind));
     profile.hidden=kind!=='welcome';
     $('sip').hidden=true;
@@ -527,7 +538,7 @@
     }
     show('desk',9,floors[state.scene.floor],state.name+'’s desk',
       slot==null?'Choose a spot to decorate.':places[slot]+' · Choose an item. Placed items swap spots.',choices);
-    View.deskPreview($('detail'),day,slot);
+    View.deskPreview($('detail'),state,slot);
     $('detail').hidden=false;
     View.render(state,clock);
   }
@@ -766,6 +777,10 @@
     }
     if (panel.open) {
       if (key.toLowerCase()==='p' && ['phone','phone-shell'].includes(mode) && !e.repeat) { extras.closeDevice?.(); return close(); }
+      if (mode==='style' && panel.classList.contains('zoomed') && arrow) {
+        e.preventDefault();
+        return;
+      }
       if (key.toLowerCase()==='b' && ['bag','people'].includes(mode) && !e.repeat) return close();
       if ((mode==='mission'||mode==='talk') && /^[1-3]$/.test(key)) {
         if (!e.repeat) $('contents').querySelectorAll('button')[Number(key)-1]?.click();

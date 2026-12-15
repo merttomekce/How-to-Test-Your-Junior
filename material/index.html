@@ -14,6 +14,8 @@
   <script defer src="wardrobe.js"></script>
   <script defer src="daily.js"></script>
   <script defer src="soundscape.js"></script>
+  <script defer src="art/portraits-data.js"></script>
+  <script defer src="portrait.js"></script>
   <script defer src="actors.js"></script>
   <script defer src="district.js"></script>
   <script defer src="render.js"></script>
@@ -84,13 +86,13 @@
       <button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button>
       <button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button>
     </div>
-    <button class="box" id="mini" aria-label="Expand floor map" hidden><canvas width="280" height="114"></canvas></button>
+    <button class="box" id="mini" aria-label="Expand floor map" hidden><canvas width="420" height="176"></canvas><span></span></button>
     <div id="award" class="box" role="status" hidden></div>
     <div id="passage" aria-hidden="true" hidden><span></span><canvas width="1536" height="864"></canvas></div>
     <dialog id="panel" aria-labelledby="heading" aria-describedby="message" class="paper">
       <button id="close" aria-label="Close">×</button>
       <header>
-        <div class="portrait"><canvas id="speaker"></canvas></div>
+        <div class="portrait"><canvas id="speaker"></canvas><button type="button" id="zoom-look" aria-label="Enlarge portrait" aria-expanded="false" hidden>+</button></div>
         <div><strong id="caption"></strong><h1 id="heading"></h1></div>
       </header>
       <canvas id="detail" hidden aria-hidden="true"></canvas>

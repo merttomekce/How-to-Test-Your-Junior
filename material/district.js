@@ -36,78 +36,6 @@ const District=(()=>{
     }
     return {box,frame,label,jacket,plant};
   }
-  function street(c,source,s) {
-    c.save();
-    const {box,frame,label,jacket,plant}=tools(c);
-    // Extend the existing trees and paving, keeping the crosswalk at the studio.
-    for (let i=0;i<4;i++) {
-      c.save();
-      c.translate(560+i*90+(i%2?0:90),0);
-      if (i%2===0) c.scale(-1,1);
-      c.drawImage(source,470*s,0,90*s,159*s,0,0,90,159);
-
-      c.restore();
-    }
-    c.drawImage(source,100*s,195*s,360*s,74*s,560,185,360,84);
-    for (const x of [560,883]) {
-      frame(x,157,37,28,teal);
-      for (let i=0;i<5;i++) {
-        box(x+2+i*7,153+i%2*4,6,12,mint);
-        box(x+3+i*7,152+i%2*4,4,4,i%2?rose:gold);
-      }
-    }
-    // Continue the canopy shadow and road markings past the old camera edge.
-    for (const [x,y,w,h] of [[560,185,33,7],[560,192,21,6],[560,198,11,5],[560,211,6,4]]) box(x,y,w,h,'#57376880');
-    box(560,269,360,46,blue);
-    for (let x=564;x<920;x+=64) box(x,285,32,4,cream);
-    for (let i=0;i<13;i++) {
-      box(555+i*5,299+i,6,16,ink);
-      box(555+i*5,301+i,5,10,i%2?teal:'#507922');
-    }
-    frame(599,20,282,164,rose);
-    for (let y=25;y<176;y+=9) {
-      box(601,y,278,1,plum);
-      for (let x=606+y%2*10;x<877;x+=22) box(x,y-7,1,7,plum);
-    }
-    for (const x of [607,837]) {
-      frame(x,31,36,43,blue);
-      box(x+16,33,3,39,peach);
-      box(x+2,48,32,3,peach);
-      box(x+4,34,4,12,mint);
-    }
-    frame(590,14,300,12,plum);
-    box(592,16,296,3,peach);
-    frame(650,35,180,39,plum);
-    frame(654,39,172,31,ink,gold);
-    label('HEM CLUB',740,62,19);
-    for (const x of [668,812]) label('★',x,60,11,mint);
-    for (const x of [610,776]) {
-      frame(x,96,94,80,peach);
-      frame(x+4,100,86,68,blue);
-      box(x+8,116,78,3,gold);
-      [mint,rose,gold].forEach((color,i)=>jacket(x+20+i*27,126,color));
-      box(x+8,155,78,5,plum);
-      box(x+9,107,4,47,'#ffffff55');
-    }
-    frame(712,96,56,88,ink);
-    for (const x of [715,741]) {
-      frame(x,103,24,77,teal,peach);
-      box(x+4,109,16,47,blue);
-      box(x+5,110,3,36,mint);
-      box(x===715?18+x:x+3,145,3,13,gold);
-    }
-    for (let i=0;i<16;i++) {
-      const x=596+i*18;
-      box(x,79,18,26,i%2?rose:cream);
-      box(x,98,18,7,i%2?plum:peach);
-      box(x+2,105,14,3,i%2?plum:peach);
-    }
-    for (const x of [600,880]) plant(x,185);
-    frame(710,181,60,7,gold);
-    frame(506,122,51,17,ink,cream);
-    label('SHOP >',531,134,8,mint);
-    c.restore();
-  }
   function interior(c,s) {
     c.save();
     c.scale(s,s);
@@ -187,5 +115,5 @@ const District=(()=>{
       box(x-2,y-2,4,4,cream);
     }
   }
-  return {street,interior,map};
+  return {interior,map};
 })();

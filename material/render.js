@@ -1,7 +1,7 @@
 const View = (() => {
   const canvas = document.querySelector('#world');
   const ctx = canvas.getContext('2d', {alpha:false});
-  const backgrounds = ['street2',...Interiors.map(room=>room.image),'facilities'].map(name => {
+  const backgrounds = ['studio-street',...Interiors.map(room=>room.image),'facilities'].map(name => {
     const img = new Image();
     img.src = 'art/pixel/'+name+'.png';
     return img;
@@ -13,7 +13,6 @@ const View = (() => {
   mapCanvas.width=560*scale;
   mapCanvas.height=315*scale;
   const paint=mapCanvas.getContext('2d',{alpha:false});
-  paint.imageSmoothingQuality='high';
   let cachedFloor;
   let reduced, cameraScene, cameraX, cameraY, cameraTime=0;
   const ink = '#271c3b';
@@ -396,7 +395,10 @@ const View = (() => {
     const x=Math.round(cameraX), y=Math.round(cameraY);
     ctx.setTransform(scale,0,0,scale,-scale*x,-scale*y);
     const index=scene.breakRoom||floor+1;
+    const width=scene.width||560;
     if (cachedFloor!==index) {
+      if (mapCanvas.width!==width*scale) mapCanvas.width=width*scale;
+      paint.imageSmoothingQuality='high';
       if (scene.breakRoom==='shop') District.interior(paint,scale);
       else if (scene.breakRoom) {
         const sheet=backgrounds.at(-1), half=sheet.naturalHeight/2;
@@ -406,8 +408,7 @@ const View = (() => {
       cachedFloor=index;
     }
     ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(mapCanvas,0,0,560,315);
-    if (scene.width) District.street(ctx,mapCanvas,scale);
+    ctx.drawImage(mapCanvas,0,0,width,315);
     if (scene.breakRoom==='shop') indicator(280,107,time);
     else if (scene.breakRoom) hallSign('OFFICE',scene.breakRoom==='cafe',x);
     else {

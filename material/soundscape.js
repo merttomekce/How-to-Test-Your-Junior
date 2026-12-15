@@ -43,6 +43,7 @@ const Soundscape=(()=>{
   }
   function tick(audio,state,prefs) {
     if (!audio || !prefs.sound || !prefs.volume || document.hidden) return stop();
+    if (typeof MediaHub!=='undefined' && MediaHub.radio.isPlaying()) return stop();
     const {scene,player}=state;
     const now=audio.currentTime;
     if (room!==scene) {

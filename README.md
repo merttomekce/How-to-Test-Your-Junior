@@ -6,7 +6,7 @@ You arrive outside **Popstar Games** on your first day as a junior employee. The
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
 
-> **Project status** — The studio includes the playable [K1 case](#play-k1) on floor 1, [K2 case](#play-k2) on floor 2, [K3 case](#play-k3) on floor 3, [K4 case](#play-k4) on floor 4 and [K5 case](#play-k5) on floor 5, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
+> **Project status** — The studio includes the playable [K1 case](#play-k1) on floor 1, [K2 case](#play-k2) on floor 2, [K3 case](#play-k3) on floor 3, [K4 case](#play-k4) on floor 4, [K5 case](#play-k5) on floor 5 and [K6 case](#play-k6) on floor 6, character creation, office side jobs and department guides. The full six-department release meeting remains a design goal. See [Building a department](#building-a-department) to add a case.
 
 ## Building and controls
 
@@ -356,7 +356,7 @@ Choose **Use computer** at your home desk. Popstar OS includes a notepad, studio
 
 Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
 
-Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1–K5 records. On team floors without a case, leads offer short tours of a landmark. Leo keeps his city-model tour back while K1 is in progress.
+Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1–K6 records. Floors 1–6 have playable cases, while Sam on floor 7 offers the meeting-room tour before a case is active. Leo keeps his city-model tour back while a case is in progress.
 
 | Floor | Lead | Side job | Other staff | Tools in the story |
 | --- | --- | --- | --- | --- |
@@ -375,20 +375,23 @@ Follow the gold marker. Noor stands near the elevator, Owen stands by the middle
 
 The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. Use **Continue** to resume a saved day. Floors 1 to 6 have playable cases. A combined release meeting remains planned.
 
-Run these checks from the repository root. The first four use Node alone. The browser tests require Playwright and Chrome.
+Run these checks from the repository root. The first seven use Node alone. The browser tests require Playwright and Chrome.
 
 ```sh
+node skills/seng440-testing/scripts/check-studio.cjs
 node skills/seng440-testing/scripts/check-k1.cjs
 node skills/seng440-testing/scripts/check-k2.cjs
 node skills/seng440-testing/scripts/check-k3.cjs
 node skills/seng440-testing/scripts/check-k4.cjs
 node skills/seng440-testing/scripts/check-k5.cjs
+node skills/seng440-testing/scripts/check-k6.cjs
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k1
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k2
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k2 --visitor
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k2 --garage
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k5
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k5 --artist
+node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k6
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --controls
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --daily
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --explore
@@ -421,11 +424,20 @@ The [older ticketing preview](material/preview.html) is separate from the tour. 
 | [`material/life.js`](material/life.js) | Studio clock, staff movement, breaks and conversations. |
 | [`material/daily.js`](material/daily.js) | Energy, budget, purchases, social activity and personal desks. |
 | [`material/explore.js`](material/explore.js) | Phone, floor map, computer apps, interactive devices, collections and awards. |
+| [`material/explore.css`](material/explore.css) | Phone, mini map and arcade panel layout. |
 | [`material/arcade.js`](material/arcade.js) | Star Hopper controls, rendering and scores. |
 | [`material/soundscape.js`](material/soundscape.js) | Floor music and environmental audio. |
 | [`material/session.js`](material/session.js) | Local settings, autosave, map reconstruction and case replay. |
 | [`material/missions.js`](material/missions.js) | Department registry, choices, history and run state. |
+| [`material/k1.js`](material/k1.js) | Policy and institutionalization case on floor 1 ([K1 worksheet](okf/k1.md)). |
 | [`material/k2-production.js`](material/k2-production.js) | Production board, test orders, release decisions and [K2 worksheet](okf/k2.md). |
+| [`material/k3.js`](material/k3.js) | Build & Release simulation and checkpoints on floor 3. |
+| [`material/k4.js`](material/k4.js) | Player Support tickets, training and retest case on floor 4 ([K4 worksheet](okf/k4.md)). |
+| [`material/k5.js`](material/k5.js) | Engineering & Art review and profiling case on floor 5 ([K5 worksheet](okf/k5.md)). |
+| [`material/k6.js`](material/k6.js) | Quality Assessment case packet, scoring and floor 6 flow ([K6 worksheet](okf/k6.md)). |
+| [`material/evidence.js`](material/evidence.js) | Evidence sorting, practice rating and improvement plan desk for K6. |
+| [`material/k6.html`](material/k6.html) | Standalone offline K6 evidence desk entry page. |
+| [`material/k6.css`](material/k6.css) | Layout and styling for the K6 evidence desk and assessment form. |
 | [`material/learning.js`](material/learning.js) | Independent department objectives and help. |
 | [`material/office.js`](material/office.js) | Team tools, short jobs and staff handoffs. |
 | [Portrait sheet](material/art/portraits.png) | Sixteen faces in people ID order, four per row. See [art notes](material/art/portraits.md). |

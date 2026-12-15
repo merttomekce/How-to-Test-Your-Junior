@@ -3,8 +3,12 @@ const assert = require('node:assert/strict');
 const life = require('../../../material/life.js');
 const daily = require('../../../material/daily.js');
 const missions = require('../../../material/missions.js');
+require('../../../material/k1.js');
+require('../../../material/k2-production.js');
 require('../../../material/k3.js');
 require('../../../material/k4.js');
+require('../../../material/k5.js');
+require('../../../material/k6.js');
 const {map, breakRoom, people, roles, floors, clear, nearest, move, arrival} = require('../../../material/world.js');
 
 function reachable(scene,start) {
@@ -29,7 +33,8 @@ function reachable(scene,start) {
     }
   }
   for (const target of scene.targets) {
-    assert(found.has(target), 'Cannot reach '+target.label+' on floor '+scene.floor);
+    const chair = target.chair && scene.targets.find(t=>t.type==='seat' && Math.hypot(t.x-target.x,t.y-target.y)<12);
+    assert(found.has(target) || (chair && found.has(chair)), 'Cannot reach '+target.label+' on floor '+scene.floor);
   }
 }
 assert.equal(floors.length,8);

@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>How to Test Your Junior? · Popstar Games</title>
   <link rel="stylesheet" href="studio.css">
   <link rel="stylesheet" href="k6.css">
   <link rel="stylesheet" href="explore.css">
+  <link rel="stylesheet" href="mobile.css">
+  <link rel="preload" as="image" href="art/pixel/studio-street.png">
   <script defer src="interiors.js"></script>
   <script defer src="world.js"></script>
   <script defer src="office.js"></script>
@@ -14,7 +16,6 @@
   <script defer src="wardrobe.js"></script>
   <script defer src="daily.js"></script>
   <script defer src="soundscape.js"></script>
-  <script defer src="art/portraits-data.js"></script>
   <script defer src="portrait.js"></script>
   <script defer src="actors.js"></script>
   <script defer src="district.js"></script>
@@ -39,6 +40,27 @@
   <script defer src="game.js"></script>
 </head>
 <body>
+  <div id="loading" role="status">
+    <strong>Popstar Games</strong>
+    <span>Opening the studio…</span>
+    <button type="button" onclick="location.reload()" hidden>Try again</button>
+  </div>
+  <script>
+    // Leave a way back even if a required game script never runs.
+    const loading = document.getElementById('loading');
+    function loadStatus(message, retry=false) {
+      loading.hidden=!message;
+      loading.querySelector('span').textContent=message || '';
+      loading.querySelector('button').hidden=!retry;
+    }
+    const slowStart=setTimeout(()=>loadStatus('Still loading. Check your connection or try again.',true),15000);
+    window.addEventListener('error',event=>{
+      if (!loading.hidden && (event.target instanceof HTMLScriptElement || event.error)) {
+        clearTimeout(slowStart);
+        loadStatus('The game could not start. Please reload the page.',true);
+      }
+    },true);
+  </script>
   <main id="game" aria-label="How to Test Your Junior?">
     <canvas id="world" tabindex="0" width="1536" height="864" aria-label="Walk with WASD or the arrow keys and hold Shift to run. Use E or Enter to interact, Tab for map and notebook and Escape to pause."></canvas>
     <div class="hud">
@@ -89,6 +111,7 @@
       <button data-key="ArrowUp" aria-label="Up">▲</button><button data-key="ArrowLeft" aria-label="Left">◀</button>
       <button data-key="ArrowDown" aria-label="Down">▼</button><button data-key="ArrowRight" aria-label="Right">▶</button>
     </div>
+    <button id="run" class="box" aria-pressed="false" hidden>Run</button>
     <button class="box" id="mini" aria-label="Expand floor map" hidden><canvas width="420" height="176"></canvas><span></span></button>
     <div id="award" class="box" role="status" hidden></div>
     <div id="passage" aria-hidden="true" hidden><span></span><canvas width="1536" height="864"></canvas></div>
@@ -97,8 +120,10 @@
       <header>
         <div class="portrait"><canvas id="speaker"></canvas><button type="button" id="zoom-look" aria-label="Enlarge portrait" aria-expanded="false" hidden>+</button></div>
         <div><strong id="caption"></strong><h1 id="heading"></h1></div>
+        <canvas id="sprite-look" width="104" height="46" aria-label="In-game outfit from the front, side and back"></canvas>
       </header>
       <canvas id="detail" hidden aria-hidden="true"></canvas>
+      <button type="button" id="zoom-body" aria-label="Enlarge outfit" aria-expanded="false">+</button>
       <p id="message"></p>
       <form id="profile" hidden>
         <fieldset>

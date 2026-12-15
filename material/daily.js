@@ -10,11 +10,11 @@ const Daily=(()=>{
   };
   const decor={plant:'Potted fern',lamp:'Desk lamp',books:'Books',frame:'Studio postcard'};
   const seats=[null,130,245,282,194,281,140];
-  function create(saved={}) {
+  function create(saved={},playerId) {
     const safe=n=>Number.isFinite(n)?Math.max(0,n):0;
     return {energy:Math.min(100,safe(saved.energy??80)),credits:Math.floor(safe(saved.credits??24)),
-      wardrobe:typeof Wardrobe==="undefined"?undefined:Wardrobe.restore(saved.wardrobe),
-      paid:!!saved.paid,cookies:Math.floor(safe(saved.cookies)),cards:Array.isArray(saved.cards)?saved.cards:[],
+      wardrobe:typeof Wardrobe==="undefined"?undefined:Wardrobe.restore(saved.wardrobe,playerId),
+      paid:!!saved.paid,rosieGift:!!saved.rosieGift,cookies:Math.floor(safe(saved.cookies)),cards:Array.isArray(saved.cards)?saved.cards:[],
       friends:saved.friends||{},desk:['plant',null,'lamp'].map((item,i)=>{
         const value=saved.desk?.[i];
         return value===null||Object.hasOwn(decor,value)?value:item;

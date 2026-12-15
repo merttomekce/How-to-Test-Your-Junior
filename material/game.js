@@ -49,7 +49,7 @@
   }
   function objective() {
     const {role,scene,met}=state;
-    if (scene.breakRoom==='shop') return 'Shop at the counter · Exit south';
+    if (scene.breakRoom==='shop') return 'Browse racks or counter · Exit south';
     if (scene.floor===-1) return role?'Return to the studio':'Enter Popstar Games';
     if (scene.breakRoom==='cafe') return 'Go right to return to the lobby';
     if (scene.breakRoom==='restroom') return scene.washNeeded?'Wash your hands at the sink':'Go left to return to the office';
@@ -128,15 +128,20 @@
     $('prompt').hidden=!target || panel.open;
     const {x,y}=state.player;
     $('sip').hidden=!state.player.coffee || panel.open;
-    $('game').classList.toggle('low',state.scene.floor>=0 && (state.player.seat?.sy??y)>241);
+    $('game').classList.toggle('low',(state.scene.floor>=0 || state.scene.breakRoom==='shop') && (state.player.seat?.sy??y)>241);
     $('game').classList.toggle('left',x<195);
+    $('game').classList.toggle('cafe',state.scene.breakRoom==='cafe');
+    $('game').classList.toggle('shop',state.scene.breakRoom==='shop');
   }
 
   function stop() {
     held.clear();
+    releasePad();
     stepDistance=0;
-    state.player.running=false;
-    state.player.stride=0;
+    if (state.player) {
+      state.player.running=false;
+      state.player.stride=0;
+    }
   }
   function start(name,id) {
     Object.assign(state,{name,career:name?Session.carry(name):null,reviewed:false,elapsed:0,day:Daily.create(),explore:Explore.create(),scene:map(-1),player:{id,x:158,y:224,dir:'down',stride:0},
@@ -201,9 +206,21 @@
   function lunch() {
     const cook=44;
     state.met.add(cook);
+    function cookies() {
+      Daily.bond(state.day,cook,'chat');
+      const first=!state.day.rosieGift;
+      if (first) {
+        state.day.rosieGift=true;
+        state.day.cookies++;
+      }
+      const line=first?people[cook][2]+'\n+1 apple cookie in your bag.':
+        'Apple cookies with a little cinnamon. You can get more at the coffee bar!';
+      if (state.meal) return say(cook,line);
+      talk(cook,line,[['Thank you! Can I see the menu?',lunch],['Thanks, Rosie!']]);
+    }
     if (state.meal) return talk(cook,'Did you like your '+state.meal.replace(/^a /,'')+', '+state.name+'?',[
       ['Yes, thank you! It was lovely.',()=>say(cook,'That makes me happy, dear. Come back tomorrow for soup!')],
-      ['What smells so good?',()=>{Daily.bond(state.day,cook,'chat');say(cook,people[cook][2])}],
+      ['What smells so good?',cookies],
       ['I have to go. See you tomorrow!']
     ]);
     const pick=key=>()=>{
@@ -212,10 +229,7 @@
     };
     talk(cook,'Welcome, '+state.name+'! I’m '+people[cook][0]+'. What would you like? You have '+state.day.credits+' credits. The coffee bar sells cookies to go.',[
       ['Cheese sandwich · 7 cr · +35 energy',pick('sandwich')],['Salad · 6 cr · +30 energy',pick('salad')],
-      ['What smells so good?',()=>{
-        Daily.bond(state.day,cook,'chat');
-        talk(cook,people[cook][2],[['Thank you! Can I see the menu?',lunch],['Thanks, '+people[cook][0]+'!']]);
-      }]
+      ['What smells so good?',cookies]
     ]);
   }
   function recycle() {
@@ -233,14 +247,18 @@
     show('talk',9,'Recycling',state.name,text,[...choices,['Go back',close]]);
   }
 
-  function zoomLook(expanded) {
-    const toggle=$('zoom-look');
+  function zoomLook(expanded,body=false) {
     panel.classList.toggle('zoomed',expanded);
-    toggle.setAttribute('aria-expanded',String(expanded));
-    toggle.setAttribute('aria-label',expanded?'Shrink portrait':'Enlarge portrait');
-    toggle.textContent=expanded?'−':'+';
+    panel.classList.toggle('full-look',expanded && body);
+    for (const [id,label] of [['zoom-look','portrait'],['zoom-body','outfit']]) {
+      const toggle=$(id),active=expanded && body===(id==='zoom-body');
+      toggle.setAttribute('aria-expanded',String(active));
+      toggle.setAttribute('aria-label',(active?'Shrink ':'Enlarge ')+label);
+      toggle.textContent=active?'−':'+';
+    }
   }
   $('zoom-look').onclick=()=>zoomLook(!panel.classList.contains('zoomed'));
+  $('zoom-body').onclick=()=>zoomLook(!panel.classList.contains('zoomed'),true);
   function close() {
     if (panel.classList.contains('zoomed')) return zoomLook(false);
     if (mode==='menu') return;
@@ -437,7 +455,7 @@
     show('mission',node.speaker,node.speaker===9?place+' / '+story.unit.title:job+' / '+story.unit.title,
       node.speaker===9?state.name:name,node.text,choices);
     const {task,summary}=Progress.read(state);
-    $('help').textContent=task.percent+'% · '+task.label+' · '+summary+' · Esc to close';
+    $('help').textContent=task.percent+'% · '+task.label+' · '+summary+(mobile?'':' · Esc to close');
     const bar=$('case-progress').cloneNode();
     bar.removeAttribute('id');
     bar.value=task.percent;
@@ -508,7 +526,7 @@
   }
   function pause() {
     show('pause',9,'How to Test Your Junior?','Paused',
-      settings.layout+' or arrows to walk · '+settings.run+' to run · '+settings.interact+' to interact · B for bag · P for phone · N for mini map · C to sip · Tab for map and notes · H for help · M for sound · F for fullscreen.',
+      mobile?'Slide your thumb on the arrows to walk. Tap Run to change pace. Approach a person or object and tap the gold prompt.':settings.layout+' or arrows to walk · '+settings.run+' to run · '+settings.interact+' to interact · B for bag · P for phone · N for mini map · C to sip · Tab for map and notes · H for help · M for sound · F for fullscreen.',
       [['Resume',close],['Start over',()=>show('reset',9,'Day 01','Start over?',
         'Starting a new day replaces this save.',[['Keep playing',close],['Restart day',welcome]])],
         ['Settings',options],['Main menu',mainMenu]]);
@@ -517,13 +535,14 @@
   function budget() {
     return Math.round(state.day.energy)+'% energy · '+state.day.credits+' credits';
   }
-  function bag() {
-    const {day,player,scene,role}=state;
+  function bag(section='Food') {
+    const {day,player,role}=state;
     const person=target?.type==='person' && state.met.has(target.id)?target.id:null;
     const home=Daily.seat(state);
-    const choices=[];
-    if (player.coffee) choices.push(['Drink '+Daily.items[player.coffee].name,()=>{close();coffee()}]);
-    if (day.cookies) {
+    const tabs=['Food','Wardrobe','Keepsakes','Studio'];
+    const choices=tabs.map(label=>[label,()=>bag(label)]);
+    if (section==='Food' && player.coffee) choices.push(['Drink '+Daily.items[player.coffee].name,()=>{close();coffee()}]);
+    if (section==='Food' && day.cookies) {
       choices.push(['Eat apple cookie',()=>{
         day.cookies--;
         Daily.gain(day,Daily.items.cookie.energy);
@@ -537,13 +556,38 @@
     choices.push(['People I know',contacts,null,state.met.size+' met'],['Back',close]);
     const tips=home?'Find the mint nameplate at the '+(home.x<165?'upper left':home.x<210?'second upper':'upper middle')+' desk.':
       role?'Your desk is on floor '+role[1]+'. Look for a mint nameplate.':'Pick up a badge to get a desk.';
-    show('bag',9,budget(),'My bag',
-      'Sit to recharge. Buy cookies at the café coffee bar and share one near a colleague you’ve met. '+tips,choices,[
-        ['Pocket',day.cookies+' apple cookie'+(day.cookies===1?'':'s')+' · '+(player.coffee?Daily.items[player.coffee].name:'No drink')+(state.can?' · Empty can':'')],
+    const purchases=Wardrobe.inventory(day.wardrobe);
+    const groups={
+      Food:['Share a cookie near someone you know, or eat one for energy.',[
+        ['Snacks',day.cookies+' apple cookie'+(day.cookies===1?'':'s')],
+        ['Drink',player.coffee?Daily.items[player.coffee].name:'No drink'],
+        ...(state.can?[['Recycling','Empty can']]:[])
+      ]],
+      Wardrobe:['Visit Hem Club to change your outfit for free with pieces you own.',
+        purchases.length?purchases:[['Closet','No purchases yet. Find Hem Club east of the studio.']]],
+      Keepsakes:['Inspect landmarks and look for hidden objects on each floor.',[
         ['Postcards',day.cards.length?day.cards.map(f=>floors[f]).join(', '):'Inspect a landmark to collect a card.'],
-        ...(state.explore.printout?[['Printout',state.explore.printout]]:[]),
+        ['Collection',state.explore.found.map(i=>Studio.finds[i][2]).join(', ')||'Look around the studio for keepsakes.'],
+        ...(state.explore.printout?[['Printout',state.explore.printout]]:[])
+      ]],
+      Studio:[tips,[
+        ['Badge',role?.[0]||'Visitor'],
+        ['Desk',day.desk.map(key=>Daily.decor[key]||'Empty').join(' · ')],
         ['Pay','24 cr starting budget · '+(day.paid?'12 cr noon pay received':'12 cr due at noon')]
-      ]);
+      ]]
+    };
+    const [message,entries]=groups[section];
+    show('bag',9,budget(),'My bag',message,choices,entries);
+    const buttons=$('contents').querySelectorAll('button');
+    tabs.forEach((label,i)=>{
+      buttons[i].className='bag-tab';
+      buttons[i].setAttribute('aria-pressed',label===section);
+      if (label===section) buttons[i].focus({preventScroll:true});
+    });
+    if (section==='Wardrobe') {
+      $('detail').hidden=false;
+      Portrait.figure($('detail'),player.id,Wardrobe.look(day.wardrobe));
+    }
   }
   function contacts() {
     show('people',9,'Studio directory','People I know','Ask about a colleague’s day or share an apple cookie. Each counts once per person.',
@@ -588,7 +632,8 @@
     if (state.player.coffee) choices.push(['Drink my coffee',()=>{close();coffee()}]);
     choices.push(['Leave',close]);
     show('counter',9,budget(),cafe?'Café counter':'Coffee bar',
-      'Carry one cup. Press C to drink it.'+(cafe?' Cookies in your bag: '+state.day.cookies+'.':''),choices);
+      (mobile?'Carry one cup. Tap Sip coffee to drink it.':'Carry one cup. Press C to drink it.')+
+        (cafe?' Cookies in your bag: '+state.day.cookies+'.':''),choices);
   }
   function coffee() {
     const player=state.player;
@@ -636,7 +681,7 @@
         state.player.seat=target===stand?null:target;
         vitals();
         return updatePrompt();
-      case 'style': return Wardrobe.open(state,show,close);
+      case 'style': return Wardrobe.open(state,show,close,target.rail,target.slot);
       case 'coffee': return state.scene.breakRoom==='cafe'?counter():coffee();
       case 'station': return show('talk',9,state.role[0],target.label,objective()+'.',[['Step away',close]]);
       case 'enter': return travel(0);
@@ -682,7 +727,7 @@
   $('close').onclick=close;
   $('pause').onclick=pause;
   $('book').onclick=notebook;
-  $('bag').onclick=bag;
+  $('bag').onclick=()=>bag();
   $('phone').onclick=extras.phone;
   $('mini').onclick=()=>extras.atlas(null);
   $('learn').onclick=guide;
@@ -769,7 +814,7 @@
     return e.key;
   }
   window.addEventListener('keydown',e=>{
-    if (!state.player || mode==='worksheet') return;
+    if (!state.player || !loading.hidden || mode==='worksheet') return;
     if (e.target.tagName==='TEXTAREA' || (e.target.tagName==='INPUT' && !['radio','checkbox','button','submit'].includes(e.target.type))) {
       if (e.key==='Escape') {e.preventDefault();close()}
       return;
@@ -860,26 +905,72 @@
   document.addEventListener('visibilitychange',()=>{stop();Soundscape.stop();if(document.hidden)MediaHub.radio.syncSound()});
   window.addEventListener('pagehide',()=>Session.save(state));
   document.addEventListener('visibilitychange',()=>{if (document.hidden) Session.save(state)});
-  $('touch').hidden=!navigator.maxTouchPoints;
-  for (const button of $('touch').children) {
-    button.onpointerdown=e=>{
-      $('passage').hidden=true;
-      button.setPointerCapture(e.pointerId);
-      held.add(button.dataset.key);
-    };
-    button.onlostpointercapture=()=>held.delete(button.dataset.key);
+  const pad=$('touch'),run=$('run');
+  const compact=matchMedia('(pointer: coarse) and (max-width: 1024px), (pointer: coarse) and (max-height: 540px)');
+  let mobile, padPointer, padX=0, padY=0, running=false;
+  function releasePad() {
+    padPointer=null;
+    padX=padY=0;
+    for (const button of pad.children) button.classList.remove('pressed');
   }
+  function sizeControls() {
+    releasePad();
+    mobile=compact.matches;
+    pad.hidden=!navigator.maxTouchPoints && !mobile;
+    run.hidden=!mobile;
+    $('game').classList.toggle('mobile',mobile);
+    const width=mobile && innerHeight>innerWidth?900:1536;
+    if ($('world').width!==width) {
+      $('world').width=width;
+      $('passage').querySelector('canvas').width=width;
+      if (state.scene) View.render(state,clock);
+    }
+  }
+  sizeControls();
+  window.addEventListener('resize',sizeControls);
+  run.onclick=()=>{
+    running=!running;
+    run.setAttribute('aria-pressed',String(running));
+  };
+  function steer(e) {
+    if (padPointer!==e.pointerId || panel.open) return;
+    const box=pad.getBoundingClientRect();
+    const dx=e.clientX-box.left-box.width/2;
+    const dy=e.clientY-box.top-box.height/2;
+    const threshold=Math.max(7,Math.hypot(dx,dy)*.38);
+    padX=Math.abs(dx)>threshold?Math.sign(dx):0;
+    padY=Math.abs(dy)>threshold?Math.sign(dy):0;
+    if (!mobile) {
+      // Wide touch displays retain the original two-row arrow layout.
+      padX=dy<0?0:padX;
+      padY=padX?0:padY;
+    }
+    [padY<0,padX<0,padY>0,padX>0].forEach((active,i)=>pad.children[i].classList.toggle('pressed',active));
+  }
+  pad.onpointerdown=e=>{
+    if (padPointer!=null || panel.open) return;
+    e.preventDefault();
+    $('passage').hidden=true;
+    padPointer=e.pointerId;
+    pad.setPointerCapture(e.pointerId);
+    steer(e);
+  };
+  pad.onpointermove=steer;
+  pad.onlostpointercapture=pad.onpointercancel=pad.onpointerup=e=>{
+    if (padPointer===e.pointerId) releasePad();
+  };
 
   function tick(now) {
     const dt=Math.min((now-last)/1000,.08);
     last=now;
     if (mode==='arcade' && !document.hidden) arcade.tick(dt);
-    if (!panel.open && !document.hidden) {
+    if (!panel.open && !document.hidden && View.prepare(state.scene)) {
       clock+=dt;
-      const dx=Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft'));
-      const dy=Number(held.has('ArrowDown'))-Number(held.has('ArrowUp'));
+      const dx=padX || Number(held.has('ArrowRight'))-Number(held.has('ArrowLeft'));
+      const dy=padY || Number(held.has('ArrowDown'))-Number(held.has('ArrowUp'));
       const p=state.player, x=p.x, y=p.y;
-      const floor=p.seat?null:move(state.scene,p,dx,dy,dt,held.has('Run')?1.6:1);
+      const sprint=held.has('Run') || (mobile && running && (padX || padY));
+      const floor=p.seat?null:move(state.scene,p,dx,dy,dt,sprint?1.6:1);
       stepDistance+=Math.hypot(p.x-x,p.y-y);
       if (stepDistance>=12) { footstep(); stepDistance%=12; }
       if (dx||dy) $('hint').classList.add('gone');
@@ -904,7 +995,7 @@
     show('welcome',9,'Popstar Games / New hire','Your first day',
       'Grand Test Auto launches soon. Meet Mina at reception to choose your job, then introduce yourself to your team.');
     $('help').textContent=settings.layout+'  Walk · '+settings.run+'  Run · '+settings.interact+'  Interact · Tab  Map & notes';
-    $('first-name').focus();
+    if (!mobile) $('first-name').focus();
   }
   profile.onchange=()=>{
     state.player.id=Number(profile.elements.look.value);
@@ -919,13 +1010,17 @@
     mode=null;
     close();
   };
-  View.ready.then(()=>{
+  View.startup.then(()=>{
     Cast.portrait($('woman'),16,true);
     Cast.portrait($('man'),17,true);
     syncSettings();
     mainMenu();
+    clearTimeout(slowStart);
+    loadStatus('');
     requestAnimationFrame(tick);
-  }).catch(()=>{
-    $('goal').textContent='Could not load the art folder. Extract all files and reopen index.html.';
+  }).catch(error=>{
+    clearTimeout(slowStart);
+    console.error(error);
+    loadStatus(location.protocol==='file:'?'Check the art folder next to index.html.':'The studio could not load. Check your connection.',true);
   });
 })();

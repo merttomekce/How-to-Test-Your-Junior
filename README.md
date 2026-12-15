@@ -65,6 +65,8 @@ The street is outside the building. **G + floors 1–6 + floor 7 = eight indoor 
 
 Gold corners mark the nearby interaction. **Settings** in the main menu or pause screen lets you switch to IJKL, Q for interaction and Space to run. Adjust volume, enlarge panel text or reduce motion to disable camera easing and animated transitions.
 
+**On a phone**, hold an arrow or slide your thumb across the pad to steer. Tap **Run** to switch pace and tap the gold action button near a person, object or door. The top row opens the phone, bag, notebook, sound and pause controls. Turn the phone sideways for a wider view.
+
 Walk to the elevator and press **E**. Its panel shows G through 7, the current floor, the next objective and a short label for each department. Select a destination and confirm. The character steps out just to the left of the elevator. Closing the panel keeps the player on the current floor. Freeze walking while a panel is open.
 
 Players can revisit any department without losing evidence. An early visit to the Project Manager reveals which reports are still missing. A blocked test is a valid report, so a player can reach the meeting even when the defect remains unresolved.
@@ -356,7 +358,7 @@ Choose **Use computer** at your home desk. Popstar OS includes a notepad, studio
 
 ### Meet the studio
 
-Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Come back after lunch and she will remember your order.
+Meet Rosie at the café counter on G. Press **E** to order lunch or ask about her apple cookies. Ask **What smells so good?** before or after lunch for one free apple cookie per game day. The bag groups snacks and drinks under **Food**, purchased pieces under **Wardrobe**, and postcards, collectibles and printouts under **Keepsakes**. **Studio** shows your badge, desk and pay.
 
 Each of the eight floors has a lead, a colleague with a side job and three more people. Talk to Remy outside for directions. Once you have a badge, a mint speech bubble marks a side job. Ask **Do you have a job for me?** Get the answer from a teammate and return to the person who asked. **Tab** shows the task and the names. These jobs are separate from the K1–K6 records. Floors 1–6 have playable cases, while Sam on floor 7 offers the meeting-room tour before a case is active. Leo keeps his city-model tour back while a case is in progress.
 
@@ -411,7 +413,7 @@ Every 50 XP raises your level. Sam promotes you to Associate at 150 XP with endo
 
 ### Studio tour
 
-**Online play** — [Open the game](https://how-to-test-your-junior.vercel.app/) in a desktop browser. The hosted game and local HTML file keep separate browser saves.
+**Online play** — [Open the game](https://how-to-test-your-junior.vercel.app/) on a computer or phone. The hosted game loads room art on first visit and keeps separate browser saves from the local HTML file.
 
 **Publishing** — The Vercel project `how-to-test-your-junior` follows the GitHub `main` branch. Vercel builds from `material/` using [vercel.json](material/vercel.json) and serves the generated `dist/` folder at the same game URL after a successful production deployment.
 
@@ -419,7 +421,7 @@ Clone the repository or extract the ZIP. Keep the contents of `material/` togeth
 
 Walk right from the bus stop and up to the glass doors. Approach Mina at the reception desk and press **E** to choose a badge. Walk to the elevator on the right and select your home floor. Introduce yourself to your colleague, then explore freely. Each department has its own layout, from the city model in Design to the server racks in Build & Release. The Project Manager's office on 7 has a private desk and a meeting area. The notebook tracks your badge, visits and introductions.
 
-**Hem Club** — Walk east past the coffee machine to the striped shop. Press **E** at the door, then walk up to the counter and press **E** to browse. Select a tile to preview. Click the portrait to enlarge it and press **Esc** to return to the rack. To apply a change, choose **Buy & wear** or **Wear**. Use **Done** and walk south to the exit. Preview each piece from three angles. Hair color and skin tone are free. Mix tops (2–5 cr), bottoms (2–3 cr), shoes (1–3 cr), bags, hats, neckwear and accessories (1–2 cr). Haircuts cost 2 cr. Return to the shop to wear purchases again for free. Continue keeps your wardrobe for the day.
+**Hem Club** — Walk east past the coffee machine to the striped shop. Press **E** at the door and again at the counter or a rack. Choose **All**, **Men**, **Women** or **Kids**. The shoe shelf opens **Shoes**. The bench next to it lets you rest. See your full outfit alongside the front, side and back views of your in-game sprite. Changing categories keeps the draft. Select the portrait or full-length illustration to enlarge it. **Reset** restores your current outfit. **Buy & wear** charges the total for new pieces only. **Wear** applies free or previously purchased pieces. **Done** discards any unconfirmed changes. Walk south to exit. Hair color and skin tone are free. Mix tops (2–5 cr), bottoms (2–3 cr), shoes (1–3 cr), bags, hats, neckwear and accessories (1–2 cr). Haircuts cost 2 cr. Continue keeps your wardrobe for the day.
 
 **Saving and resuming** — One day is saved locally in the current browser. Reopen the same file in the same browser profile and select **Continue**. The map position, badge, notebook, side jobs and pending case are restored. Press the interaction key at the marked target to reopen a conversation. Starting a new day replaces the previous save when you submit the character form. Moving the game folder, clearing browser data or changing case content can make a save unavailable. If the browser blocks storage, progress lasts only until you reload.
 

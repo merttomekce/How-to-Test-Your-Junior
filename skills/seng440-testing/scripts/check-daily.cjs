@@ -16,8 +16,14 @@ module.exports=async function daily({page,walk,value,press}) {
   await walk('a',950);
   await press('e');
   await press('3');
+  assert.match(await value('#message'),/\+1 apple cookie/);
+  await press('2');
+  await press('e');
+  await press('3');
+  assert.doesNotMatch(await value('#message'),/\+1 apple cookie/);
   await press('2');
   await press('b');
+  assert.match(await value('#contents'),/3 apple cookies/);
   await pick('Share a cookie');
   await press('e');
   const before=await energy();
@@ -54,6 +60,8 @@ module.exports=async function daily({page,walk,value,press}) {
   await page.reload();
   await page.evaluate(()=>View.ready);
   await pick('Continue');
+  assert.equal(await page.evaluate(()=>Session.load().day.rosieGift),true);
+  assert.equal(await page.evaluate(()=>Session.load().day.cookies),1);
   assert.match(await value('#prompt'),/Stand up/);
   assert.equal(await value('#money'),'15 cr');
   await press('b');

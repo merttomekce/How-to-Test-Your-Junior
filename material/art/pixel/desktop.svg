@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" preserveAspectRatio="xMaxYMid slice" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#302b51"/><stop offset=".5" stop-color="#346889"/>
+      <stop offset=".78" stop-color="#df9077"/><stop offset="1" stop-color="#ffc766"/>
+    </linearGradient>
+    <pattern id="windows" width="9" height="12" patternUnits="userSpaceOnUse">
+      <path fill="#f3bf83" d="M0 1h3v4H0z"/><path fill="#9dd9cf" d="M5 7h2v3H5z"/>
+    </pattern>
+    <path id="city" d="M0 239h18v-30h21v12h17v-26h9v-7h4v7h11v35h7v-12h21v-10h28v25h11v-9h25v-30h14v-9h2v9h9v27h14v-11h33v23h14v-7h18v-21h21v18h30v-12h14v22h27v-20h20v-11h13v-9h3v9h11v22h20v-37h23v22h13v-9h9v70H0Z"/>
+    <path id="spark" d="M0-3h1v2h2v1H1v3H0V0h-2v-1h2z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h480v270H0z"/>
+  <g fill="#ffedc2">
+    <use href="#spark" x="78" y="58"/><use href="#spark" x="143" y="114"/>
+    <use href="#spark" x="255" y="72"/><use href="#spark" x="310" y="24"/>
+    <use href="#spark" x="425" y="106"/><use href="#spark" x="464" y="37"/>
+    <use href="#spark" x="388" y="54"/><use href="#spark" x="286" y="148"/>
+  </g>
+  <g fill="#f9ae86" opacity=".55">
+    <path d="M188 164h17v-4h26v-5h37v5h9v4h24v3H188zM386 148h13v-4h17v-5h35v6h17v3h12v4h-94z"/>
+  </g>
+  <path fill="#ffc85b" stroke="#362646" stroke-width="4" d="M344 72l13 27 30 4-22 21 5 30-26-14-27 14 6-30-22-21 30-4z"/>
+  <path fill="#fff0a7" d="M344 81v27l-28 1 18-7z"/>
+  <path fill="#ed8955" d="M344 136l-22 12 22-23 34-18-17 16 5 24z"/>
+  <use href="#city" fill="#454369"/>
+  <use href="#city" fill="url(#windows)" opacity=".6"/>
+  <use href="#city" fill="#25213f" transform="translate(480 26) scale(-1 1)"/>
+</svg>

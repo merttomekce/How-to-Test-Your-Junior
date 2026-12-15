@@ -59,8 +59,8 @@ const Session=(()=>{
       const device=scene.targets.find(t=>t.type==='device');
       let py=y;
       if (!record.explore && device && Math.abs(device.x-x)<17 && Math.abs(device.y-y)<6) py=273;
-      // Keep pre-redesign saves clear of the wider counter.
-      if (room==='shop' && !Studio.clear(scene,x,y)) py=206;
+      // Older saves can land inside a new display or café table. Return to the aisle.
+      if ((room==='shop'||room==='cafe') && !Studio.clear(scene,x,y)) py=206;
       if (!Studio.clear(scene,x,py)) return null;
       const player={id,x,y:py,dir,coffee:coffee===true?'filter':['filter','latte','espresso'].includes(coffee)?coffee:false,stride:0};
       if (scene.targets[seat]?.type==='seat') player.seat=scene.targets[seat];
@@ -72,7 +72,7 @@ const Session=(()=>{
       if (story?.node.worksheet) story.assessing=!!record.assessing;
       const jobs=new Map(record.jobs);
       for (const job of jobs.values()) if (!Studio.people[job.owner] || !Office[job.floor]) return null;
-      return {name,player,scene,role,story,career:record.career,reviewed:!!record.reviewed,meal,can,jobs,elapsed,explore,day:Daily.create(record.day),visited:new Set(record.visited),
+      return {name,player,scene,role,story,career:record.career,reviewed:!!record.reviewed,meal,can,jobs,elapsed,explore,day:Daily.create(record.day,id),visited:new Set(record.visited),
         met:new Set(record.met),briefed:new Set(record.briefed),recycled:new Set(record.recycled)};
     } catch { return null; } // A stale choice or map must not prevent starting a new day.
   }

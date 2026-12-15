@@ -1,0 +1,95 @@
+/* Only coarse-pointer phones use the handheld layout. Keep keyboard HUD rules separate. */
+#game.mobile{
+  --left:max(9px,env(safe-area-inset-left));
+  --right:max(9px,env(safe-area-inset-right));
+  --top:max(8px,env(safe-area-inset-top));
+  --bottom:max(12px,env(safe-area-inset-bottom));
+  width:100vw;height:100dvh;aspect-ratio:auto;background:linear-gradient(#241e40,#38345c 65%,#241e40);
+  -webkit-touch-callout:none;
+}
+.mobile :is(#world,#passage){position:absolute;inset:0;margin:auto;width:min(100vw,177.7778dvh);height:auto;aspect-ratio:16/9}
+.mobile .hud{inset:var(--top) var(--right) auto var(--left);gap:4px}
+.mobile .status{padding:4px 6px;gap:6px;min-width:0}
+.mobile .portrait{border-radius:5px}
+.mobile .status .portrait{width:36px;flex:none}
+.mobile .day{font-size:10px;gap:5px}
+.mobile .day .sun,.mobile kbd,.mobile #hint,.mobile #milestone,.mobile #learn :is(span,small){display:none}
+.mobile #location{font:700 13px/1.1 Arial,sans-serif;overflow-wrap:anywhere}
+.mobile .tools{gap:4px}
+.mobile .tools button{width:clamp(36px,5.3vw,44px);border-radius:8px}
+.mobile #learn{right:var(--right);top:calc(var(--top) + 53px);padding:4px}
+.mobile #learn b{width:30px;font-size:18px}
+#game.mobile #vitals,#game.mobile.low.left #vitals{top:calc(var(--top) + 51px);bottom:auto;left:var(--left);padding:5px 7px;font:700 12px Arial;gap:9px}
+#game.mobile .quest{top:var(--top);bottom:auto;left:48%;transform:translateX(-50%);padding:6px 9px;max-width:31vw;gap:6px}
+.mobile .quest svg{width:18px}
+.mobile #goal-title{display:none}
+.mobile #goal{font-size:13px;margin:0}
+#game.mobile #touch{
+  --key:clamp(40px,12.5dvh,49px);
+  inset:auto auto var(--bottom) var(--left);
+  grid-template:repeat(3,var(--key))/repeat(3,var(--key));gap:0;
+  border-radius:50%;background:#221f4059;
+}
+.mobile #touch button{font-size:19px;height:100%;border-radius:32%;box-shadow:inset 0 0 0 2px #817c9e;pointer-events:none}
+.mobile #touch button:nth-child(3){grid-area:3/2}
+.mobile #touch button:nth-child(4){grid-area:2/3}
+.mobile #touch button.pressed,.mobile #run[aria-pressed=true]{background:#ffcd68;color:var(--ink)}
+#game.mobile :is(#prompt,#run,#sip){inset:auto var(--right) var(--bottom) auto;transform:none;justify-content:center;min-height:46px;padding:8px 13px;border-radius:12px;font:700 15px Arial}
+#game.mobile #run{position:absolute;width:76px}
+#game.mobile #prompt{bottom:calc(var(--bottom) + 56px);background:#ffcf6a;--edge:#fff1ac;color:#292043;max-width:min(46vw,220px)}
+#game.mobile #sip{right:calc(var(--right) + 82px);font-size:13px}
+.mobile #mini{right:calc(var(--right) + 52px);bottom:auto;top:calc(var(--top) + 52px);width:98px}
+.mobile #mini span{display:none}
+.mobile #award{top:27%;bottom:auto;right:var(--right);font-size:12px;max-width:50vw}
+.mobile:has(dialog[open]) :is(#touch,#run,#learn,.quest,.hud){visibility:hidden}
+.mobile #panel{max-height:94dvh;max-width:96vw}
+.mobile #panel:not([data-mode=pc-shell],[data-mode=phone-shell],[data-mode=style]) #contents button{min-height:43px}
+.mobile #panel:not([data-mode=pause],[data-mode=settings],[data-mode=app],[data-mode=arcade],[data-mode=mission]) #help{display:none}
+.mobile #panel[data-mode=menu] #contents{padding-bottom:18px}
+.mobile #panel:is([data-mode=talk],[data-mode=mission],[data-mode=ending]){margin:auto auto max(10px,env(safe-area-inset-bottom));width:94vw}
+.mobile #panel[data-mode=style] #contents button{min-height:38px}
+.mobile #panel[data-mode=style] #contents button:nth-last-child(-n+3){min-height:44px}
+.mobile #panel[data-mode=pc-shell] .win98-icons{max-height:100%;overflow:auto}
+.mobile .win98-titlebar{touch-action:none}
+@media(orientation:portrait){
+  #game.mobile{--scene:min(100vw,calc((100dvh - 285px)*1.04167))}
+  .mobile :is(#world,#passage){width:var(--scene);aspect-ratio:300/288;top:calc(var(--top) + 90px);bottom:calc(var(--bottom) + 176px)}
+  .mobile .tools{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+  .mobile .tools button{width:clamp(32px,9.5vw,45px)}
+  .mobile #location{font-size:12px;max-width:106px}
+  .mobile .status{padding:4px;gap:4px}
+  .mobile .status .portrait{width:30px}
+  .mobile .day{font-size:9px}
+  #game.mobile #vitals,#game.mobile.low.left #vitals{top:calc(var(--top) + 60px)}
+  .mobile #learn{top:calc(var(--top) + 50px)}
+  #game.mobile #touch{--key:clamp(44px,13vw,60px)}
+  #game.mobile .quest{transform:none;inset:auto var(--right) calc(var(--bottom) + clamp(138px,40vw,185px)) var(--left);max-width:none;min-height:40px}
+  .mobile #mini{top:calc(var(--top) + 46px);width:92px}
+  #game.mobile #prompt{width:44vw;min-height:55px}
+  #game.mobile #sip{right:calc(var(--right) + 80px);min-height:46px;padding:6px;width:clamp(60px,20vw,100px);font-size:12px}
+  .mobile #profile{grid-template-columns:1fr}
+  .mobile #profile fieldset{gap:6px}
+  .mobile #profile fieldset label{padding:6px}
+  .mobile #profile canvas{width:30vw}
+  .mobile #panel[data-mode=style] header .portrait{width:58px}
+  .mobile #panel[data-mode=style] #contents .piece{font-size:12px}
+  .mobile #panel[data-mode=style] #contents .category{font-size:11px}
+  .mobile #panel[data-mode=style] #contents .category:nth-child(10),
+  .mobile #panel[data-mode=style] #contents .category:nth-child(11){grid-column:span 10}
+  .mobile #panel[data-mode=style] #contents .category:nth-child(12){grid-column:span 16}
+  .mobile #panel[data-mode=style] #message{font-size:13px}
+}
+@media(orientation:portrait) and (min-height:780px){
+  .mobile #milestone:not([hidden]){display:block;font:11px Arial;margin-top:4px}
+  .mobile #career{display:none}
+}
+@media(orientation:landscape){
+  #game.mobile.left.low #touch{opacity:.58}
+  #game.mobile.left.low #touch:active{opacity:1}
+}
+@media(orientation:landscape) and (max-width:750px){
+  #game.mobile .quest{top:calc(var(--top) + 54px);left:49%;max-width:35vw}
+  .mobile #goal{font-size:11px}
+  .mobile #mini{width:78px}
+}
+

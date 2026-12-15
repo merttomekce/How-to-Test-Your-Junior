@@ -287,17 +287,23 @@ const Cast = (() => {
       if (neck==='bow') stamp(['RR..RR','RRYYRR','RR..RR'],x,21);
       if (neck==='charm') stamp(['Y...Y','.Y.Y.','..Y..','.YYY.','..Y..'],x,21);
     }
-    if (cut==='bun') {
+    if (cut==='bun' && !look?.hat) {
       stamp(['..#####..','.#HHHHH#.','#HHHHHhh#','#HHHhhhh#','.#hhhhh#.'],3,0);
     }
     stamp(profile?side:front,2,2);
+    if (cut==='crop') {
+      ctx.clearRect(0,0,26,8);
+      stamp(['.....########.....','...##hhHHHhhh##...','..#hhHHHHHhhhhh#..',
+        '.#hHHHhhhhhhHHhh#.','.#HhhhHHhhhhhhhH#.','#hhhhhhhhhhhhhhhh#'],4,3);
+      if (!back) stamp(['...hhhhhssssss','..hhssffffffff','.hhssfffffffff'],6,9);
+    }
     if (cut==='bob') {
       for (const x of [3,19]) stamp(['#Hh#','#Hh#','#Hh#','#Hh#','#hh#','###.'],x,14);
       if (id===12) {
         ctx.fillStyle='#44c7bb';
         ctx.fillRect(6,10,4,2); ctx.fillRect(9,8,3,2);
         stamp(['.##......##.','#YO######OY#','#YO#....#OY#','.##......##.'],7,20);
-      } else stamp(['..WW#','.WWs#','WWs#.','Ws#..','s#...'],4,23);
+      } else if (!junior) stamp(['..WW#','.WWs#','WWs#.','Ws#..','s#...'],4,23);
     }
     if (id===11) {
       ctx.clearRect(0,0,26,11);
@@ -346,6 +352,11 @@ const Cast = (() => {
       for (let x=7;x<20;x+=3) rect('H',x,8,1,3);
     }
     const hat=look?.hat;
+    if (hat) {
+      ctx.clearRect(0,0,26,6);
+      ctx.clearRect(0,6,4,2);
+      ctx.clearRect(22,6,4,2);
+    }
     if (hat && hat!=='cap') {
       const tint=({wool:'C',brim:'Y',beret:'R',bucket:'O'})[hat];
       rect('#',5,2,16,6);rect(tint,6,3,14,5);
@@ -356,6 +367,7 @@ const Cast = (() => {
       if (hat==='bucket') {rect('O',2,8,22,3);rect('W',5,6,16)}
     }
     if (kind==='cap'||hat==='cap') {
+      if (hat==='cap') [colors.c,colors.L,colors.d]=styles[16].slice(2,5);
       stamp(['....##########....','..##LLLLLLLccc##..','.#LLLccYYYccccc#..',
         '.#LLcccYYYccccc#..','.#cccccccccccccc#.','##################','.dddddddddddddddd.'],profile?6:4,3);
     }
@@ -375,10 +387,10 @@ const Cast = (() => {
     }
     if (cut==='clips') {
       for (const x of profile?[3]:[2,19]) stamp(['#HHhh','#Hhh#','#hhH#','#hHHh','#hhH#','.hh##','..##.'],x,13);
-      if (!back && dir!=='right') stamp(['YY..','.YY.','YY..','.YY.'],5,7);
+      if (!back && dir!=='right' && !hat && !look?.extra) stamp(['YY..','.YY.','YY..','.YY.'],5,7);
       if (back) rect('h',6,17,14,3);
     }
-    if (id===17 && !look?.cut && !back) stamp(['...Y','..YY','.YY.','YY..'],10,4);
+    if (id===17 && !look?.cut && !back && !hat) stamp(['...Y','..YY','.YY.','YY..'],10,4);
     if (kind==='band') rect('R',4,9,18,2);
     if (kind==='star') stamp(['..Y..','YYYYY','.YYY.','Y...Y'],4,9);
     if (kind==='rose') stamp(['.RRR.','RRWRR','.RRR.','C.C..'],4,10);
@@ -449,28 +461,27 @@ const Cast = (() => {
     cache.set(key,cell);
     return cell;
   }
-  const atlas=new Image();
-  atlas.src='art/portraits.png';
-  const newTeam=new Image();
-  newTeam.src='art/new-team.png';
-  const staff=new Image();
-  staff.src='art/staff.png';
-  const cook=new Image();
-  cook.src='art/rosie.png';
-  const ready=Promise.all([Portrait.ready,atlas.decode(),newTeam.decode(),staff.decode(),cook.decode()]);
+  const portraits=new WeakMap();
   function portrait(canvas,id,large=false,look) {
-    const custom=look && (look.cut||look.hair||look.skin||look.coat||look.hat||look.extra||look.neck);
-    if (custom && (id===16 || id===17)) return Portrait.draw(canvas,id,look);
-    if ((large || id===16 || id===17) && atlas.naturalWidth) {
-      const [sheet,cols,rows,slot]=id===44?[cook,1,1,0]:id>=20?[staff,6,4,id-20]:id>=16?[newTeam,2,2,id-16]:[atlas,4,4,id];
+    const player=id===16 || id===17;
+    const request={};
+    portraits.set(canvas,request);
+    if (player && Portrait.available) return Portrait.draw(canvas,id,look||{});
+    // Show a sprite while loading, and never paint a late response over the next speaker.
+    canvas.width=canvas.height=24;
+    canvas.getContext('2d').drawImage(sprite(id,'down',0,false,false,false,'',look),-1,0);
+    if (!large && !player) return;
+    const [name,cols,rows,slot]=id===44?['rosie',1,1,0]:id>=20?['staff',6,4,id-20]:id>=16?['new-team',2,2,id-16]:['portraits',4,4,id];
+    const fallback=()=>Art.load('art/'+name+'.png').then(sheet=>{
+      if (portraits.get(canvas)!==request) return;
       const w=sheet.naturalWidth/cols, h=sheet.naturalHeight/rows;
       canvas.width=canvas.height=300;
       canvas.getContext('2d').drawImage(sheet,(slot%cols)*w+3,Math.floor(slot/cols)*h+3,w-6,h-6,0,0,300,300);
-      return;
-    }
-    canvas.width=24;
-    canvas.height=24;
-    canvas.getContext('2d').drawImage(sprite(id,'down',0,false,false,false,'',look),-1,0);
+    }).catch(console.warn);
+    if (!player) return fallback();
+    Portrait.ready.then(()=>{
+      if (portraits.get(canvas)===request) Portrait.draw(canvas,id,look||{});
+    },fallback);
   }
-  return {sprite,portrait,ready};
+  return {sprite,portrait,get ready(){return Portrait.ready}};
 })();

@@ -104,17 +104,32 @@ const Wardrobe=(()=>{
     portal:['.CCC.','C...C','C...C','.OOO.'],
     moss:['.RRR.','RWRWR','RRRRR','.WWW.','.W#W.']
   };
-  function restore(saved) {
+  const cutsByPlayer={
+    16:['bun','bob','braid','puffs','mane','tail'],
+    17:['crop','crest','wave','curl','fringe']
+  };
+  // Crown accessories share space with hats. Glasses and earrings can stay.
+  const onCrown=extra=>['band','star','rose','phones'].includes(extra);
+  function tryPiece(worn,slot,id) {
+    const next={...worn,[slot]:id};
+    if (slot==='hat' && id!=='bare' && onCrown(next.extra)) next.extra='none';
+    if (slot==='extra' && onCrown(id)) next.hat='bare';
+    return next;
+  }
+  function restore(saved,playerId) {
     const owned=[], worn={};
     for (const [slot,[,items]] of Object.entries(catalog)) {
       for (const [id,,price] of items) {
         if (price && !(Array.isArray(saved?.owned) && saved.owned.includes(id))) continue;
         if (price) owned.push(id);
+        // Preserve old purchases, but only equip a cut drawn for this player.
+        if (slot==='cut' && price && cutsByPlayer[playerId] && !cutsByPlayer[playerId].includes(id)) continue;
         if (saved?.worn?.[slot]===id) worn[slot]=id;
       }
     }
     // The original catalog kept the rookie cap in the accessory slot.
     if (!worn.hat && saved?.worn?.extra==='cap' && owned.includes('cap')) worn.hat='cap';
+    if (worn.hat && worn.hat!=='bare' && onCrown(worn.extra)) worn.extra='none';
     return {owned,worn};
   }
   function look({worn}) {
@@ -126,78 +141,103 @@ const Wardrobe=(()=>{
     }
     return Object.values(result).some(Boolean)?{...result,top:worn.coat,shortSleeves:['tee','polo','jersey'].includes(worn.coat),patch:patches[worn.coat],key:ids.join('-')}:null;
   }
-  function open(state,show,close) {
+  // The counter shows everything. Each rail offers a smaller edit of the same catalog.
+  const rails={
+    All:null,
+    Men:['vice','dust','polo','vest','flannel','suit','cargo','chino','track','utility','hike','loaf','court','retro','cap','brim','tie','bow','canvas','signal'],
+    Women:['portal','stripe','polo','jersey','suit','flannel','pleat','bike','sail','ripped','disco','ruby','punk','mint','sandals','beret','wool','wrap','charm','violet','reef'],
+    Kids:['moss','tee','jersey','stripe','short','track','tartan','rain','skate','lime','bucket','cap','scarf','bow','reef','violet']
+  };
+  function inventory({owned,worn}) {
+    return Object.entries(catalog).flatMap(([slot,[title,items]])=>{
+      const names=items.filter(([id])=>owned.includes(id))
+        .map(([id,name])=>name+(id===worn[slot]?' · wearing':''));
+      return names.length?[[title,names.join(' / ')]]:[];
+    });
+  }
+  function showSprites(id,badge,preview) {
+    const canvas=document.getElementById('sprite-look');
+    const ctx=canvas.getContext('2d');
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#55315855';
+    ['down','right','up'].forEach((dir,i)=>{
+      const x=6+i*33;
+      ctx.fillRect(x+3,41,20,2);
+      ctx.drawImage(Cast.sprite(id,dir,0,false,badge,false,'',preview),x,2);
+    });
+  }
+  function open(state,show,close,rail='All',initialSlot='coat') {
     const {day,player}=state, {owned,worn}=day.wardrobe;
-    const sign=()=>'Hem Club  /  '+day.credits+' cr';
-    function browse(slot,index) {
-      const [title,items]=catalog[slot];
-      const current=Math.max(0,items.findIndex(i=>i[0]===worn[slot]));
-      index??=current;
-      const [id,name,price,,note]=items[index];
-      const cost=owned.includes(id)?0:price;
+    let draft={...worn};
+    function browse(slot,focus) {
+      const [title,all]=catalog[slot];
+      const shared=['hair','skin','cut','extra'].includes(slot);
+      const items=all.filter(([id],i)=>slot==='cut' ? !i || cutsByPlayer[player.id].includes(id) :
+        !i || shared || !rails[rail] || rails[rail].includes(id) || id===draft[slot]);
+      const selected=items.find(([id])=>id===draft[slot])||items[0];
+      const [id,name,,,note]=selected;
+      const changes=Object.entries(catalog).flatMap(([key,[,list]])=>{
+        const item=list.find(([value])=>draft[key]===value);
+        return item && item[0]!== (worn[key]||list[0][0])?[item]:[];
+      });
+      const cost=changes.reduce((sum,[key,,price])=>sum+(owned.includes(key)?0:price),0);
+      const preview=look({worn:draft});
       function equip() {
-        if (cost && !owned.includes(id)) {
-          if (day.credits<cost) return;
-          day.credits-=cost;
-          owned.push(id);
-        }
-        worn[slot]=id;
-        Cast.portrait(document.getElementById('hero'),player.id,false,look(day.wardrobe));
-        browse(slot,index);
+        if (day.credits<cost || !changes.length) return;
+        day.credits-=cost;
+        for (const [key,,price] of changes) if (price && !owned.includes(key)) owned.push(key);
+        Object.assign(worn,draft);
+        Cast.portrait(document.getElementById('hero'),player.id,false,preview);
+        browse(slot);
       }
-      const tabs=Object.entries(catalog).map(([key,[label]])=>[label,()=>browse(key)]);
-      const tiles=items.map(([key,label,value],i)=>[label,()=>browse(slot,i),null,
-        i===current?'Wearing':owned.includes(key)?'Owned':value?value+' cr':'Free']);
-      show('style',9,sign()+'  /  '+title,name,note || 'Select a piece to try it on.',[
-        ...tabs,...tiles,
-        [current===index?'Wearing':cost?'Buy & wear':'Wear',equip,null,
-          cost?cost+' cr'+(cost>day.credits?' · Short on credits':''):price?'Owned':'Free',current===index||cost>day.credits],
+      const sections=Object.keys(rails).map(label=>[label,()=>{
+        rail=label;
+        browse('coat',label);
+      }]);
+      const tabs=Object.entries(catalog).map(([key,[label]])=>[label,()=>browse(key,label)]);
+      const tiles=items.map(([key,label,value])=>[label,()=>{
+        draft=tryPiece(draft,slot,key);
+        browse(slot,label);
+      },null,key===(worn[slot]||all[0][0])?'Wearing':owned.includes(key)?'Owned':value?value+' cr':'Free']);
+      const summary=changes.length?changes.map(item=>item[1]).join(' + '):note||'Try on a few pieces together.';
+      show('style',9,'Hem Club · '+day.credits+' cr / '+title,name,summary,[
+        ...sections,...tabs,...tiles,
+        ['Reset',()=>{draft={...worn};browse(slot)},null,null,!changes.length],
+        [!changes.length?'Wearing':cost?'Buy & wear':'Wear',equip,null,
+          cost>day.credits?'Need '+(cost-day.credits)+' cr more':changes.length?cost+' cr':null,!changes.length||cost>day.credits],
         ['Done',close]
       ]);
-      const buttons=document.querySelectorAll('#contents button');
-      const selected=buttons[tabs.length+index];
-      tabs.forEach(([label],i)=>{
-        buttons[i].className='category';
-        buttons[i].setAttribute('aria-pressed',label===title);
-      });
+      const buttons=[...document.querySelectorAll('#contents button')];
+      const mark=(button,kind,selected)=>{
+        button.className=kind;
+        button.setAttribute('aria-pressed',String(selected));
+      };
+      sections.forEach(([label],i)=>mark(buttons[i],'rail',label===rail));
+      tabs.forEach(([label],i)=>mark(buttons[sections.length+i],'category',label===title));
+      const offset=sections.length+tabs.length;
       items.forEach(([key],i)=>{
-        const button=buttons[tabs.length+i];
-        button.className='piece';
-        button.setAttribute('aria-pressed',button===selected);
+        const button=buttons[offset+i];
+        mark(button,'piece',key===id);
         const icon=document.createElement('canvas');
-        icon.width=26;
-        const [top,height]=({coat:[17,15],bottom:[27,12],shoe:[33,7],pack:[17,16],
-          neck:[16,14],hat:[0,16]})[slot] || [0,23];
-        icon.height=height;
-        // Show the actual hair and complexion in the swatches, even under a hat.
-        const sample={...worn,[slot]:key};
+        const sample=tryPiece(draft,slot,key);
         if (['hair','cut','skin'].includes(slot)) {
           delete sample.hat;
           delete sample.extra;
         }
         if (slot==='shoe') delete sample.bottom;
         if (slot==='coat') delete sample.neck;
-        const outfit=look({worn:sample});
-        icon.getContext('2d').drawImage(Cast.sprite(player.id,slot==='pack'?'up':'down',0,false,false,false,'',outfit),0,-top);
+        Portrait.swatch(icon,player.id,look({worn:sample}),slot);
         button.prepend(icon);
       });
-      selected.focus({preventScroll:true});
-      const preview=look({worn:{...worn,[slot]:id}});
+      const chosen=buttons[offset+items.indexOf(selected)];
+      (buttons.find(b=>b.textContent===focus)||chosen).focus({preventScroll:true});
       Cast.portrait(document.getElementById('speaker'),player.id,true,preview);
       const canvas=document.getElementById('detail');
       canvas.hidden=false;
-      canvas.width=144;
-      canvas.height=48;
-      const ctx=canvas.getContext('2d');
-      ['down','right','up'].forEach((dir,i)=>{
-        ctx.fillStyle=i===1?'#514975':'#383459';
-        ctx.fillRect(i*48,0,48,48);
-        ctx.fillStyle='#25223e';
-        ctx.fillRect(i*48+12,42,24,2);
-        ctx.drawImage(Cast.sprite(player.id,dir,0,false,!!state.role,false,'',preview),i*48+11,3);
-      });
+      Portrait.figure(canvas,player.id,preview);
+      showSprites(player.id,!!state.role,preview);
     }
-    browse('coat');
+    browse(initialSlot);
   }
-  return {restore,look,open};
+  return {restore,look,open,inventory};
 })();

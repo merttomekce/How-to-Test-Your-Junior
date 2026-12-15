@@ -57,6 +57,7 @@ module.exports=async function explore({page,press,value}) {
   await pick('Print a copy');
   await wait(100);
   await press('b');
+  await pick('Keepsakes');
   assert.match(await value('#contents'),/Printout.*Meet me/s);
   await press('Escape');
   await enter(4,260,160);
@@ -78,9 +79,13 @@ module.exports=async function explore({page,press,value}) {
   await press('e');
   assert.match(await value('#message'),/used today/);
   await press('Escape');
-  await enter(3,250,273);
+  await enter(3,445,237);
   await press('e');
   assert.deepEqual(await page.evaluate(()=>Session.load().explore.lights),[3]);
+  await enter(3,482,227);
+  await press('e');
+  assert.equal(await value('#heading'),'Coffee bar');
+  await press('Escape');
   await enter(7,260,273);
   await press('e');
   await pick('City model');

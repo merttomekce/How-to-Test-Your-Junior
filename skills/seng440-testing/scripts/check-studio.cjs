@@ -40,6 +40,12 @@ function reachable(scene,start) {
 }
 const shop=breakRoom(-1,'shop');
 reachable(shop,shop.entry);
+for(const [x,y,rail] of [[133,200,'Men'],[430,200,'Women'],[422,226,'Kids']]) {
+  assert.equal(nearest(shop,{x,y}).rail,rail);
+}
+assert.equal(nearest(shop,{x:139,y:225}).slot,'shoe');
+assert.equal(nearest(shop,{x:186,y:238}).type,'seat');
+assert.equal(breakRoom(0,'cafe').targets.filter(t=>t.type==='seat').length,8);
 assert.equal(floors.length,8);
 assert.equal(roles.length,7);
 for (const [,floor] of roles) assert(floor>0 && floor<7);

@@ -93,8 +93,30 @@ async function tour(page) {
     assert.equal(await value('#location'),'Hem Club');
     await walk('w',890);
     await press('e');
+    const previews=()=>page.evaluate(()=>['detail','sprite-look'].map(id=>document.getElementById(id).toDataURL()));
+    assert(await page.locator('#sprite-look').isVisible());
+    const original=await previews();
+    await pick('Haircuts');
+    await pick('Cloud puffs');
+    const hair=await previews();
+    assert(hair.every((image,i)=>image!==original[i]));
+    await pick('Tops');
+    assert((await previews()).every((image,i)=>image===hair[i]));
+    await pick('Pier knit');
+    assert((await previews()).every((image,i)=>image!==hair[i]));
+    assert.match(await value('#message'),/Pier knit.*Cloud puffs/);
+    assert.match(await value('#contents'),/Buy & wear.*5 cr/s);
+    await pick('Reset');
+    assert((await previews()).every((image,i)=>image===original[i]));
+    assert.equal(await page.evaluate(()=>Session.load().day.credits),24);
     await pick('Sunset Bypass');
     assert.equal(await page.locator('#speaker').evaluate(c=>c.width),300);
+    const size=async()=> (await page.locator('#detail').boundingBox()).height;
+    const normal=await size();
+    await page.locator('#zoom-body').click();
+    assert(await size()>normal);
+    await press('Escape');
+    assert.equal(await size(),normal);
     await page.locator('#zoom-look').click();
     assert.equal(await page.locator('#zoom-look').getAttribute('aria-expanded'),'true');
     await press('Escape');
@@ -113,7 +135,7 @@ async function tour(page) {
       await pick(item);
       await page.locator('#contents button').nth(-2).click();
     }
-    assert.equal(total,96);
+    assert.equal(total,91); // The five cuts for the other player stay off this rail.
     assert.equal(await page.locator('#hero').evaluate(c=>c.width),300);
     const variants=await page.evaluate(()=>{
       const canvas=document.createElement('canvas');
@@ -146,6 +168,12 @@ async function tour(page) {
       assert.equal(await value('#heading'),item);
     }
     await pick('Done');
+    await press('b');
+    await pick('Wardrobe');
+    assert.match(await value('#contents'),/Sunset Bypass · wearing/);
+    assert.match(await value('#contents'),/Cloud puffs · wearing/);
+    assert(await page.locator('#detail').isVisible());
+    await press('b');
     await walk('s',1400);
     await press('e');
     assert.equal(await value('#location'),'Studio Street');
@@ -284,6 +312,11 @@ async function tour(page) {
     await walk('d',1000);
     await press('e');
     assert.match(await value('#message'),/like your cheese sandwich/);
+    await press('2');
+    assert.doesNotMatch(await value('#message'),/\+1 apple cookie/);
+    assert.equal(await page.evaluate(()=>Session.load().day.cookies),1);
+    await press('1');
+    await press('e');
     await press('3');
     await press('Tab');
     assert.match(await value('#contents'),/Rosie/);

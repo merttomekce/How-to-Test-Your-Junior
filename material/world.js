@@ -66,28 +66,39 @@ const Studio = (() => {
   function breakRoom(floor,kind) {
     if (floor===street && kind==='shop') return {
       floor, breakRoom:kind, actors:[], entry:{x:280,y:255,dir:'up',stride:0},
-      solids:[[40,110,106,84],[414,110,106,84],[197,110,166,50]],
-      targets:[{type:'style',label:'Browse the collection',x:280,y:164,range:63},
-        {type:'return',label:'Exit to Studio Street',x:280,y:300,range:35}]
+      solids:[[83,110,95,71],[382,110,95,71],[205,107,150,48],
+        [72,249,101,56],[173,262,26,43],[367,249,121,56]],
+      targets:[
+        {type:'style',label:'Browse the collection',x:280,y:160,sx:284,sy:109,range:60},
+        {type:'return',label:'Exit to Studio Street',x:280,y:300,range:35},
+        {type:'style',label:'Browse men’s clothes',rail:'Men',x:133,y:186,sy:149,range:38},
+        {type:'style',label:'Browse women’s clothes',rail:'Women',x:430,y:186,sy:149,range:38},
+        {type:'style',label:'Browse kids’ clothes',rail:'Kids',x:422,y:243,sy:262,range:38},
+        {type:'style',label:'Try on shoes',slot:'shoe',x:139,y:243,sy:260,range:32},
+        {type:'seat',label:'Sit on the bench',x:186,y:256,sx:184,sy:297,range:24}
+      ]
     };
     const cafe=kind==='cafe';
     if (!rooms[floor] || (cafe ? floor!==0 : kind!=='restroom')) throw Error('No such room on this floor');
     const targets=cafe ? [
-      {x:161,y:185,type:'lunch',range:42,label:'Get lunch'},
-      {x:232,y:185,type:'person',id:44,range:40,label:'Talk to '+people[44][0]},
-      {x:329,y:185,type:'coffee',range:36,label:'Get coffee'},
-      ...[25,96,156,230].map(x=>({x,y:235,sx:x,sy:279,type:'seat',range:23,label:'Sit at the table'}))
+      {x:146,y:173,sx:136,sy:125,type:'lunch',range:53,label:'Get lunch'},
+      {x:226,y:173,type:'person',id:44,range:54,label:'Talk to '+people[44][0]},
+      {x:368,y:173,sx:370,sy:122,type:'coffee',range:61,label:'Get coffee'},
+      ...[30,78,114,160,337,384,416,463].map(x=>({
+        x,y:258,sx:x,sy:292,type:'seat',range:25,label:'Sit at the table'
+      }))
     ] : [
-      ...[92,161,230].map(x=>({x,y:189,type:'wc',range:30,label:'Use restroom'})),
-      ...[320,387,453].map(x=>({x,y:183,type:'sink',range:32,label:'Wash hands'}))
+      ...[62,109,155,202,248].map(x=>({x,y:182,sy:142,type:'wc',range:30,label:'Use restroom'})),
+      ...[309,354,399,443,488].map(x=>({x,y:179,sy:148,type:'sink',range:32,label:'Wash hands'}))
     ];
     targets.push({x:cafe?533:27,y:212,type:'return',range:29,label:'Back to floor '+(floor||'G')});
     return {floor,breakRoom:kind,actors:[],targets,
-      room:cafe?{seated:{id:44,x:232,edge:116}}:null,
+      room:cafe?{seated:{id:44,x:225,edge:129}}:null,
       entry:{x:cafe?513:47,y:212,dir:cafe?'left':'right'},
       solids:cafe
-        ? [[0,0,98,170],[98,0,327,184],[425,0,135,178],[8,237,103,60],[139,237,107,60]]
-        : [[0,0,265,188],[265,0,295,182]]};
+        ? [[0,0,89,156],[89,0,377,170],[466,0,94,156],
+          [18,264,72,34],[102,264,71,34],[326,264,70,34],[405,264,70,34],[481,255,47,42]]
+        : [[0,0,272,177],[272,0,288,174]]};
   }
 
   // One small keepsake per floor. Keep the main aisle free for through traffic.
@@ -98,7 +109,7 @@ const Studio = (() => {
   ];
   const devices=[
     [215,'water','Water cooler'],[283,'tv','Studio TV'],[320,'printer','Print station'],
-    [250,'light','Desk lights'],[319,'water','Water cooler'],[288,'radio','Music system'],
+    [445,'light','Desk lights'],[319,'water','Water cooler'],[288,'radio','Music system'],
     [283,'printer','Print station'],[260,'tv','Studio TV']
   ];
   function map(floor,found=[]) {
@@ -134,7 +145,7 @@ const Studio = (() => {
     }
     if (room.coffee) {
       const [x,y]=room.coffee;
-      targets.push({x,y,type:'coffee',range:24,label:'Get coffee'});
+      targets.push({x,y,sy:floor===3?242:y,type:'coffee',range:24,label:'Get coffee'});
     }
     if (room.arcade) {
       const [x,y]=room.arcade;
@@ -143,8 +154,12 @@ const Studio = (() => {
     const [x,y,label,crop,description]=room.exhibit;
     targets.push({x,y,label,crop,description,range:25,type:'inspect'});
     const [px,device,title]=devices[floor];
-    solids.push([px-12,282,24,6]);
-    targets.push({x:px,y:285,type:'device',device,label:title,range:23});
+    // The lamp is already painted on the archive cabinet beside the coffee machine.
+    if (device==='light') targets.push({x:px,y:247,sy:236,type:'device',device,label:title,range:23});
+    else {
+      solids.push([px-12,282,24,6]);
+      targets.push({x:px,y:285,type:'device',device,label:title,range:23});
+    }
     const [fx,fy,name]=finds[floor];
     if (!found.includes(floor)) targets.push({x:fx,y:fy,type:'find',label:'Pick up '+name,range:16});
     return {floor,actors,solids,targets,room};

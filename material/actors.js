@@ -170,7 +170,7 @@ const Cast = (() => {
     const [f,s,r] = faces[id>=20?staffLooks[id-20][3]:[2,0,1,2,0,2,1,0,1,0,0,1,2,1,0,2,2,0,1,2][id]];
     const junior=id===9 || id===16 || id===17;
     const colors = {'#':ink,h,H,c,L,d,f,F:f,s,r,W:'#fff7db',Y:'#ffdc51',O:'#f59534',o:'#ad4c35',
-      p:'#384469',P:'#58699a',R:'#dc4543'};
+      p:'#384469',P:'#58699a',R:'#dc4543',C:'#7af4eb'};
     function rect(color,x,y,w=1,t=1) {
       ctx.fillStyle = colors[color];
       ctx.fillRect(x,y,w,t);
@@ -323,7 +323,7 @@ const Cast = (() => {
       rect('#',x-1,y+5,7,call?11:5);
       rect('c',x,y+6,5,call?9:3);
       rect('#',x,y,5,9);
-      rect(call?'p':'#7af4eb',x+1,y+1,3,5);
+      rect(call?'p':'C',x+1,y+1,3,5);
       rect('W',x+2,y+7);
       rect('f',x-1,y+4,2,3);
     } else if (pose==='watch') {

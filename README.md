@@ -2,6 +2,8 @@
 
 **SENG 440 · Master game design and development guide**
 
+[Play How to Test Your Junior?](https://how-to-test-your-junior.vercel.app/) · [Play offline](#studio-tour)
+
 You arrive outside **Popstar Games** on your first day as a junior employee. The studio is about to launch **Grand Test Auto**. A playtester loaded a checkpoint midway through a city mission and the next objective vanished from the map. Can the player still progress if they know where to go? With one test window left, the Project Manager needs a release recommendation backed by results from the right build.
 
 [Building and controls](#building-and-controls) · [Roles and routes](#roles-and-routes) · [Release meeting](#release-meeting) · [Technical design](#technical-design) · [Learning goals](#learning-goals) · [Current prototype](#current-prototype)
@@ -402,6 +404,10 @@ node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3 -
 ```
 
 ### Studio tour
+
+**Online play** — [Open the game](https://how-to-test-your-junior.vercel.app/) in a desktop browser. The hosted game and local HTML file keep separate browser saves.
+
+**Publishing** — The Vercel project `how-to-test-your-junior` follows the GitHub `main` branch. Vercel builds from `material/` using [vercel.json](material/vercel.json) and serves the generated `dist/` folder at the same game URL after a successful production deployment.
 
 Clone the repository or extract the ZIP. Keep the contents of `material/` together and open [`material/index.html`](material/index.html) directly in a desktop browser. No server or installation is required.
 

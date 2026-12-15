@@ -32,7 +32,7 @@ const Session=(()=>{
       floor:scene.floor,room:scene.breakRoom,origin:scene.origin,washNeeded:scene.washNeeded,
       badge:Studio.roles.indexOf(role),visited:[...visited],met:[...met],briefed:[...briefed],
       recycled:[...recycled],jobs:[...jobs],meal,can,unit:story?.unit.floor,
-      path:story?.history.map(({id,label})=>[id,label])});
+      path:story?.history.map(({id,label,submission})=>submission ? [id,label,submission] : [id,label])});
     if (available && json!==last) write(slot,json);
     last=json;
   }
@@ -58,8 +58,8 @@ const Session=(()=>{
       if (scene.targets[seat]?.type==='seat') player.seat=scene.targets[seat];
       const story=unit==null?null:Missions.begin(unit,role[0],name);
       if (unit!=null && !story) return null;
-      for (const [node,label] of path||[]) {
-        if (story.node.id!==node || !story.choose(story.node,story.node.options.findIndex(o=>o.label===label))) return null;
+      for (const [node,label,submission] of path||[]) {
+        if (story.node.id!==node || !story.choose(story.node,story.node.options.findIndex(o=>o.label===label),submission)) return null;
       }
       const jobs=new Map(record.jobs);
       for (const job of jobs.values()) if (!Studio.people[job.owner] || !Office[job.floor]) return null;

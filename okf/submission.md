@@ -18,7 +18,11 @@ Upload the five deliverables before the Week 12 class. Begin file names with the
 - [ ] **Design document (PDF).** Eight-component [design card](design.md), alignment, TMMi mapping, misconception table, case and evidence, pre-test and post-test, and [anonymous pilot notes](pilot.md).
 - [ ] **Declarations (PDF).** [AI use and contribution statement](declarations.md), plus permission for reuse if granted.
 
-# Class demo
+# K6 showcase contribution
+
+The separate Student Presentation & Evaluation Guidelines specify a ten-minute showcase. Present one group design sheet for five minutes and show a five-minute recording with at least one full problem, decision, feedback and learning cycle. Integrate the [K6 materials](../docs/k6/) with the other units and keep the project submission deadline. Confirm academic authorship, registration identifiers, pilot results and the shared link before uploading.
+
+# Original project brief demo
 
 Give a demo of up to 15 minutes in Week 12 or 13. Confirm week dates against the academic calendar and check the instructor's announcement for the presentation order.[^course-brief]
 

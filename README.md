@@ -302,6 +302,14 @@ The [K5 module](material/k5.js) keeps the same builds and saves as K3 and K4 and
 node skills/seng440-testing/scripts/check-k5.cjs
 ```
 
+### Play K6
+
+Open the [evidence desk](material/k6.html) offline or collect a badge, meet Zoe on 6 and talk to Emre. **How to assess** explains the sample. Classify the records, review the two missions, cite a source for each practice and decide what the Level 2 coverage permits. Preview an improvement plan and submit it. In the studio, visit Sam on 7 and open the notebook with Tab for the breakdown. The [K6 worksheet](okf/k6.md) describes the sample and provisional rubric.
+
+Run `node skills/seng440-testing/scripts/check-k6.cjs` to exercise both packet sizes, report validation, handoff and scoring for all seven badges.
+
+Run `node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k6` with Playwright and Chrome to verify the submitted report survives **Continue**. Append `--visitor` for the Support badge. Esc keeps an unfinished worksheet in the current session. File it before reloading to keep the report.
+
 ### A day in the studio
 
 The clock starts at **09:00**. Two seconds of active play advance it by one minute. Menus, dialogue and hidden tabs pause the clock. At **19:00** the light stays at evening settings and play continues without a deadline. Continue restores the clock and current floor routine.
@@ -365,7 +373,7 @@ The **CAFE** is on the left of the ground floor (G). Press **E** to enter, get l
 
 Follow the gold marker. Noor stands near the elevator, Owen stands by the middle desk and Rig 3 is the lower-left workstation. Press **E** to resume after leaving a conversation. Use **H** outside dialogue for the 2.4 and 2.5 guide. **Tab** shows the records and decision history. Travel to **7** and speak to Sam to review the release. Returning early keeps the case open.
 
-The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. Use **Continue** to resume a saved day. Floors 1–5 have playable cases. The assessment case on 6 and a combined release meeting remain planned.
+The [K3 module](material/k3.js) simulates a comparison build, a release candidate and a changed build. It records the setup, steps, expected result, observations and verdict for each run. The ten endings depend on the handoff, evidence and recommendation. Restart to try another badge. Use **Continue** to resume a saved day. Floors 1 to 6 have playable cases. A combined release meeting remains planned.
 
 Run these checks from the repository root. The first four use Node alone. The browser tests require Playwright and Chrome.
 

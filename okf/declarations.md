@@ -14,6 +14,9 @@ The course brief allows AI for language editing, image generation, and coding. T
 
 | Tool | Where | Purpose |
 | --- | --- | --- |
+| Codex, Playwright, Microsoft Zira, FFmpeg and ReportLab | K6 course review and demo | Codex organized the draft mapping, misconceptions, parallel assessment items and scoring criteria from the existing exercise. Playwright captured the local browser. Microsoft Zira synthesized the English narration. FFmpeg encoded the MP4. ReportLab formatted the K6 handouts. Academic content requires team authorship and instructor clarification of permitted assistance. |
+| OpenAI Codex | K6-02 rating and improvement screen | Implemented evidence citations, rating controls, scope checks, draft coaching prompts, the action plan and report. Added editable short answers, plan templates and a provisional learning score. Tested the standalone and studio flows. Coaching text, score rules and academic judgments await owner review. |
+| OpenAI Codex | K6 planning, design, pilot worksheets and evidence desk | Reviewed cases and course instructions, located references and drafted the structure, alignment and pilot protocol. Condensed eight existing team records, implemented the offline and in-game evidence desk and tested the flow. Oğuzhan Tarhan selected dual access, execution and monitoring goals, and the K5 timeline. Source excerpts, course edition, final mapping and teaching content await owner review. |
 | OpenAI Codex | Studio gameplay | Implemented running, camera easing, interaction markers, transitions, footsteps, menus, settings, local saves and browser regression checks. |
 | OpenAI Codex | Studio atmosphere | Implemented daily routines, ambient exchanges, idle poses, lighting, particles, clock, synthesized audio and tests. |
 | OpenAI Codex | Office simulation | Added energy, café purchases, a saved bag and wallet, desk decoration, friendship levels, rest and automated checks. |
@@ -40,8 +43,8 @@ Record the roles from the [registration page](registration.md) and the two or mo
 
 | Member | Role | Task IDs owned | Other contributions |
 | --- | --- | --- | --- |
+| Oğuzhan Tarhan | K6 unit owner · design and development | K6-01, K6-02 | Selected the K5 timeline, dual entry, immediate feedback and guided answer format. Chose a learning score with an explanation. |
 | Ahmet (ahmetkrkyn0) | Player Support developer | K4-01, K4-02 | K4 case, route checks and worksheet |
-| | | | |
 
 # Permission for reuse
 

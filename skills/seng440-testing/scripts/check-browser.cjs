@@ -18,6 +18,7 @@ async function tour(page) {
   const k4=process.argv.includes('--k4');
   const social=process.argv.includes('--social');
   const k5=process.argv.includes('--k5');
+  const k6=process.argv.includes('--k6');
   const artist=process.argv.includes('--artist');
   const k2=process.argv.includes('--k2');
   const k1=process.argv.includes('--k1');
@@ -134,7 +135,15 @@ async function tour(page) {
   await shot('Mina');
   await press('1');
   assert.equal(await value('#heading'),'Choose your badge');
-  const [badge,home]=k5?[artist?5:4,5]:k1?[0,1]:k2?(visitor?[6,6]:[1,2]):k4?(visitor?[6,6]:[3,4]):(visitor?[3,4]:[2,3]);
+  function badgeForRoute() {
+    if (k6) return visitor?[3,4]:[6,6];
+    if (k5) return [artist?5:4,5];
+    if (k1) return [0,1];
+    if (k2) return visitor?[6,6]:[1,2];
+    if (k4) return visitor?[6,6]:[3,4];
+    return visitor?[3,4]:[2,3];
+  }
+  const [badge,home]=badgeForRoute();
   for (let i=0;i<badge;i++) await press('s');
   await press('Enter');
   assert.equal(await value('#heading'),'Mina');
@@ -197,6 +206,11 @@ async function tour(page) {
   } else await walk('d',2760);
   await press('e');
   assert.equal(await value('#heading'),'Elevator');
+  if (k6) {
+    await require('./play-k6.cjs')({page,walk,value,press});
+    assert.deepEqual(errors,[]);
+    return;
+  }
   if (k5) {
     await require('./play-k5.cjs')({page,walk,value,press});
     assert.deepEqual(errors,[]);

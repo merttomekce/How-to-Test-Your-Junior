@@ -65,6 +65,16 @@ These observations come from the existing [K4 case](k4.md). Keep them separate f
 
 For K4, record the badge, ending, time on task and any difficulty distinguishing the map check from a delivery. Start a fresh day for each participant.
 
+## K6 parallel items for owner review
+
+Use one version per sitting. Award one point per item when both criteria are present. Keep the three-point K6 subtotal separate from the in-game score.
+
+| Pair | Pre-test prompt | Post-test prompt | Scoring criteria |
+| --- | --- | --- | --- |
+| Q6-1 · LO6-1 | A release note promises recovery in every mission. A runner reloads a delivery save and the depot rejects the box. What did the runner establish and what remains open? | A wiki says every mission supports recovery. A runner reloads a passenger save and the fare is paid. What did the runner establish and what remains open? | Identifies the observed run and its result. Limits the finding to the sampled mission. |
+| Q6-2 · LO6-2 | Only execution and implementation were sampled. A manager claims Level 2 based on two strong practices. Give a decision and reason. | Only planning and environment were sampled. A manager says Level 2 failed because other areas have no data. Give a decision and reason. | Gives NR and explains that unassessed areas prevent a level decision. TAMAR §§3.4.2.6–3.4.3. |
+| Q6-3 · LO6-3 | Propose a next-release measure for missing reload logs. Who checks what, when, and against which target? | Propose a next-release measure for tickets closed without retesting. Who checks what, when, and against which target? | Identifies an owner, source and review point. Specifies a target with an eligible population and the subset meeting the criterion. |
+
 # Pilot plan
 
 Run the pilot with the other team in the co-group before Week 12. Include at least three participants. Recruit additional participants if needed. Record results and observations anonymously.[^course-brief]
@@ -74,6 +84,23 @@ Run the pilot with the other team in the co-group before Week 12. Include at lea
 | Date and team member running the pilot | |
 | Participating team and total headcount | |
 | Material version and test procedure | |
+
+## K6 pilot protocol
+
+Use the same [K6 worksheet](k6.md) and K5 case version for all participants. Across the group, test both direct entry and entry through floor 6. Assign one entry per learner to avoid giving someone a practice run before measurement.
+
+| Pair | Pre-test task specification | Post-test task specification | Observable criterion |
+| --- | --- | --- | --- |
+| Q6-1 · LO6-1 | Identify the scope supported by two records. | Repeat with different missions and builds at the same difficulty. | Cites a matching record and identifies an uncovered part of the claim. |
+| Q6-2 · LO6-2 | Review a proposed rating against a coverage summary. | Review a different summary with the same number of gaps. | Explains the practice judgment and its effect on the level decision. |
+| Q6-3 · LO6-3 | Specify a check for a process gap. | Specify a check for a comparable gap in a new release. | Names an owner, data source, measurable target and review point. |
+
+Review the [parallel items](#k6-parallel-items-for-owner-review) against the course copies and confirm acceptable answers before administering the test.
+
+1. Record anonymous ID, entry point and case version. Administer the pre-test before showing Zoe’s claim.
+2. Observe unaided use. Record time spent on scope, sorting and reporting against the proposed 2/4/3 minutes. Note help requests and any record the learner cannot locate.
+3. Capture the first judgment and any revision after feedback. Administer the parallel post-test without the worksheet. Log both scores and the reason for any change to the activity.
+4. If a participant cannot explain a rating, check whether they could find the evidence, interpret it and connect it to the rule. Record which step failed and retest that step after revision.
 
 # Pilot results and revisions
 

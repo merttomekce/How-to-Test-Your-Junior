@@ -28,7 +28,7 @@ sources:
 | K3 | |
 | [K4](k4.md) | Ahmet (ahmetkrkyn0) |
 | K5 | |
-| K6 | |
+| [K6](k6.md) | Oğuzhan Tarhan |
 
 # Scope and format in the course brief
 

@@ -17,7 +17,9 @@ const Missions = (() => {
       if (!node || !node.goal || !node.text || !Number.isInteger(node.speaker)) {
         throw Error('Incomplete scene '+id);
       }
-      if (!node.ending && ![2,3].includes(node.options?.length)) throw Error('Expected 2 or 3 options at '+id);
+      if (node.worksheet) {
+        if (node.options?.length!==1 || typeof node.options[0].validate!=='function') throw Error('Invalid worksheet at '+id);
+      } else if (!node.ending && ![2,3].includes(node.options?.length)) throw Error('Expected 2 or 3 options at '+id);
       return {floor,id,...node};
     }
     current=resolve(unit.start,data);
@@ -25,13 +27,17 @@ const Missions = (() => {
       unit,history,
       get node(){return current},
       get data(){return data},
-      choose(expected,index) {
+      choose(expected,index,submission) {
         if (expected!==current || current.ending) return false;
         const choice=current.options[index];
         if (!choice) return false;
-        const record={...data,...choice.set};
+        const patch=choice.validate ? choice.validate(submission) : choice.set;
+        if (choice.validate && !patch) return false;
+        const record={...data,...patch};
         const next=resolve(choice.to,record);
-        history.push({id:current.id,label:choice.label,log:choice.log||choice.label});
+        const event={id:current.id,label:choice.label,log:choice.log||choice.label};
+        if (current.worksheet) event.submission=structuredClone(submission);
+        history.push(event);
         data=record;
         current=next;
         return true;

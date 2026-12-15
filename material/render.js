@@ -31,7 +31,7 @@ const View = (() => {
     target.getContext('2d').drawImage(image,x*sx,y*sy,w*sx,h*sy,0,0,target.width,target.height);
   }
 
-  function drawPerson(actor,time,isHero,badge,onBreak=false) {
+  function drawPerson(actor,time,isHero,badge,onBreak=false,look) {
     const x=Math.round(actor.seat?.sx??actor.x), y=Math.round(actor.seat?.sy??actor.y);
     const id=actor.id;
     const step=Math.floor((actor.stride||0)/6);
@@ -53,7 +53,7 @@ const View = (() => {
       }
     }
     const facing=actor.seat||pose?'down':actor.dir||'down';
-    const sprite=Cast.sprite(id,facing,step%4,blink,isHero&&badge,!!actor.running && !reduced,pose);
+    const sprite=Cast.sprite(id,facing,step%4,blink,isHero&&badge,!!actor.running && !reduced,pose,look);
     const offset=actor.seat?6:0;
     ctx.drawImage(sprite,0,0,26,29,x-13,y-40+offset+breath,26,29);
     if (actor.seat) {
@@ -200,24 +200,25 @@ const View = (() => {
     ctx.save();
     if (evening) {
       ctx.globalAlpha=evening*(scene.floor<0 ? .36 : .21);
-      rect(0,0,560,315,'#34245e');
+      rect(0,0,scene.width||560,315,'#34245e');
     }
     if (warm) {
       const light=ctx.createLinearGradient(0,0,490,220);
       light.addColorStop(0,'#ffb456');
       light.addColorStop(1,'#ffd78800');
       ctx.globalAlpha=warm*.23;
-      rect(0,0,560,315,light);
+      rect(0,0,scene.width||560,315,light);
     }
     ctx.restore();
   }
   function particles(scene,t) {
     if (reduced) return;
+    if (scene.breakRoom==='shop') return;
     if (scene.floor<0) {
       if (t%60>22 && t%60<46) {
         for (let i=0;i<70;i++) {
           const y=(t*159+i*37)%318;
-          const x=Math.round((i*113+560-y*.18)%560);
+          const x=Math.round((i*113+scene.width-y*.18)%scene.width);
           rect(x,Math.round(y),1,4,'#d9f7ff99');
           if (y>300) rect(x-2,Math.round(y),5,1,'#d9f7ff66');
         }
@@ -382,7 +383,7 @@ const View = (() => {
     const {scene,player,role,met}=state;
     reduced=Session.settings.reduced;
     const floor=scene.floor;
-    const tx=clamp(player.x-256,0,48);
+    const tx=clamp(player.x-256,0,(scene.width||560)-512);
     const ty=clamp(floor===-1?player.y-167:((player.seat?.sy??player.y)-225)/3,0,27);
     if (cameraScene!==scene || reduced) {
       cameraX=tx; cameraY=ty; cameraScene=scene;
@@ -396,7 +397,8 @@ const View = (() => {
     ctx.setTransform(scale,0,0,scale,-scale*x,-scale*y);
     const index=scene.breakRoom||floor+1;
     if (cachedFloor!==index) {
-      if (scene.breakRoom) {
+      if (scene.breakRoom==='shop') District.interior(paint,scale);
+      else if (scene.breakRoom) {
         const sheet=backgrounds.at(-1), half=sheet.naturalHeight/2;
         const top=scene.breakRoom==='cafe'?0:half;
         paint.drawImage(sheet,0,top+2,sheet.naturalWidth,half-4,0,0,mapCanvas.width,mapCanvas.height);
@@ -405,7 +407,9 @@ const View = (() => {
     }
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(mapCanvas,0,0,560,315);
-    if (scene.breakRoom) hallSign('OFFICE',scene.breakRoom==='cafe',x);
+    if (scene.width) District.street(ctx,mapCanvas,scale);
+    if (scene.breakRoom==='shop') indicator(280,107,time);
+    else if (scene.breakRoom) hallSign('OFFICE',scene.breakRoom==='cafe',x);
     else {
       ambience(floor,time);
       if (floor>=0) {
@@ -437,10 +441,10 @@ const View = (() => {
     for (const actor of actors) {
       if (actor.type) fixture(actor,state,time);
       else drawPerson(actor,time,actor===player,!!role,
-        !reduced && scene.routine?.actor===actor && scene.routine.onBreak);
+        !reduced && scene.routine?.actor===actor && scene.routine.onBreak,actor===player?Wardrobe.look(state.day.wardrobe):null);
     }
     daylight(scene,state.elapsed);
-    if (!scene.breakRoom && state.explore.lights.includes(floor)) rect(0,0,560,315,'#17173b60');
+    if (!scene.breakRoom && state.explore.lights.includes(floor)) rect(0,0,scene.width||560,315,'#17173b60');
     particles(scene,state.elapsed);
     chatter(state,x);
     focusCorners(state.focusTarget,seated);

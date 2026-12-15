@@ -12,21 +12,22 @@ require('../../../material/k6.js');
 const {map, breakRoom, people, roles, floors, clear, nearest, move, arrival} = require('../../../material/world.js');
 
 function reachable(scene,start) {
+  const width=scene.width||560;
   const found = new Set();
-  const pending = [start.y*560 + start.x];
-  const visited = new Uint8Array(560*315);
+  const pending = [start.y*width + start.x];
+  const visited = new Uint8Array(width*315);
   assert(clear(scene,start.x,start.y));
   visited[pending[0]] = 1;
   for (let i=0;i<pending.length;i++) {
     const pos = pending[i];
-    const x = pos%560, y = Math.floor(pos/560);
+    const x = pos%width, y = Math.floor(pos/width);
     // Crossing these thresholds leaves the map, so they cannot be shortcuts.
-    if (scene.floor===-1 && y<=180) continue;
+    if (!scene.breakRoom && scene.floor===-1 && y<=180) continue;
     if (!scene.breakRoom && scene.floor===0 && y>=304 && Math.abs(x-280)<=54) continue;
     const item = nearest(scene,{x,y});
     if (item) found.add(item);
-    for (const next of [pos-560,pos+560,pos-1,pos+1]) {
-      if (!visited[next] && clear(scene,next%560,Math.floor(next/560))) {
+    for (const next of [pos-width,pos+width,pos-1,pos+1]) {
+      if (!visited[next] && clear(scene,next%width,Math.floor(next/width))) {
         pending.push(next);
         visited[next] = 1;
       }
@@ -37,6 +38,8 @@ function reachable(scene,start) {
     assert(found.has(target) || (chair && found.has(chair)), 'Cannot reach '+target.label+' on floor '+scene.floor);
   }
 }
+const shop=breakRoom(-1,'shop');
+reachable(shop,shop.entry);
 assert.equal(floors.length,8);
 assert.equal(roles.length,7);
 for (const [,floor] of roles) assert(floor>0 && floor<7);

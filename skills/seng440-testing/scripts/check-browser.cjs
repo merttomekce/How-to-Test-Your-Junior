@@ -82,6 +82,61 @@ async function tour(page) {
   await page.locator('#first-name').fill(name);
   await press('Enter');
   assert(await page.locator('#panel').isHidden());
+  if (process.argv.includes('--shop')) {
+    const pick=text=>page.locator('#contents button').filter({hasText:text}).first().click();
+    await walk('d',6840);
+    await press('Tab');
+    assert.equal(await value('#heading'),'Map & notebook');
+    assert(await page.locator('#detail').isVisible());
+    await press('Tab');
+    await press('e');
+    assert.equal(await value('#location'),'Hem Club');
+    await walk('w',890);
+    await press('e');
+    await pick('Sunset Bypass');
+    assert.match(await value('#caption'),/24 CR/i);
+    await pick('Buy & wear');
+    const outfit=[
+      ['Bottoms','Berry pleats'],['Shoes','Rain boots'],['Hats','Left bank'],
+      ['Bags','Reef pack'],['Neckwear','Mint wrap'],['Haircuts','Cloud puffs'],
+      ['Accessories','Gold hoops'],['Hair color','Lilac'],['Skin tone','Tan']
+    ];
+    let total=await page.locator('.piece').count();
+    for (const [category,item] of outfit) {
+      await pick(category);
+      total+=await page.locator('.piece').count();
+      await pick(item);
+      await page.locator('#contents button').nth(-2).click();
+    }
+    assert.equal(total,96);
+    const frames=await page.evaluate(()=>{
+      const look=Wardrobe.look(Session.load().day.wardrobe);
+      const images=new Set();
+      for (const dir of ['down','left','right','up']) {
+        for (const step of [0,1,3]) images.add(Cast.sprite(16,dir,step,false,true,false,'',look).toDataURL());
+      }
+      return images.size;
+    });
+    assert(frames>=10); // Side profiles can share mirrored stride frames.
+    await press('Escape');
+    await page.reload();
+    await page.evaluate(()=>View.ready);
+    await pick('Continue');
+    await press('e');
+    assert.match(await value('#caption'),/5 CR/i);
+    assert.equal(await value('#heading'),'Sunset Bypass');
+    for (const [category,item] of outfit) {
+      await pick(category);
+      assert.equal(await value('#heading'),item);
+    }
+    await pick('Done');
+    await walk('s',1400);
+    await press('e');
+    assert.equal(await value('#location'),'Studio Street');
+    assert.deepEqual(errors,[]);
+    console.log('District map, shop, wallet, free tone, Continue and exit verified.');
+    return;
+  }
   if (process.argv.includes('--office')) {
     await walk('d',3490);
     await press('e');

@@ -13,6 +13,7 @@ const Daily=(()=>{
   function create(saved={}) {
     const safe=n=>Number.isFinite(n)?Math.max(0,n):0;
     return {energy:Math.min(100,safe(saved.energy??80)),credits:Math.floor(safe(saved.credits??24)),
+      wardrobe:typeof Wardrobe==="undefined"?undefined:Wardrobe.restore(saved.wardrobe),
       paid:!!saved.paid,cookies:Math.floor(safe(saved.cookies)),cards:Array.isArray(saved.cards)?saved.cards:[],
       friends:saved.friends||{},desk:['plant',null,'lamp'].map((item,i)=>{
         const value=saved.desk?.[i];

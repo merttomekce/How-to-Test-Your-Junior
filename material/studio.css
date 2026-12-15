@@ -228,3 +228,37 @@ footer kbd:not(:first-child){margin-left:.6em}
   #profile legend{margin-bottom:.2em}
   #panel[data-mode=welcome] footer{margin:.65em 0 0}
 }
+
+#panel[data-mode=book] #detail{width:100%;max-height:none}
+#panel[data-mode=style]{width:min(820px,96vw)}
+#panel[data-mode=style] #detail{width:360px;image-rendering:pixelated;margin-top:.5em}
+#panel[data-mode=style] #message{text-align:center;margin:.45em 0}
+#panel[data-mode=style] #contents{grid-template-columns:repeat(60,minmax(0,1fr));gap:0}
+#panel[data-mode=style] #contents button{grid-column:span 30;justify-content:center;margin:3px;gap:4px;padding:.42em;flex-wrap:wrap}
+#panel[data-mode=style] #contents .category{grid-column:span 12}
+#panel[data-mode=style] #contents .piece{grid-column:span 10;flex-direction:column;text-align:center;font-size:.9em}
+#panel[data-mode=style] #contents small{margin:0}
+#panel[data-mode=style] #contents [aria-pressed=true]{background:#ffd47e;border-color:#8a3c36}
+#panel[data-mode=style] #contents button:focus-visible{outline:3px solid #22706c}
+.piece canvas{width:64px;height:44px;object-fit:contain;image-rendering:pixelated}
+#panel[data-mode=style] #contents .piece{font-size:.84em;overflow-wrap:anywhere}
+@media(max-width:680px){
+  #panel[data-mode=style] #contents .category{grid-column:span 12;font-size:.78em;overflow-wrap:anywhere}
+  #panel[data-mode=style] #contents .piece{grid-column:span 20}
+}
+@media(max-width:480px){
+  #panel[data-mode=style] #contents .category{grid-column:span 30}
+}
+@media(max-height:760px){
+  #panel[data-mode=style]{padding:14px}
+  #panel[data-mode=style] #detail{width:300px;margin-top:4px}
+  #panel[data-mode=style] #message{margin:4px}
+  #panel[data-mode=style] #contents button{padding:4px}
+  #panel[data-mode=style] #help{margin-top:4px}
+}
+@media(max-height:520px) and (min-width:681px){
+  #panel[data-mode=style] header{position:absolute;left:22px;top:22px;width:40%}
+  #panel[data-mode=style] #detail{width:210px;margin:2px 10% 0 auto}
+  #panel[data-mode=style] #contents button{padding:2px;margin:2px;font-size:.8em}
+  #panel[data-mode=style] .piece canvas{height:26px}
+}

@@ -24,9 +24,10 @@ const Explore=(()=>{
     const c=canvas.getContext('2d');
     const block=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
     const scale=canvas.height/228;
-    c.setTransform(canvas.width/560,0,0,scale,0,-88*scale);
-    block(0,0,560,316,'#27243f');
-    block(8,scene.floor<0?184:104,544,scene.floor<0?72:202,'#50496c');
+    c.setTransform(canvas.width/(scene.width||560),0,0,scale,0,-88*scale);
+    block(0,0,scene.width||560,316,'#27243f');
+    const street=!!scene.width;
+    block(8,street?184:104,(scene.width||560)-16,street?72:202,'#50496c');
     for (const [x,y,w,h] of scene.solids) block(x,y,w,h,'#362e50');
     const desk=Daily.seat(state);
     for (const t of scene.targets) {
@@ -37,9 +38,9 @@ const Explore=(()=>{
       }
       if (t.type==='lift' && t.x<500) continue;
       const label=t===desk?'D':({lift:'L',arcade:'A',station:'S',device:'+',inspect:'★',return:'↩',
-        cafe:'C',restroom:'W',enter:'↑',exit:'↓',coffee:'☕',lunch:'C'})[t.type];
+        shop:'H',style:'$',cafe:'C',restroom:'W',enter:'↑',exit:'↓',coffee:'☕',lunch:'C'})[t.type];
       if (!label) continue;
-      const x=Math.min(544,t.x),y=Math.min(300,t.y);
+      const x=Math.min((scene.width||560)-16,t.x),y=Math.min(300,t.y);
       block(x-11,y-11,22,22,t.type==='lift'?'#ffca61':'#d7dbfc');
       c.fillStyle='#23203d';c.font='bold 18px monospace';c.textAlign='center';
       c.fillText(label,x,y+6,20);
@@ -75,7 +76,7 @@ const Explore=(()=>{
     }
     function atlas(parent=phone) {
       const data=state.explore;
-      screen('atlas',$('location').textContent,'Red square · You     Mint dots · Staff     L · Lift     D · Desk\n★ · Landmark     A · Arcade     S · Station     + · Device\nC · Café     W · Restroom     Arrows · Doors',[
+      screen('atlas',$('location').textContent,'Red square · You     Mint dots · Staff     L · Lift     D · Desk\n★ · Landmark     A · Arcade     S · Station     + · Device\nC · Café     W · Restroom     H · Hem Club     $ · Counter     Arrows · Doors',[
         [data.mini?'Hide mini map':'Pin mini map',()=>{data.mini=!data.mini;back=null;close()}]
       ],[],parent);
       const canvas=$('detail');

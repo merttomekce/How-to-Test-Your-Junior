@@ -183,7 +183,7 @@ const DesktopPC = (() => {
     const radio = MediaHub.radio, photos = MediaHub.photos;
     let wins = [], zTop = 10, activeId = null, startOpen = false, active = false;
     let toastMsg = '', noteDraft = null, focusNote = false;
-    const vsc = { view: 'explorer', open: [0, 1], active: 0, diff: null, panel: 'problems', term: 'Ready. Press Run to execute a check.', query: '' };
+    const vsc = { view: 'explorer', sideOpen: true, open: [0, 1], active: 0, diff: null, panel: 'problems', term: 'Ready. Press Run to execute a check.', query: '' };
     let browserTab = 'search', searchQuery = '', searchResults = searchIndex.slice(0, 3);
     let trashIdx = 0, mailIdx = 0, mailCompose = false;
     const sentMail = [];
@@ -302,6 +302,25 @@ const DesktopPC = (() => {
         bar.onlostpointercapture = end;
       };
     }
+    function resize(handle, node, w) {
+      handle.onpointerdown = e => {
+        if (w.max) return;
+        e.stopPropagation();
+        focusWin(w.id);
+        const sx = e.clientX, sy = e.clientY, ow = node.offsetWidth, oh = node.offsetHeight;
+        const desk = node.parentElement;
+        handle.setPointerCapture(e.pointerId);
+        handle.onpointermove = ev => {
+          w.w = Math.max(240, Math.min(ow + ev.clientX - sx, desk.clientWidth - w.x));
+          w.h = Math.max(190, Math.min(oh + ev.clientY - sy, desk.clientHeight - w.y));
+          node.style.width = w.w + 'px';
+          node.style.height = w.h + 'px';
+        };
+        const end = () => { handle.onpointermove = null; handle.onpointerup = null; handle.onlostpointercapture = null; };
+        handle.onpointerup = end;
+        handle.onlostpointercapture = end;
+      };
+    }
     function buildWindow(w) {
       const app = appOf(w.id);
       const icon = app.icon || (state.explore.trash ? app.iconEmpty : app.iconFull);
@@ -330,7 +349,10 @@ const DesktopPC = (() => {
       drag(bar, node, w);
       const body = el('div', 'win98-body');
       builders[w.id](body);
-      node.append(bar, body);
+      const handle = el('div', 'win98-resize');
+      handle.setAttribute('aria-hidden', 'true');
+      resize(handle, node, w);
+      node.append(bar, body, handle);
       return node;
     }
 
@@ -371,9 +393,15 @@ const DesktopPC = (() => {
     function renderVSCode(body) {
       const shell = el('div', 'vsc-shell');
       const bench = el('div', 'vsc-bench');
+      bench.classList.toggle('no-side', !vsc.sideOpen);
       const act = el('div', 'vsc-activity');
       for (const [view, label, glyph, badge] of [['explorer', 'Explorer', '\u2630'], ['search', 'Search', '\u2315'], ['scm', 'Source Control', '\u2442', '2'], ['run', 'Run and Debug', '\u25b7']]) {
-        const b = button(glyph, 'vsc-act' + (vsc.view === view ? ' on' : ''), () => { chime(560); vsc.view = view; render(); });
+        const b = button(glyph, 'vsc-act' + (vsc.view === view && vsc.sideOpen ? ' on' : ''), () => {
+          chime(560);
+          if (vsc.view === view) vsc.sideOpen = !vsc.sideOpen;
+          else { vsc.view = view; vsc.sideOpen = true; }
+          render();
+        });
         b.title = label;
         b.setAttribute('aria-label', label);
         if (badge) b.append(el('em', 'vsc-badge', badge));
@@ -505,7 +533,7 @@ const DesktopPC = (() => {
       } else pbody.append(el('pre', 'vsc-term', vsc.term));
       panel.append(ptabs, pbody);
       editor.append(tabs, crumbs, core, panel);
-      bench.append(act, side, editor);
+      bench.append(act, ...(vsc.sideOpen ? [side] : []), editor);
 
       const status = el('div', 'vsc-status');
       status.append(el('span', '', '\u2387 main*'), el('span', '', '\u26a0 2  \u2715 0'), el('span', 'grow', ''), el('span', '', 'Ln ' + Math.min(file.lines.length, 7) + ', Col 5'), el('span', '', 'C++'), el('span', '', 'UTF-8'));
@@ -763,7 +791,10 @@ const DesktopPC = (() => {
           const t = document.querySelector('#contents [data-wa=time]');
           if (t) t.textContent = clock(st.time) + (st.duration ? ' / ' + clock(st.duration) : '');
           const sk = document.querySelector('#contents .wa-seek');
-          if (sk && st.duration && document.activeElement !== sk) sk.value = Math.round(st.time / st.duration * 1000);
+          if (sk) {
+            sk.disabled = !st.duration;
+            if (st.duration && document.activeElement !== sk) sk.value = Math.round(st.time / st.duration * 1000);
+          }
         }
         vizId = requestAnimationFrame(tick);
       };

@@ -62,24 +62,24 @@ module.exports=async function office({walk,press,shot,value,page}) {
   await walk('w',200);
   await walk('a',450);
   await talk('Elevator');
-  // Floor 1 opens the K1 case, so the tour job runs on floor 2, which has no case yet.
-  await page.locator('#contents button').nth(2).click({timeout:2000});
-  await walk('a',1460);
+  // Floor 6 still offers a tour when no mission has been accepted.
+  await page.locator('#contents button').nth(6).click({timeout:2000});
+  await walk('a',4060);
   await walk('w',225);
-  await talk('Ada');
-  assert.match(await value('#message'),/Jira/);
+  await talk('Zoe');
+  assert.match(await value('#message'),/TestRail/);
   await keys('1','1');
-  assert.match(await value('#goal'),/sprint board/);
+  assert.match(await value('#goal'),/evidence wall/);
   await walk('s',225);
-  await walk('a',1110);
-  await walk('w',450);
-  await talk('Sprint board');
+  await walk('d',1765);
+  await walk('w',550);
+  await talk('Evidence wall');
   await press('Escape');
-  assert.match(await value('#goal'),/Ada/);
-  await walk('s',450);
-  await walk('d',1110);
+  assert.match(await value('#goal'),/Zoe/);
+  await walk('s',550);
+  await walk('a',1765);
   await walk('w',225);
-  await talk('Ada');
-  assert.match(await value('#message'),/yellow notes/);
+  await talk('Zoe');
+  assert.match(await value('#message'),/same place at two times/);
   console.log('Street thanks, office side job, café, restroom, sink, lunch, return, recycling and tour job passed.');
 };

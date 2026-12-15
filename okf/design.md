@@ -23,9 +23,9 @@ sources:
 
 The course brief requires both the design card and the alignment table.[^course-brief]
 
-## K2 starter plan
+## K2 Production
 
-The [K2 worksheet](k2.md) brings together the Test Planning and Test Monitoring and Control goals, draft tasks, and assessment links.
+The [Production worksheet](k2.md) describes the two playable decisions. The teaching content and assessment keys await team review.
 
 ## Learning alignment
 
@@ -40,6 +40,8 @@ Add one row per outcome. Connect the TMMi basis, task, feedback, and assessment 
 | LO1-1 · Apply · Given E1 (Sam: “1 in 20 refund requests… I loaded my save and couldn’t finish the job”), derive a test goal traceable to that business need that a test can show. | 2.1 Test Policy and Strategy · G1 · P1.1 · pp. 28–29 | K1-01 | Choosing “bug-free” hears “No test can prove a game is bug-free.” Choosing “test every mission” hears that it says what we will do, not what we want to learn. A vague goal ends in **A rule nobody can check**. | Q1-1 (pre and post) |
 | LO1-2 · Apply · Write the checkpoint policy rule as separate pass/fail checks tied to the goal, so a missing map pin cannot hide behind a finished delivery. | 2.1 Test Policy and Strategy · G1 · P1.2 · p. 29 | K1-01 | The delivery-only rule hears “Yesterday’s build passes that rule, and the map pin was missing.” A vague rule ends in **A rule nobody can check**. | Q1-2 (pre and post) |
 | LO1-3 · Evaluate · Judge a claim that a team uses the rule by checking its records (E4), embedding the rule in every mission’s test template with a named owner, monitoring use, and logging/reporting any gap to the owner and Sam. | 2.6 Implementation and Habit · G2 · P2.1 · pp. 68–69; P2.4 subpractices 1–3 · pp. 69–70; G1 · P1.3 · p. 68 | K1-02 | A chat reminder ends in **A forgotten reminder**. Unchecked claims, a wiki-only plan or a quiet fix end in **A rule on paper**. Claiming every team uses the rule after reading E4 ends in **Job lost**. Misconception: “Written policy = practice.” | Q1-3, Q1-4 (pre and post) |
+| LO2-1 · Apply · Schedule a test order and define exit criteria within 40 minutes. | 2.2 G2 P2.2, P2.4 and G4 P4.1 | K2-01 | Booking three initial runs leaves time for only one retest. | Q2-1 (pre and post) |
+| LO2-2 · Analyze · Compare time and coverage by build and justify corrective action. | 2.3 G1 P1.1 and G3 P3.2 | K2-02 | Recovering a file takes time and leaves the run open until Owen tests it. | Q2-2 (pre and post) |
 | LO5-1 · Evaluate · Review a code change against its acceptance rule and justify whether to request a revision or accept it with evidence. | 3.5 Peer Reviews · G2 · P2.1, P2.3 · pp. 105–106 | K5-01 | Approving because the pin is back ends in **stuck**. Misconception: “The pin came back, so the bug is fixed.” | Q5-1 (pre and post) |
 | LO5-2 · Analyze · Distinguish functional verification from performance measurement and explain why a smoother frame rate does not confirm a fix. | 3.4 Non-functional Testing · G5 · P5.1 · p. 101 | K5-02 | Choosing “the frames look smooth, so the fix works” skips the depot check. Misconception: “The frames are smooth, so the fix works.” | Q5-2 (pre and post) |
 | LO5-3 · Apply · Measure under normal and heavy load and compare the results with a non-functional exit criterion defined in advance. | 3.4 Non-functional Testing · G2 · P2.3 · pp. 97–98; G5 · P5.1, P5.3 · pp. 101–102 | K5-02 | Without a target the rig cannot rate the run. Normal traffic only ends in **lag** or **pending**. Misconception: “It passed in normal traffic, so it is fine.” | Q5-3 (pre and post) |
@@ -61,6 +63,8 @@ Use the copies of TMMi v2.0 and TAMAR shared in class. Cover at least two goals 
 | K1-01 | K1 | 2.1 Test Policy and Strategy | G1 Establish a Test Policy | P1.1 Define test goals · P1.2 Define test policy | TMMi Framework Model v2.0, pp. 28–29 |
 | K1-02 | K1 | 2.6 Implementation and Habit | G2 Implement infrastructure | P2.1 Develop and maintain test processes · P2.4 Monitor implementation, subpractices 1–3 | TMMi Framework Model v2.0, pp. 68–70 |
 | K1-02 | K1 | 2.6 Implementation and Habit | G1 Establish Governance | P1.3 Assign authority for test process improvement | TMMi Framework Model v2.0, p. 68 |
+| K2-01 | K2 | 2.2 Test Planning | G2 and G4 | [P2.2, P2.4 and P4.1](k2.md#tmmi-mapping) | TMMi v2.0 pp. 35, 37, 40 |
+| K2-02 | K2 | 2.3 Test Monitoring and Control | G1 and G3 | [P1.1 and P3.2](k2.md#tmmi-mapping) | TMMi v2.0 pp. 45, 50 |
 | K5-01 | K5 | 3.5 Peer Reviews | G2 Perform Peer Reviews | P2.1 Conduct peer reviews · P2.3 Resolve issues identified in peer reviews | TMMi Framework Model v2.0, pp. 105–106 |
 | K5-02 | K5 | 3.4 Non-functional Testing | G2 Establish a Non-functional Test Approach | P2.3 Define non-functional exit criteria | TMMi Framework Model v2.0, pp. 97–98 |
 | K5-02 | K5 | 3.4 Non-functional Testing | G5 Perform Non-functional Test Execution | P5.1 Execute non-functional tests · P5.3 Establish test log | TMMi Framework Model v2.0, pp. 101–102 |
@@ -83,6 +87,8 @@ Write the company profile, triggering incident, and role of the learner as a tea
 | K1 · E1 | Email | Sam: “Last month, 1 in 20 refund requests said: ‘I loaded my save and couldn’t finish the job.’ I don’t want that at launch.” | K1-01 |
 | K1 · E2 | Wiki draft | “Missions should work after loading a save. Test it if you have time.” Author: Leo · Last edit: 8 months ago · Owner: none · Reviewed by: none · Views in 3 months: 2 | K1-01, K1-02 |
 | K1 · E4 | Test notes | Hotel Run · RC-42 · own template: pick up passenger Pass, drive to the hotel Pass, fare paid Pass, then “Checkpoints: see Design wiki.” No step loads a save or checks the map pin. | K1-02 |
+| E2-1, E2-2 | Incident, board and file list | [Rig 3 schedule and required checks](k2.md#evidence) | K2-01 |
+| E2-3 to E2-7 | Run reports, change, profile and save | [Build-specific observations and remaining time](k2.md#evidence) | K2-02 |
 | E5-1 | Change note | Iris’s RC-43 note: “The map refreshes after the save loads. The pin comes back.” It does not mention the delivery. | K5-01 |
 | E5-2 | Rule | K1 checkpoint rule: steps kept, objective on the map, the mission moves on. For Garage 18: the box stays in the car, the pin is on the map and the depot takes the box. | K5-01 |
 | E5-3 | Procedure | Studio review checklist: compare the change with its rule, write each finding with an owner and a status, keep it open until a retest passes. | K5-01 |
@@ -93,6 +99,8 @@ Write the company profile, triggering incident, and role of the learner as a tea
 
 | Task ID | Learner's decision or action | Evidence ID | Expert answer, rationale, and TMMi basis | Next step in the flow |
 | --- | --- | --- | --- | --- |
+| K2-01 · board | Allocate Rig 3, set launch criteria and request the file. | E2-1, E2-2 | Schedule Drive and Dock first. Keep two slots for both reloads on the new build. TPL G2 P2.2, P2.4 and G4 P4.1 | Ben, Owen and Kai |
+| K2-02 · board | Compare actual progress with the booking and revise the order. | E2-3 to E2-7 | Retest on RC-43, document the remaining gap and request more time when needed. TMC G1 P1.1 and G3 P3.2 | June or Owen if needed, then Sam |
 | K6-01 | Select builds, classify records and request a log or document the gap. | E6-1 to E6-8 | Trace each reload to its build and mission. See the [draft rubric](k6.md#guided-answers-and-learning-score) and TAMAR §3.3. | Review notes |
 | K6-02 | Cite sources, rate practices, check coverage and propose one action. | K6-01 notes | Unrated areas leave the level NR. Review practice justifications separately. TAMAR §§3.4–3.5. | Preview, submit and review with Sam |
 | K1-01 · `draft` | Decide where to start with the old wiki page. | E2 | Set the goal first. Publishing the page as it is skips the goal and keeps the vague rule. TPS G1 P1.1 | `goal`, or `habit` after publishing |
@@ -115,6 +123,8 @@ Write the company profile, triggering incident, and role of the learner as a tea
 
 | Misconception | Task where it appears | Explanation shown to the learner and TMMi basis |
 | --- | --- | --- |
+| “A completed drive proves the checkpoint works.” | K2-01 · criteria and RC-42 report | Owen can deliver by memory with a missing pin. Define separate reload checks. TPL G2 P2.4 |
+| “Getting the save closes the block and proves the fix.” | K2-02 · June | Recovery can consume the final slot. A new run on RC-43 is still needed. TMC G3 P3.2 |
 | A failed delivery means no test took place. | K6-01 · E6-6 · Contradicts | Emre asks whether a failed run still occurred. Revisit the reload and depot observation, then revise the label. 2.4 G3 P3.2 and P3.4. |
 | A change note verifies the fix. | K6-01 · E6-5 · Supports | Emre asks for a record of execution. Compare Iris’s change note with E6-6. TAMAR §3.3.2. |
 | A few strong practices establish Level 2. | K6-02 · Level 2 achieved | Emre points to the four areas outside scope. Inspect the coverage grid and revise the decision. TAMAR §§3.4.2.6 and 3.4.3. |

@@ -3,9 +3,9 @@ const Learning = {
   1:['TMMi 2.1 / 2.6','Make a rule teams keep using',[
     ['2.1 · Test Policy and Strategy','Players got stuck after loading a save. What goal answers Sam’s need, and what check can pass or fail?'],
     ['2.6 · Implementation and Habit','A written page is not proof. Who owns the rule, where does it live in daily testing, and what records show use?']]],
-  2:['TMMi 2.2 / 2.3','Plan your test time',[
-    ['2.2 · Test Planning','What could go wrong? Choose what to test first, who will do it and how much time they need.'],
-    ['2.3 · Test Monitoring and Control','Are you on time? If a file is missing, can you get it back or start another test?']]],
+  2:['TMMi 2.2 / 2.3','Plan and revise a test window',[
+    ['2.2 · Test Planning','Owen has one PC for 40 minutes. Which saves will he need? What must pass on the launch build, and how much time will a fix leave for a retest?'],
+    ['2.3 · Test Monitoring and Control','Compare the order with Owen’s results and Kai’s change. Which checks are blocked, which failed and which still fit before the meeting?']]],
   3:['TMMi 2.4 / 2.5','Test a saved game',[
     ['2.4 · Test Design and Execution','Write what you think will happen. Try the same steps as the player. What did you see? Can you test a save without loading it?'],
     ['2.5 · Test Environment','Check the PC, game version and save file. Does the file work with this version? If you cannot start, write down why.']]],

@@ -130,7 +130,7 @@
         option('I’ll log the gap and give it to Pia. Sam should know.','decision',{gap:'logged'}),
         option('It’s only one team. I’ll leave it out.','decision',{gap:'hidden'})
       ]);
-      case 'decision': return meeting(scope(data)+' Is this rule ready for every mission team?',[
+      case 'decision': return meeting(scope(data)+' I’ll decide on rollout. What evidence suggests the rule is ready for every mission team?',[
         finish(data,data.gap!=='logged'?'Roll it out to every team.':data.habit==='checklist'?
           'Roll it out. Pia owns it, and the taxi team’s gap is with her.':'Roll it out. The taxi team’s gap is with Pia.',{claimAll:false}),
         finish(data,'Yes, every team already uses it.',{claimAll:true})

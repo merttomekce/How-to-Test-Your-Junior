@@ -403,6 +403,12 @@ node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3
 node skills/seng440-testing/scripts/check-browser.cjs material/index.html --k3 --visitor
 ```
 
+### Career and case progress
+
+The goal panel tracks the current assignment. Open the notebook to see milestones and best results. Each department awards up to 40 XP for progress and 10 more for an endorsed result. Each colleague's help request earns 5 XP once. Replaying a case can improve its best score. Handing it off earns no case XP.
+
+Every 50 XP raises your level. Sam promotes you to Associate at 150 XP with endorsements from three different departments. Your training badge still determines your role. Use the same name when starting another day to keep career progress. A different name replaces the single local save.
+
 ### Studio tour
 
 **Online play** — [Open the game](https://how-to-test-your-junior.vercel.app/) in a desktop browser. The hosted game and local HTML file keep separate browser saves.

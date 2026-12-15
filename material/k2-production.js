@@ -89,14 +89,14 @@
     const decline=option('I can’t run this today. Who can cover?','cover',{accepted:false});
     const test=(action,...retests)=>book(action,'retest',{revision:'Owen to reload '+retests.join(' and '),retests});
     switch (id) {
-      case 'offer':return talk(2,'Meet Ada','Sam needs a launch call. Players lose the depot pin after loading. '+jobs[d.badge]+
+      case 'offer':return talk(2,'Meet Ada','Sam will decide on launch. Show me how you would use our test time. Players lose the depot pin after loading. '+jobs[d.badge]+
         (local?'':' If you accept, you’ll spend today on my case instead of your home case.'),[
         accept,option('What does Sam need to see?','brief',{briefed:true}),decline]);
       case 'brief':return talk(2,'Talk to Ada','Owen can run one test at a time. Sam needs the test order, what actually ran and the risk of every check we skip. A new build needs new results.',[accept,decline]);
       case 'cover':return talk(2,'Talk to Ada','Ben can cover if we give him the booking and tell him which save to get. Otherwise the slot goes back to the pool.',[
         option('I’ll send Ben the booking and Dock 17 request.','end',{result:'handoff'}),
         option('I’ll release the slot and tell Sam.','end',{result:'absent'})]);
-      case 'K2-01':return desk('Rig 3 · 40 min, 10 per run. Drive straight through, reload the box at Dock 17 or reload a passenger in Taxi 04. The lost pin report is from Dock. A fix is due today.',[
+      case 'K2-01':return desk('Rig 3 is our test PC. We have 40 minutes, 10 per run. Drive straight through, reload the box at Dock 17 or reload a passenger in Taxi 04. The lost pin report is from Dock. A fix is due today.',[
         book('book Drive and Dock. Keep 20 min','criteria',{plan:'reserve'}),
         book('book all three. Keep 10 min','criteria',{plan:'broad'}),
         book('book Drive and Taxi. Keep 20 min','criteria',{plan:'taxi'})]);
@@ -135,7 +135,7 @@
         option('Attach the results and flag the remaining saves.','meeting',{report:'full'}),
         option('Send Sam the pass count alone.','meeting',{report:'count'})],3);
       case 'meeting':return manager('RC-43 · '+(d.report==='count'?d.retests.length+' passed. Which saves? I need the run sheet.':scope(d))+
-        (d.garage?' Garage 18 still needs a retest.':'')+(d.report==='count'?'':' '+gate(d))+' What do you recommend?',[
+        (d.garage?' Garage 18 still needs a retest.':'')+(d.report==='count'?'':' '+gate(d))+' I’ll make the call. What would you recommend based on those results?',[
         option('Wait for Owen to check the open saves.','end',{result:launchResult(d)==='launch'?'late':'delay'}),
         option('Launch today and accept the remaining risk.','end',{result:launchResult(d)}),
         ...(d.retests.length===1 && d.report==='full'?[option('Limit a trial to the save we checked.','end',{result:'pilot'})]:[])]);

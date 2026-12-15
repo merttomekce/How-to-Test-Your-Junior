@@ -98,6 +98,12 @@
       $('learn').querySelector('small').textContent=guide[1];
     }
     $('goal').textContent=objective();
+    const progress=Progress.read(state);
+    const {percent,label}=job?{percent:job.back?50:0,label:job.back?'Report back':'Help a colleague'}:progress.task;
+    $('milestone').hidden=!role;
+    $('case-progress').value=percent;
+    $('phase').textContent=label+' · '+percent+'%';
+    $('career').textContent=progress.summary;
     updatePrompt();
   }
   // A station marked chair:true is used by sitting in the chair at its position.
@@ -133,7 +139,7 @@
     state.player.stride=0;
   }
   function start(name,id) {
-    Object.assign(state,{name,elapsed:0,day:Daily.create(),explore:Explore.create(),scene:map(-1),player:{id,x:158,y:224,dir:'down',stride:0},
+    Object.assign(state,{name,career:name?Session.carry(name):null,reviewed:false,elapsed:0,day:Daily.create(),explore:Explore.create(),scene:map(-1),player:{id,x:158,y:224,dir:'down',stride:0},
       story:null,role:null,visited:new Set(),met:new Set(),jobs:new Map(),briefed:new Set(),
       recycled:new Set(),meal:null,can:false});
     Cast.portrait($('hero'),id);
@@ -397,6 +403,11 @@
     const story=state.story, node=story.node;
     const [name,job]=people[node.speaker];
     if (node.speaker!==9) state.met.add(node.speaker);
+    const before=node.ending && Progress.read(state);
+    if (node.ending) {
+      state.reviewed=true;
+      Session.save(state);
+    }
     updateHud();
     View.render(state,clock);
     if (node.worksheet) {
@@ -407,7 +418,11 @@
       return;
     }
     if (node.ending) {
-      return show('ending',node.speaker,name+' / '+job,node.ending,node.text,[
+      const progress=Progress.read(state);
+      const reward=progress.rank!==before.rank?'Promoted to Associate! ':progress.level>before.level?'Level up! ':'';
+      const feedback=progress.task.declined?'Handoff complete · No case XP':
+        progress.success?'Evidence endorsed · '+story.unit.title:'Review complete · Check the feedback in your notebook';
+      return show('ending',node.speaker,name+' / '+job,node.ending,node.text+'\n'+reward+feedback+' · '+progress.summary,[
         ['Review my notebook',notebook],['Play another day',welcome],['Stay in the studio',close]
       ]);
     }
@@ -421,6 +436,12 @@
     const place=station?station.label.split(' · ')[0]:state.name;
     show('mission',node.speaker,node.speaker===9?place+' / '+story.unit.title:job+' / '+story.unit.title,
       node.speaker===9?state.name:name,node.text,choices);
+    const {task,summary}=Progress.read(state);
+    $('help').textContent=task.percent+'% · '+task.label+' · '+summary+' · Esc to close';
+    const bar=$('case-progress').cloneNode();
+    bar.removeAttribute('id');
+    bar.value=task.percent;
+    $('help').prepend(bar);
   }
   function guide() {
     if (state.scene.breakRoom) return;
@@ -459,15 +480,23 @@
   }
   function notebook() {
     const {role,visited,met,story}=state;
+    const progress=Progress.read(state);
+    const phases=progress.task;
     const contacts=[...met].map(n=>people[n][0]).join(', ');
     show('book',9,'Day 01 / Popstar Games','Map & notebook',objective()+'.',[],[
       ['Street','West to east · Bus stop → Popstar Games → Coffee → Hem Club'],
       ['Name',state.name],
+      ['Career',progress.summary+' · '+(50-progress.xp%50)+' XP to next level'],
+      ['Promotion',progress.rank==='Associate'?'Associate earned. Your case badge still sets your training role.':
+        'Associate requires 150 XP and endorsements in three departments. You have '+progress.endorsed+' of 3.'],
+      ['Best results',progress.scores.map((v,i)=>'K'+(i+1)+' '+v+(v===50?' ★':'')).join(' · ')+' XP'],
+      ['How to earn XP','10 per case milestone, 10 for strong evidence and 5 per unique help request. Only improvements count. Keep the same name next day.'],
+      ...(story?[[story.unit.title+' · '+phases.percent+'%',phases.path.map(label=>label===phases.label?'['+label+']':label).join(' → ')+'\n'+objective()]]:[]),
       ['Badge',role?role[0]:'Visitor'],['Team',role?floors[role[1]]+' / Floor '+role[1]:'Check in at reception'],
       ['Floors',visited.size+' / 8 visited'],['Met',contacts||'No introductions yet'],
       ...(state.scene.floor>=0?[['Team',people[state.scene.floor][0]+' leads this floor. Ask '+people[Office[state.scene.floor].helper][0]+' for a side job.']]:[]),
       ['Break','Café · Left side of the lobby on G. WC · Right side of each floor. Press '+settings.interact+' to enter. '+(state.meal?'Lunch · '+state.meal+'. ':'')+(state.can?'Recycle your can in a green bin.':'')],
-      ...[...state.jobs.values()].map(job=>[people[job.owner][0],'Floor '+(job.floor||'G')+' · '+(job.done?'Done':jobGoal(job))]),
+      ...[...state.jobs.values()].map(job=>[people[job.owner][0],'Floor '+(job.floor||'G')+' · '+(job.done?'Done · 100%':jobGoal(job)+(job.back?' · 50%':' · 0%'))]),
       ...(story?[
         ...(story.node.ending?[['Outcome',story.node.ending]]:[]),
         ...(story.unit.records?.(story.data)||[]),
@@ -722,7 +751,7 @@
       View.render(state,clock);
     };
     const newDay=()=>saved?show('replace',9,'New game','Replace saved day?',
-      'Starting a new day will replace '+saved.name+'’s progress.',[['Go back',mainMenu],['New game',welcome]]):welcome();
+      'Starting a new day will replace '+saved.name+'’s day. Use the same name to keep career XP.',[['Go back',mainMenu],['New game',welcome]]):welcome();
     const credits=()=>show('credits',9,'Popstar Games','Credits',
       'How to Test Your Junior?\nCreated by the SENG 440 project team.\n\nBuilt with JavaScript, HTML Canvas and original studio pixel art.',[['Back',mainMenu]]);
     show('menu',9,'Popstar Games','How to Test Your Junior?',

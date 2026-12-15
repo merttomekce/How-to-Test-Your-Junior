@@ -12,7 +12,7 @@
     'Junior QA Tester':['Check which build the last report covers.','DEV-41 passed. We need to test RC-42 now.']
   };
   const assignments={
-    [engineer]:['Try the same steps on Rig 3.', 'I’ll check the version and set up the PC.'],
+    [engineer]:['Rig 3 is our test PC. Can you repeat the player’s steps?', 'I’ll check the version and set up the PC.'],
     'Junior Game Designer':['What should we see after we load the save?', 'I’ll list what we should see.'],
     'Junior Producer':['Which test should we do first?', 'I’ll plan our test time.'],
     'Junior Player Support Specialist':['Match the tester’s steps to a save.', 'Let’s check the version in the report.'],
@@ -29,7 +29,7 @@
   const meeting=(text,options)=>({floor:7,at:7,speaker:7,goal:'Speak to Sam',text,options});
   const archive=(text,options)=>({at:12,speaker:12,goal:'Find Noor by the elevator',text,options});
   const lead=(text,options)=>({at:3,speaker:3,goal:'Talk to Owen',text,options});
-  const rig=(text,options,local)=>({at:'rig',speaker:local?9:3,goal:'Use Rig 3 at the lower left',text,options});
+  const rig=(text,options,local)=>({at:'rig',speaker:local?9:3,goal:'Use Rig 3, the test PC at lower left',text,options});
 
   function run(data,kind) {
     const {build,save}=data;
@@ -74,7 +74,7 @@
     collapse:['Studio closed','We knew players could not finish the job. We sold the game anyway. Too many people asked for their money back. We ran out of money and closed the studio.'],
     pilot:['A limited release','A small group tried the game. They finished the job. You will check taxi saves next. We lost a week of sales.'],
     profit:['Record launch','The tests passed. We made $4 million in one week. You and Noor get a bonus.'],
-    promotion:['A new lead','Your notes show the bug and both new tests. We sold the game a day later. You got a promotion! You now lead the test team.']
+    promotion:['A repeatable test','Your notes show the bug and both new tests. We sold the game a day later. Owen will use your notes to demonstrate the test. You’ll walk through it together.']
   };
   const finish=(label,result)=>option(label,'end',{result});
   const forge=finish('I’ll say we tested every save.','fired');
@@ -91,7 +91,7 @@
       ]);
       case 'request': {
         const [action,finding]=visitorWork[data.badge];
-        return lead('I’ll use Rig 3. We need version RC-42. We can’t find the save. What can you check while I prepare?',[
+        return lead('I’ll use our test PC, Rig 3. RC-42 is the version planned for release. We can’t find the save. What can you check while I prepare?',[
           option('I’ll '+action[0].toLowerCase()+action.slice(1)+' I’ll bring the details to Noor.','archive',{finding}),
           option('I’ll stay here. Can we review the build options?','manifest')
         ]);
@@ -101,12 +101,12 @@
         option('On second thought, I’ll take the job.','manifest',{accepted:true}),
         finish('Leave it off the schedule. I’m going home.','absent')
       ]);
-      case 'manifest': return lead('RC-42 is the version we want to sell. Rig 3 only has a save for the old version, DEV-41. We need a new save from the time between pickup and delivery.',[
+      case 'manifest': return lead('First match the game version and save. RC-42 is our release candidate. Our test PC (Rig 3) only has a save for DEV-41, an older version. Which file could reproduce the lost pin after pickup?',[
         option('Thanks, Owen. I’ll ask Noor for an RC-42 save.','archive'),
         option(operate('I’ll load DEV-41 for comparison.','Could you run a DEV-41 comparison?'),'design',{build:old,save:'Dock 11'}),
         blocked('Rig 3 has no save for RC-42.')
       ]);
-      case 'archive': return archive((data.finding?data.finding+' ':'I’m Noor. ')+'Help me pick an RC-42 save. The player got the box at 09:10 and gave it to the customer at 09:20. They saved at the docks. Which file do we need?',[
+      case 'archive': return archive((data.finding?data.finding+' ':'I’m Noor. ')+'RC-42 is the version we plan to release. Help me pick a save for it. The player got the box at 09:10 and gave it to the customer at 09:20. They saved at the docks. Which file do we need?',[
         option('Dock 17 at 09:12, please. The package is in the car.','design',{build:rc,save:standard}),
         option('Let’s try Garage 18 at 09:16. Same cargo, different route.','design',{build:rc,save:garage}),
         option('Could we use Depot 19 at 09:21, after the receipt?','receipt')
@@ -115,7 +115,7 @@
         option('Recover Dock 17 and label it for Rig 3.','design',{build:rc,save:standard}),
         blocked('The restored save starts after delivery.')
       ]);
-      case 'design': return rig(data.build+' · '+data.save+' · '+environment+'. The box should stay in the car. We should see the map pin and finish the job. What should we test?',[
+      case 'design': return rig(data.build+' · '+data.save+' · '+environment+'. After loading, expect the box in the car, a visible map pin and a successful delivery. Which steps would check that?',[
         option(operate('Reload after pickup, then try the delivery.','Could you reload after pickup and try the delivery?'),'report',run(data,'reload')),
         option(operate('Drive straight through without loading.','Can we drive without loading a save?'),'report',run(data,'drive')),
         option('Compare a straight drive with a reload.','report',run({...data,...run(data,'drive')},'reload'))
@@ -135,7 +135,7 @@
           option('I’ll take this result straight to Sam.','decision')
         ],local);
       }
-      case 'fix': return lead('The team made a fix. The new version is RC-43. Rig 3 has a new copy of '+data.save+'. We kept the old test result.',[
+      case 'fix': return lead('RC-43 is the new version with a proposed fix. How would you check it? Rig 3 has a new copy of '+data.save+'. We kept the old test result.',[
         option(operate('Thanks! I’ll repeat the delivery on RC-43.','Could you repeat the delivery on RC-43?'),'retest',{build:patch}),
         option('I’ll send the change note to Sam without a retest.','decision',{build:patch,unverified:true})
       ]);
@@ -163,7 +163,7 @@
           finish('I know there’s a risk. I think we should ship.',failed && last.save===garage?'collapse':'loss'),
           forge
         ];
-        return meeting(scope(data)+' Is the game ready?',choices);
+        return meeting(scope(data)+' I’ll make the release decision. What would you recommend based on these runs?',choices);
       }
       case 'end': {
         const [ending,consequence]=outcomes[data.result];

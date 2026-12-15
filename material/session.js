@@ -23,11 +23,16 @@ const Session=(()=>{
     for (const station of Missions.units.get(floor)?.stations||[]) scene.targets.push({...station,type:'station'});
     return scene;
   }
+  function carry(name) {
+    const previous=last?JSON.parse(last):read(slot);
+    return name && previous?.name===name ? previous.career : null;
+  }
   function save(state) {
     if (!state.name) return;
     const {name,player,role,scene,story,visited,met,briefed,recycled,jobs,meal,can}=state;
     const {id,x,y,dir,coffee,seat}=player;
-    const json=JSON.stringify({name,id,x,y,dir,coffee,seat:player.working?-1:scene.targets.indexOf(seat),
+    const {scores,helped}=Progress.read(state);
+    const json=JSON.stringify({name,id,x,y,dir,coffee,career:{scores,helped},reviewed:!!state.reviewed,assessing:!!story?.assessing,seat:player.working?-1:scene.targets.indexOf(seat),
       elapsed:Math.floor(state.elapsed),age:(scene.office||scene).routine?.age,day:state.day,explore:state.explore,
       floor:scene.floor,room:scene.breakRoom,origin:scene.origin,washNeeded:scene.washNeeded,
       badge:Studio.roles.indexOf(role),visited:[...visited],met:[...met],briefed:[...briefed],
@@ -64,12 +69,13 @@ const Session=(()=>{
       for (const [node,label,submission] of path||[]) {
         if (story.node.id!==node || !story.choose(story.node,story.node.options.findIndex(o=>o.label===label),submission)) return null;
       }
+      if (story?.node.worksheet) story.assessing=!!record.assessing;
       const jobs=new Map(record.jobs);
       for (const job of jobs.values()) if (!Studio.people[job.owner] || !Office[job.floor]) return null;
-      return {name,player,scene,role,story,meal,can,jobs,elapsed,explore,day:Daily.create(record.day),visited:new Set(record.visited),
+      return {name,player,scene,role,story,career:record.career,reviewed:!!record.reviewed,meal,can,jobs,elapsed,explore,day:Daily.create(record.day),visited:new Set(record.visited),
         met:new Set(record.met),briefed:new Set(record.briefed),recycled:new Set(record.recycled)};
     } catch { return null; } // A stale choice or map must not prevent starting a new day.
   }
-  return {settings,save,load,floorMap,get available(){return available},
+  return {settings,save,load,carry,floorMap,get available(){return available},
     saveSettings(){write(preferences,JSON.stringify(settings))}};
 })();

@@ -16,7 +16,7 @@ const EvidenceDesk = (() => {
     textarea.parentElement.before(select);
     textarea.rows = 1;
   }
-  function create(submit) {
+  function create(submit,onAssess) {
     const root = document.createElement('section');
     root.className = 'evidence-desk';
     root.innerHTML = `
@@ -227,6 +227,7 @@ const EvidenceDesk = (() => {
           summary();
         });
       }
+      onAssess?.();
       root.classList.add('assessing');
       assessment(report,packet);
     };
@@ -513,7 +514,7 @@ const EvidenceDesk = (() => {
     };
   }
   function open(panel,story,submit) {
-    if (!desks.has(story)) desks.set(story,create(submit));
+    if (!desks.has(story)) desks.set(story,create(submit,()=>{story.assessing=true}));
     const desk = desks.get(story);
     panel.querySelector('.evidence-desk')?.remove();
     panel.append(desk);

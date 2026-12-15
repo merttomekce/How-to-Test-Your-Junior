@@ -69,7 +69,7 @@ module.exports=async function play({page,walk,value,press,name,visitor}) {
   await visit(292,-260,'Owen','1');
   await changeFloor(7);
   await visit(283,-600,'Sam',visitor?'2':'1');
-  const ending=visitor?'Stuck at the depot':'A new trainer';
+  const ending=visitor?'Stuck at the depot':'A useful checklist';
   assert.equal(await value('#heading'),ending);
   await press('Enter');
   const notes=await value('#contents');

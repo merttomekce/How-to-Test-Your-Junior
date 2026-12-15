@@ -45,6 +45,7 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   }
   await page.clock.runFor(80);
   assert.match(await value('#goal'),/Noor/);
+  assert.equal(await page.locator('#case-progress').evaluate(el=>el.value),25);
   await shot('K3-Floor');
   await press('h');
   await shot('K3-Guide');
@@ -104,14 +105,18 @@ module.exports = async function play({page,walk,value,press,name:junior}) {
   await walk('d',4460);
   await visitSam();
   await choose('Sam',2);
-  assert.equal(await value('#heading'),'A new lead');
+  assert.equal(await value('#heading'),'A repeatable test');
+  assert.equal(await page.locator('#case-progress').evaluate(el=>el.value),100);
+  assert.match(await value('#message'),/Junior · Lv 2 · 50 XP/);
+  assert.equal(await page.evaluate(()=>Session.carry(Session.load().name).scores[2]),50);
   await shot('K3-Ending');
-  await choose('A new lead',2);
+  await choose('A repeatable test',2);
   assert.equal(await value('#heading'),'Your first day');
   await page.locator('#first-name').fill('New player');
   await press('Enter');
   await press('Tab');
   assert.doesNotMatch(await value('#contents'),/RC-42|Noor/);
   assert.match(await value('#contents'),/Visitor/);
-  console.log('K3 browser route passed through early meeting, archive, rig, fix, two retests, promotion and replay.');
+  assert.match(await value('#contents'),/Junior · Lv 1 · 0 XP/);
+  console.log('K3 browser route passed through early meeting, archive, rig, fix, two retests, review and replay.');
 };

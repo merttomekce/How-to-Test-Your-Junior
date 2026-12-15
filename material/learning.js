@@ -7,6 +7,8 @@ const Learning = {
     ['2.2 · Test Planning','Owen has one PC for 40 minutes. Which saves will he need? What must pass on the launch build, and how much time will a fix leave for a retest?'],
     ['2.3 · Test Monitoring and Control','Compare the order with Owen’s results and Kai’s change. Which checks are blocked, which failed and which still fit before the meeting?']]],
   3:['TMMi 2.4 / 2.5','Test a saved game',[
+    ['Version key','A build is a version of the game. DEV-41 is an older comparison. RC-42 is the candidate for release. RC-43 contains a proposed fix. Rig 3 is the test PC.'],
+    ['Test path','Ask Noor for a compatible save after pickup. At the test PC compare the expected and actual box, pin and delivery. Repeat the same steps on the fix. Tell Sam what remains untested.'],
     ['2.4 · Test Design and Execution','Write what you think will happen. Try the same steps as the player. What did you see? Can you test a save without loading it?'],
     ['2.5 · Test Environment','Check the PC, game version and save file. Does the file work with this version? If you cannot start, write down why.']]],
   4:['TMMi Level 3','Assign owners and check the fix',[

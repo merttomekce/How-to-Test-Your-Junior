@@ -274,3 +274,9 @@ footer kbd:not(:first-child){margin-left:.6em}
 #zoom-look:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
 #panel[data-mode=style].zoomed header .portrait{position:fixed;inset:0;margin:auto;width:min(76vw,76dvh,400px);height:min(76vw,76dvh,400px);z-index:5;box-shadow:0 0 0 200vmax #17152ad9}
 .zoomed #zoom-look{cursor:zoom-out}
+#milestone{margin-top:.45cqw;font-size:1.05cqw;line-height:1.4;color:#643e39}
+:is(#case-progress,#help progress){display:block;width:100%;height:.65cqw;min-height:5px;appearance:none;overflow:hidden;border:1px solid var(--ink);border-radius:.3cqw;background:#dab780;margin-bottom:.25cqw}
+:is(#case-progress,#help progress)::-webkit-progress-bar{background:#dab780}
+:is(#case-progress,#help progress)::-webkit-progress-value{background:#14796e}
+:is(#case-progress,#help progress)::-moz-progress-bar{background:#14796e}
+#career{display:block;font-size:inherit;font-weight:bold;color:#205755}

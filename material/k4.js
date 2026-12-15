@@ -84,7 +84,7 @@
     reopened:['The ticket came back','We closed the case with checks missing. A week after launch, players reported the problem again. Support reopened the case.'],
     shipped:['Stuck at the depot','We closed the tickets and launched. Players who saved in the garage could not finish the job, and many asked for their money back.'],
     verified:['Closed with proof','Owen ran the same saves on RC-43 and both problems are gone. We launch, and Kit and Ozan get a thank-you.'],
-    mentor:['A new trainer','Your checklist is on the handoff board, and Ken filed a complete report on his first day. June asks you to run next week’s training.'],
+    mentor:['A useful checklist','Your checklist is on the handoff board, and Ken filed a complete report on his first day. June will demonstrate it in training and review your notes with you.'],
     fired:['Job lost','Your report did not match the rig log. Sam stopped the launch, and you lost your job.']
   };
 
@@ -205,7 +205,7 @@
         ],goal);
       }
       case 'decision': {
-        const ask=scope(data)+' What should Support do?';
+        const ask=scope(data)+' June owns the tickets. What would you suggest to her based on the retest evidence?';
         switch (status(data)) {
           case 'blocked': return meeting(ask,[
             finish('Keep them open. We need the build and the save.','blocked'),

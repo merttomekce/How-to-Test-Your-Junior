@@ -190,7 +190,7 @@ const K6 = (() => {
     const qa = data.badge==='Junior QA Tester';
     if (id==='offer') return {
       at:6,speaker:6,goal:'Talk to Zoe',
-      text:'Welcome to Quality Assessment'+(data.name?', '+data.name:'')+'! Sam wants to know how consistently we test saves. '+claim+' Can you check our records with Emre?'+(qa?'':' If you accept, you’ll spend today on my case instead of your home case.'),
+      text:'Welcome to Quality Assessment'+(data.name?', '+data.name:'')+'! Sam wants to know how consistently we test saves. '+claim+' What can the records actually prove? Review them with Emre. I’ll check your assessment.'+(qa?'':' If you accept, you’ll spend today on my case instead of your home case.'),
       options:[
         {label:qa?'I’ll audit the records with Emre.':'I’ll ask Emre to open the case files.',to:'desk'},
         {label:'Please take this one, Zoe. I’ll check in with Sam.',to:'sam',set:{declined:true}}
@@ -214,7 +214,7 @@ const K6 = (() => {
     if (node.at===15) return 'Emre stands near the right side of floor 6, past the evidence wall.';
     return 'Sam sits at the desk in the middle of floor 7. Bring your notebook.';
   }
-  const unit = {floor:6,title:'K6',start:'offer',scene,records,hint};
+  const unit = {floor:6,title:'K6',start:'offer',scene,records,hint,score:report=>learningScore(report).total};
   if (typeof Missions!=='undefined') Missions.register(unit);
   else if (typeof module!=='undefined') require('./missions.js').register(unit);
   return {files,initial,claim,labels,scopes,validate,feedback,outsideScope,practices,ratings,planFields,assessmentRecords,fallback,learningScore};

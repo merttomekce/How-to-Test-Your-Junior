@@ -93,7 +93,7 @@
     pending:['One more measurement','Kai measures rush hour tomorrow. We lose a day, but we will launch with numbers instead of a guess.'],
     risk:['A known risk','We launch. Sam accepts the rush-hour stutter, and Kai owns the fix for the first patch.'],
     polish:['One day for the frames','Kai simplifies the pin icon. Rush hour now runs at 15 ms, and we launch a day later with the fix verified.'],
-    promotion:['A trusted reviewer','Your finding, its retest and the rig numbers all line up. Kai asks you to lead next week’s code reviews.']
+    promotion:['A trusted reviewer','Your finding, its retest and the rig numbers all line up. Kai invites you to explain the finding at the next supervised review.']
   };
   // Some endings read differently when RC-44 exists or rush hour was measured without a target.
   const built=data=>['pin','none'].includes(data.retest);
@@ -102,7 +102,7 @@
     delay:data=>built(data) && ['Held for a real check','We hold the launch. Owen drives RC-44 to the depot with both saves tomorrow.'],
     stuck:data=>built(data) && ['Shipped on a guess','We shipped RC-44 without driving it to the depot. It happened to work, but Sam had no proof, and the next patch went out the same way.'],
     lag:data=>unrated(data) && ['Stutter in the harbor','The fix works. We measured rush hour, but nobody had set a target, so nobody called 22 ms a problem. Players reported stutter and a late pin, and reviews called the game choppy.'],
-    promotion:data=>data.hold && ['A trusted reviewer','Your finding, its retest and the rig numbers all line up. Kai gets rush hour down to 15 ms, and we launch a day later. Kai asks you to lead next week’s code reviews.'],
+    promotion:data=>data.hold && ['A trusted reviewer','Your finding, its retest and the rig numbers all line up. Kai gets rush hour down to 15 ms, and we launch a day later. Kai invites you to explain the finding at the next supervised review.'],
     pending:data=>unrated(data) && ['One more rating','Kai writes the target and rates the rush-hour run against it tomorrow. We lose a day, but we will launch with a verdict instead of a guess.']
   };
   const outcome=data=>variants[data.result]?.(data)||outcomes[data.result];
@@ -142,7 +142,7 @@
         option(review('The pin comes back. I’ll approve it.','The pin comes back. Could you approve it?'),'budget',{review:'approved'}),
         option(review('Iris tested it on her PC. That’s enough.','Iris tested it on her PC. Could we approve it?'),'budget',{review:'trusted'})
       ],coder);
-      case 'diff': return desk(rule+'\nThe change refreshes the map after the load. It never restores the active delivery step. With Garage 18 the depot will still reject the box. What do we do with this?',[
+      case 'diff': return desk(rule+'\nThe change refreshes the map after the load. It never restores the active delivery step. With Garage 18 the depot will still reject the box. Which finding would you report to Iris?',[
         option(review('Log it: delivery step not restored. Owner Iris. Status open. Ask for a revision.','Could you log it with Iris as owner and ask for a revision?'),'iris',{review:'revise'}),
         option(review('I’ll mention it to Iris in chat and approve RC-43.','Could you mention it to Iris in chat and approve RC-43?'),'budget',{review:'chat'}),
         option(review('Approve it. Owen will catch anything else.','Could you approve it? Owen will catch anything else.'),'budget',{review:'approved'})
@@ -199,7 +199,7 @@
           finish('Ship it. The pin is back.','stuck'),
           forge
         ];
-        return meeting(scope(data)+' Is the game ready?',choices);
+        return meeting(scope(data)+' I’ll decide on release. What would you recommend based on the fix and the frame times?',choices);
       }
       case 'end': {
         const [ending,consequence]=outcome(data);

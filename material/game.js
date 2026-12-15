@@ -656,6 +656,7 @@
     if (!settings.volume) settings.volume=75;
     syncSettings();
     Session.saveSettings();
+    MediaHub.radio.syncSound();
     chime(784);
     $('world').focus();
   };
@@ -806,7 +807,7 @@
   });
   window.addEventListener('keyup',e=>held.delete(keyName(e)));
   window.addEventListener('blur',()=>{stop();arcade.blur()});
-  document.addEventListener('visibilitychange',()=>{stop();Soundscape.stop()});
+  document.addEventListener('visibilitychange',()=>{stop();Soundscape.stop();if(document.hidden)MediaHub.radio.syncSound()});
   window.addEventListener('pagehide',()=>Session.save(state));
   document.addEventListener('visibilitychange',()=>{if (document.hidden) Session.save(state)});
   $('touch').hidden=!navigator.maxTouchPoints;

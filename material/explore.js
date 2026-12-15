@@ -17,6 +17,8 @@ const Explore=(()=>{
       earned:validIds(saved.earned,awards.length),coffee:!!saved.coffee,mini:!!saved.mini,
       best:Number.isInteger(saved.best)?saved.best:0,note:String(saved.note||'').slice(0,180),
       printout:String(saved.printout||'').slice(0,180),reply:!!saved.reply,trash:!!saved.trash,
+      pcWallpaper:MediaHub.photos.valid(saved.pcWallpaper)?saved.pcWallpaper:'',
+      phoneWallpaper:MediaHub.photos.valid(saved.phoneWallpaper)?saved.phoneWallpaper:'',
       track:[0,1,2,3,4,5,6,7].includes(saved.track)?saved.track:null};
   }
   function map(canvas,state) {

@@ -167,10 +167,10 @@
     rows.push(['Field notes','2.1 · Does the goal answer Sam’s need?  2.6 · Who owns the rule, and where is the proof teams use it?']);
     return rows;
   }
-  function hint(node) {
+  function hint(node,key='E') {
     if (node.at===10) return 'Pia stands by the bookshelves near the elevator.';
     if (node.at===25) return 'Jay works to the right of the city model.';
-    if (node.at==='desk') return 'The drafting table is at the top left. Stand in front of it and press E near the gold marker.';
+    if (node.at==='desk') return 'The drafting table is at the top left. Stand in front of it and press '+key+' near the gold marker.';
     if (node.at===1) return 'Leo stands below the city model.';
     return 'Sam sits at the desk in the middle of floor 7. Bring your notebook.';
   }

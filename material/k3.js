@@ -184,10 +184,10 @@
       ['Field notes','2.4 · Did we load a save?  2.5 · Which version and save did we use?']
     ];
   }
-  function hint(node) {
+  function hint(node,key='E') {
     if (node.at===12) return 'She keeps the saves to the left of the lift. Check the time between pickup and delivery.';
     if (node.at===3) return 'Look for the blue cap by the big screen in the middle.';
-    if (node.at==='rig') return 'Find the two monitors by the bottom wall. Stand between the chairs and press E near the gold marker.';
+    if (node.at==='rig') return 'Find the two monitors by the bottom wall. Stand between the chairs and press '+key+' near the gold marker.';
     return 'Sam sits at the desk in the middle. Bring your notebook, even if you couldn’t finish a test.';
   }
   registry.register({floor:3,title:'K3',start:'offer',stations:[station],scene,records,hint});

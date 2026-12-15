@@ -1,0 +1,5 @@
+{
+  "framework": null,
+  "buildCommand": "mkdir -p dist && tar --exclude='*.md' --exclude='*.py' -cf - *.html *.js *.css art audio | tar -xf - -C dist",
+  "outputDirectory": "dist"
+}

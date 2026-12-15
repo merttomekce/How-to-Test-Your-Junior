@@ -5,7 +5,8 @@
 #mini span{display:block;padding:.4cqw;color:#ffe2a1;text-align:center;font:1cqw var(--pixel)}
 #mini:hover{border-color:#ffcf69}
 #mini:focus-visible{outline:3px solid #74efda}
-#game.low:not(.left) #mini{bottom:auto;top:16cqw}
+#game:has(#mini:not([hidden])) #touch{top:auto;bottom:15cqw}
+#game:has(#mini:not([hidden])) #sip{right:24cqw}
 #award{bottom:14cqw;right:2cqw;pointer-events:none;padding:.65em 1em;color:var(--gold)}
 #game:has(dialog[open]) :is(#mini,#award){visibility:hidden}
 #panel:is([data-mode=phone],[data-mode=pc],[data-mode=arcade],[data-mode=cabinet]){
@@ -37,7 +38,7 @@
   #panel[data-mode=atlas] #detail{width:min(100%,360px);margin-top:.45em}
   #panel[data-mode=atlas]{font-size:14px;padding:14px}
 }
-@media(pointer:coarse){#mini{bottom:auto;top:16cqw}#phone kbd{display:none}}
+@media(pointer:coarse){#phone kbd{display:none}}
 
 /* Device shells inside #panel */
 #panel:is([data-mode=phone-shell],[data-mode=pc-shell]){

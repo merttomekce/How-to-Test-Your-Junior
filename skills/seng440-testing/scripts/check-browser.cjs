@@ -166,6 +166,30 @@ async function tour(page) {
   await walk('d',1440);
   await walk('w',560);
   assert.equal(await value('#location'),'Reception');
+  if (process.argv.includes('--mini')) {
+    await press('n');
+    const mini=page.locator('#mini');
+    const game=page.locator('#game');
+    const start=await mini.boundingBox();
+    const frame=await game.boundingBox();
+    assert(await game.evaluate(el=>el.matches('.low:not(.left)')));
+    const margin=frame.width*.02;
+    assert(Math.abs(frame.y+frame.height-start.y-start.height-margin)<1);
+    assert(Math.abs(frame.x+frame.width-start.x-start.width-margin)<1);
+    const touch=await page.locator('#touch').boundingBox();
+    if (touch) assert(touch.y+touch.height<=start.y);
+    await walk('w',850);
+    assert(!await game.evaluate(el=>el.classList.contains('low')));
+    assert.deepEqual(await mini.boundingBox(),start);
+    await walk('s',850);
+    assert(await game.evaluate(el=>el.classList.contains('low')));
+    assert.deepEqual(await mini.boundingBox(),start);
+    await press('n');
+    assert(await mini.isHidden());
+    assert.deepEqual(errors,[]);
+    console.log('Pinned mini map stayed at bottom right in Reception.');
+    return;
+  }
   if (social) {
     // Visit the lobby counter, sit with the cup, then return to the starting tile.
     await walk('d',2350);
@@ -417,7 +441,7 @@ async function tour(page) {
 async function main() {
   const browser = await chromium.launch({channel:'chrome'});
   try {
-    await tour(await browser.newPage({viewport:{width:1280,height:720}}));
+    await tour(await browser.newPage({viewport:{width:1280,height:720},hasTouch:process.argv.includes('--touch')}));
   } finally {
     await browser.close();
   }

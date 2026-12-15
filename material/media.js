@@ -38,6 +38,7 @@ const MediaHub = (() => {
         else next();
       };
       element.onloadedmetadata = () => emit();
+      element.ondurationchange = () => emit();
       element.ontimeupdate = () => {};
       // On file:// origins, createMediaElementSource can be muted by CORS; route WebAudio only over http(s):.
       if (location.protocol !== 'file:' && (window.AudioContext || window.webkitAudioContext)) {
@@ -153,7 +154,7 @@ const MediaHub = (() => {
       emit();
     }
     function seek(fraction) {
-      if (element?.duration) element.currentTime = element.duration * Math.max(0, Math.min(1, fraction));
+      if (Number.isFinite(element?.duration) && element.duration > 0) element.currentTime = element.duration * Math.max(0, Math.min(1, fraction));
     }
     function addFiles(files) {
       let added = 0, first = -1;

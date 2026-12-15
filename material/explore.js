@@ -16,7 +16,7 @@ const Explore=(()=>{
     return {found:validIds(saved.found),lights:validIds(saved.lights),water:validIds(saved.water),
       earned:validIds(saved.earned,awards.length),coffee:!!saved.coffee,mini:!!saved.mini,
       best:Number.isInteger(saved.best)?saved.best:0,note:String(saved.note||'').slice(0,180),
-      printout:String(saved.printout||'').slice(0,180),reply:!!saved.reply,
+      printout:String(saved.printout||'').slice(0,180),reply:!!saved.reply,trash:!!saved.trash,
       track:[0,1,2,3,4,5,6,7].includes(saved.track)?saved.track:null};
   }
   function map(canvas,state) {
@@ -48,8 +48,11 @@ const Explore=(()=>{
     block(x-10,y-10,20,20,'#fff7e0');block(x-7,y-7,14,14,'#fa584d');
   }
   function connect({state,show,close,chime,refresh}) {
-    let back,notice,until=0,lastMap=-1;
+    let back,notice,until=0,lastMap=-1,activeDevice=null;
+    const phoneUI=Phone.connect({state,show,close,chime,refresh,drawMap:map,awardsList:awards});
+    const pcUI=DesktopPC.connect({state,show,close,chime,refresh});
     function screen(mode,title,message,choices,entries=[],parent=null) {
+      activeDevice=null;
       back=parent;
       show(mode,9,mode==='pc'?'Popstar OS  •  LOCAL':Life.timeLabel(state.elapsed)+'  /  Popstar',title,message,
         parent?[...choices,['Back',parent]]:choices,entries);
@@ -174,7 +177,20 @@ const Explore=(()=>{
       $('award').hidden=false;
       chime(659,988);
     }
-    return {phone,atlas,desktop,device,collect,update,back:()=>{if (!back) return false;back();return true}};
+    return {
+      phone:()=>{activeDevice='phone';phoneUI.open()},
+      atlas:(parent=phone)=>{activeDevice='phone';phoneUI.atlas(parent)},
+      desktop:()=>{activeDevice='pc';pcUI.open()},
+      device,collect,update,
+      closeDevice:()=>{activeDevice=null;phoneUI.closeAll();pcUI.closeAll()},
+      back:()=>{
+        if (activeDevice==='phone') return phoneUI.back();
+        if (activeDevice==='pc') return pcUI.back();
+        if (!back) return false;
+        back();
+        return true;
+      }
+    };
   }
   return {create,connect};
 })();

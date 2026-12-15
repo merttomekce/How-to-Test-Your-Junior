@@ -229,7 +229,8 @@
   function close() {
     if (mode==='menu') return;
     if (mode==='arcade') arcade.leave();
-    if (['app','editor','atlas','photo'].includes(mode) && extras.back()) return;
+    if (['app','editor','atlas','photo','phone-shell','pc-shell'].includes(mode) && extras.back()) return;
+    extras.closeDevice?.();
     if (mode==='people') return bag();
     if (mode==='settings') return state.name?pause():mainMenu();
     if (['welcome','credits','replace'].includes(mode)) return mainMenu();
@@ -722,7 +723,7 @@
   }
   window.addEventListener('keydown',e=>{
     if (!state.player || mode==='worksheet') return;
-    if (e.target.tagName==='TEXTAREA') {
+    if (e.target.tagName==='TEXTAREA' || (e.target.tagName==='INPUT' && !['radio','checkbox','button','submit'].includes(e.target.type))) {
       if (e.key==='Escape') {e.preventDefault();close()}
       return;
     }
@@ -757,7 +758,7 @@
       return;
     }
     if (panel.open) {
-      if (key.toLowerCase()==='p' && mode==='phone' && !e.repeat) return close();
+      if (key.toLowerCase()==='p' && ['phone','phone-shell'].includes(mode) && !e.repeat) { extras.closeDevice?.(); return close(); }
       if (key.toLowerCase()==='b' && ['bag','people'].includes(mode) && !e.repeat) return close();
       if ((mode==='mission'||mode==='talk') && /^[1-3]$/.test(key)) {
         if (!e.repeat) $('contents').querySelectorAll('button')[Number(key)-1]?.click();
@@ -774,7 +775,7 @@
       if (e.repeat) return;
       if (key==='Escape'||key==='Tab') return close();
       if (confirm) return (document.activeElement?.closest?.('#panel button') || $('contents').querySelector('button:enabled') || $('close'))?.click();
-      const choices=[...$('contents').querySelectorAll('button:enabled')];
+      const choices=[...$('contents').querySelectorAll('button:enabled')].filter(b=>b.offsetParent!==null);
       if (choices.length) {
         const step=key==='ArrowDown'||key==='ArrowRight'?1:-1;
         const next=(choices.indexOf(document.activeElement)+step+choices.length)%choices.length;

@@ -1,0 +1,57 @@
+name: Retry blocked Vercel production deployment
+
+'on':
+  status:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vercel-retry-${{ github.event.sha || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event.context == 'Vercel' && github.event.description == 'Deployment was blocked')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Deploy only the current main commit
+        env:
+          EVENT_SHA: ${{ github.event.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          REPO_ID: ${{ github.event.repository.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          [[ "$head" == "$EVENT_SHA" ]] || exit 0
+          : "${VERCEL_TOKEN:?Add VERCEL_TOKEN in GitHub Actions secrets}"
+          project=prj_BHRNdVcfpwYgbHD0wu1mIrHTymBJ
+          team=team_06iEqgAVdHWCgjnQSnqErEwm
+          api() {
+            curl --silent --show-error --fail-with-body --max-time 30 \
+              -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/$1" "${@:2}"
+          }
+          latest=$(api "v6/deployments?teamId=$team&projectId=$project&target=production&sha=$head&limit=1")
+          state=$(jq -er '.deployments[0].state' <<< "$latest")
+          echo "Latest production deployment for $head is $state"
+          [[ "$state" == BLOCKED ]] || exit 0
+          body=$(jq -nc --arg project "$project" --arg sha "$head" --argjson repo "$REPO_ID" \
+            '{name:"how-to-test-your-junior",project:$project,target:"production",
+              gitSource:{type:"github",repoId:$repo,ref:"main",sha:$sha}}')
+          id=$(api "v13/deployments?teamId=$team" --json "$body" | jq -er .id)
+          for attempt in {1..50}; do
+            sleep 10
+            state=$(api "v13/deployments/$id?teamId=$team" | jq -er .readyState)
+            echo "$id $state"
+            case "$state" in
+              READY) exit 0 ;;
+              ERROR|BLOCKED|CANCELED) exit 1 ;;
+            esac
+          done
+          exit 1
